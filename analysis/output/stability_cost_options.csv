@@ -1,0 +1,6 @@
+design,runs,usd_mean,usd_p95
+A-8: 42 personas x no memory x 8 paths,336,0.7214158840616967,0.83583696
+A-10: 42 personas x no memory x 10 paths,420,0.9017698550771207,1.0447962
+A-12: 42 personas x no memory x 12 paths,504,1.082123826092545,1.25375544
+B: 42 personas x 3 memory arms x 4 paths,504,1.1746406863527803,1.3722228949999997
+C: 20 personas x 3 memory arms x 6 paths,360,0.8390290616805574,0.9801592107142857
