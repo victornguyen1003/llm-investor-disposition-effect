@@ -7,9 +7,9 @@ file named next to it, produced by code in this repository.
 
 | Item | State |
 | --- | --- |
-| Phase reached | **Phase 1 done; Phase 2 free steps done; G2 resolved by the decisions below; G1 budget set by Victor (cap $50, limits cover each worst case). Waiting at G3 (pilot launch)** (no paid call has been made). |
-| Runs completed (paid) | none |
-| Money spent | $0.00 (`cache/final/` is empty; `cache-stats`) |
+| Phase reached | **Phase 2 done: pilot 7.0 complete. Waiting at G3 for 7.1 (Batch A).** |
+| Runs completed (paid) | pilot 7.0: 180 of 180 complete (`final_gpt-6-luna_A_pilot`) |
+| Money spent | $0.3376 of $50 (pilot $0.3376; `logs/final_gpt-6-luna_A_pilot/stage.json`, `cache-stats`) |
 | Target dates | not agreed yet: to be set with Victor (the plan carries no dates) |
 
 ## Phase 1: build (done)
@@ -94,12 +94,27 @@ C0 and C1 replay in 7.3, and identical period-1 prompts across arms share one ca
 replies (`results/final_gpt-6-luna_A_dryrun/`). The full prompts of C0, C1, A00, BL1 and BC1 are at
 the end of this note (copied by code from `example_prompts.md`).
 
+## Pilot 7.0 (run 2026-12-12; G1-G3 approved by Victor)
+
+- 180 runs, all `complete`; 2,337 paid API calls and 483 cache hits
+  (identical prompts shared), spend $0.3376 against the $1 limit
+  (`logs/final_gpt-6-luna_A_pilot/stage.json`). All calls served on the Flex tier.
+- Per call (2,820 calls in the logs): 974 input, 375 output (154 reasoning) tokens;
+  $0.000142 per call, $0.0022 per run from an empty cache
+  (`results/final_gpt-6-luna_A_pilot/stage_stats.json`).
+- Invalid 0.0%, fallback 0.0%, incomplete 0.0%, rejected orders 0.0% per
+  decision, 429 rate 0.0%: all below the 2% threshold. Concurrency 8.
+- `est_output_tokens` updated from 450 to 375 (the measured mean) and every stage re-projected
+  (`results/projections/stages.json`): 7.1 typical $4.93 from an empty cache (the pilot's cells replay).
+- **Paths decision:** minimum detectable ΔDE for one balanced factor (80% power, 5% two-sided),
+  Odean: 0.025 at 10 paths, 0.02 at 15, 0.02 at 20 (Barber: 0.02 / 0.015 / 0.015); below 0.10 at
+  10 paths, so 7.1 keeps 10 paths (`results/final/tests.json`, `mde_paths_from_pilot`).
+  Residual SD of persona-path DE: 0.171 (Odean). No persona-path DE was undefined.
+- Pilot cells (provisional; 3 paths, wide CIs): `results/final/cells.csv`.
+
 ### Not yet done (needs a gate)
 
-- G1 (budget cap and stage limits), G2 (regime parameters), G3 for the pilot.
-- Pilot 7.0, its measurements (cost per run, output tokens, invalid / fallback / incomplete
-  rates) and the paths decision (MDE at 10 / 15 / 20 paths; the code is in
-  `analysis/final.py`, `mde_paths`, and runs automatically on the pilot dataset).
+- G3 for 7.1 (Batch A) and every later stage.
 
 ## Decisions taken (calibration, 2026-12-12)
 

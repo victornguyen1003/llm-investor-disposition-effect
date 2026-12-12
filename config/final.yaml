@@ -16,9 +16,9 @@ llm:
   retry_stop_s: 3600          # one request failing this long with retryable errors stops the stage
   concurrency: 8              # requests in flight; may be raised after the pilot if 429s < 1%
   # Expected output tokens per call for the "typical" projection (the upper bound always uses
-  # max_output_tokens). Prototype-2 pilot measured 423 (results/study1_v3_gpt-6-luna_pilot/
-  # pilot_projection.json on victor-prototype-2); replace with this pilot's measurement.
-  est_output_tokens: 450
+  # max_output_tokens): measured in the pilot, 374.9 per call
+  # (results/final_gpt-6-luna_A_pilot/stage_stats.json, mean_output_tokens).
+  est_output_tokens: 375
   # USD per 1M tokens, per model. A paid run for a model without prices stops before any call.
   # cached_input is set to the full input price (conservative) until the cached rate is known.
   prices:
