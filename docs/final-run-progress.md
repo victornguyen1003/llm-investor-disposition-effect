@@ -7,7 +7,7 @@ file named next to it, produced by code in this repository.
 
 | Item | State |
 | --- | --- |
-| Phase reached | **Phase 1 done; Phase 2 free steps done; G2 resolved by the decisions below. Waiting at G1 and G3 (pilot)** (no paid call has been made). |
+| Phase reached | **Phase 1 done; Phase 2 free steps done; G2 resolved by the decisions below; G1 budget set by Victor (cap $50, limits cover each worst case). Waiting at G3 (pilot launch)** (no paid call has been made). |
 | Runs completed (paid) | none |
 | Money spent | $0.00 (`cache/final/` is empty; `cache-stats`) |
 | Target dates | not agreed yet: to be set with Victor (the plan carries no dates) |
@@ -117,6 +117,14 @@ methods notes:
    simulated tails are therefore slightly lighter than the data's: the conservative direction.
 3. `ROI_D%` is treated as the dividend-adjusted total return as the plan states (not verifiable
    here against the TEJ field definition); the TDCC URL is left blank (documentation only).
+
+## G1 budget (set by Victor, 2026-12-12)
+
+Overall cap $50 (plan §9 proposed $40). Stage limits per budget group, each at or above the
+group's worst-case projection in `results/projections/stages.json` (every call at 1,200 output
+tokens): pilot $1 (worst case $0.74), final_A $21 (7.1 + 7.4, $20.22), final_replicate $4
+($3.64), final_B $4 ($3.37), final_regimes $8 ($7.30), final_sol $12 (Sol price not confirmed;
+the remainder of the cap). The limits sum to the cap. Config: `config/final.yaml`, `budget`.
 
 ## Open questions
 

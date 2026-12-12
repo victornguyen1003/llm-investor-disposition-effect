@@ -1,15 +1,15 @@
 {
-  "written": "2026-12-12T04:55:38+00:00",
+  "written": "2026-12-12T05:00:55+00:00",
   "est_output_tokens": 450,
   "stage_limits": {
     "pilot": 1,
-    "final_A": 10,
-    "final_replicate": 5,
-    "final_B": 5,
-    "final_regimes": 5,
-    "final_sol": 10
+    "final_A": 21,
+    "final_replicate": 4,
+    "final_B": 4,
+    "final_regimes": 8,
+    "final_sol": 12
   },
-  "cap_usd": 40.0,
+  "cap_usd": 50.0,
   "stages": {
     "pilot": {
       "stage": "pilot",
@@ -231,7 +231,7 @@
         "A",
         "goals"
       ],
-      "limit_usd": 10
+      "limit_usd": 21
     },
     "final_replicate": {
       "typical_usd": 1.583890375,
@@ -239,7 +239,7 @@
       "stages": [
         "rep1"
       ],
-      "limit_usd": 5
+      "limit_usd": 4
     },
     "final_B": {
       "typical_usd": 1.467167125,
@@ -247,7 +247,7 @@
       "stages": [
         "B"
       ],
-      "limit_usd": 5
+      "limit_usd": 4
     },
     "final_regimes": {
       "typical_usd": 3.1730465624999997,
@@ -258,7 +258,7 @@
         "sideways",
         "high_vol"
       ],
-      "limit_usd": 5
+      "limit_usd": 8
     },
     "final_sol": {
       "typical_usd": 0.0,
@@ -266,7 +266,7 @@
       "stages": [
         "sol"
       ],
-      "limit_usd": 10
+      "limit_usd": 12
     }
   }
 }

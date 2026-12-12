@@ -30,14 +30,16 @@ llm:
     gpt-6.2-sol: default
 
 budget:
-  cap_usd: 40.00
-  stage_limits:               # USD per budget group (plan §9); never raise without Victor
-    pilot: 1
-    final_A: 10               # 7.1 and 7.4 together
-    final_replicate: 5
-    final_B: 5
-    final_regimes: 5
-    final_sol: 10
+  cap_usd: 50.00              # raised from 40 by Victor (2026-12-12)
+  stage_limits:               # USD per budget group, set by Victor (2026-12-12) to cover each
+                              # group's worst-case projection (results/projections/stages.json,
+                              # every call at max_output_tokens); never raise without Victor
+    pilot: 1                  # worst case 0.74
+    final_A: 21               # 7.1 and 7.4 together; worst case 11.66 + 8.57 = 20.22
+    final_replicate: 4        # worst case 3.64
+    final_B: 4                # worst case 3.37
+    final_regimes: 8          # worst case 7.30 (four regimes)
+    final_sol: 12             # Sol price not confirmed yet: the remainder of the cap
 
 market:
   market_seed: 20261211       # path k uses the RNG seed market_seed + k
