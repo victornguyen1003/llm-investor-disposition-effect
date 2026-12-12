@@ -1,153 +1,305 @@
-                 dataset batch regime  paths                  term     est     se      p  p_wild  p_holm holm_basis  model     arm method    n  clusters  wald_p  mde_holm
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0239 0.0139 0.2280  0.6011     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2848
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2142 0.0211 0.0096  0.8710     1.0     p_wild factor     all  odean 1513         3  0.0000    0.4332
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0265 0.0237 0.3801  0.4943     1.0     p_wild factor     all  odean 1513         3  0.0000    0.4861
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2527 0.0635 0.0577  0.0940     1.0     p_wild factor     all  odean 1513         3  0.0000    1.3021
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0759 0.0130 0.0279  0.5751     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2658
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0426 0.0038 0.0080  0.4566     1.0     p_wild factor     all  odean 1513         3  0.0000    0.0788
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0104 0.0138 0.5304  0.5576     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2829
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0759 0.0130 0.0279  0.5751     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2658
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0426 0.0038 0.0080  0.4566     1.0     p_wild factor     all  odean 1513         3  0.0000    0.0788
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0104 0.0138 0.5304  0.5576     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2829
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.0759 0.0130 0.0279  0.5751     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2658
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0426 0.0038 0.0080  0.4616     1.0     p_wild factor     all  odean 1513         3  0.0000    0.0788
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0104 0.0138 0.5304  0.5576     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2829
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0239 0.0139 0.2280  0.6011     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2848
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2142 0.0211 0.0096  0.8760     1.0     p_wild factor     all  odean 1513         3  0.0000    0.4332
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0265 0.0237 0.3801  0.4943     1.0     p_wild factor     all  odean 1513         3  0.0000    0.4861
-final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0239 0.0139 0.2280  0.6011     1.0     p_wild factor     all  odean 1513         3  0.0000    0.2848
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2142 0.0211 0.0096  0.8760     1.0     p_wild factor     all  odean 1513         3  0.0000    0.4332
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0265 0.0237 0.3801  0.5040     1.0     p_wild factor     all  odean 1513         3  0.0000    0.4861
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0333 0.0226 0.2787  0.5005     1.0     p_wild factor     all barber 3472         3  0.0000    0.4639
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1590 0.0200 0.0155  0.8669     1.0     p_wild factor     all barber 3472         3  0.0000    0.4105
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0387 0.0159 0.1350  0.5540     1.0     p_wild factor     all barber 3472         3  0.0000    0.3253
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2296 0.0448 0.0360  0.0860     1.0     p_wild factor     all barber 3472         3  0.0000    0.9182
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0452 0.0087 0.0348  0.6893     1.0     p_wild factor     all barber 3472         3  0.0000    0.1779
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0300 0.0069 0.0492  0.5504     1.0     p_wild factor     all barber 3472         3  0.0000    0.1416
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0284 0.0196 0.2834  0.5383     1.0     p_wild factor     all barber 3472         3  0.0000    0.4016
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0452 0.0087 0.0348  0.6893     1.0     p_wild factor     all barber 3472         3  0.0000    0.1779
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0300 0.0069 0.0492  0.5550     1.0     p_wild factor     all barber 3472         3  0.0000    0.1416
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0284 0.0196 0.2834  0.5383     1.0     p_wild factor     all barber 3472         3  0.0000    0.4016
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.0452 0.0087 0.0348  0.6893     1.0     p_wild factor     all barber 3472         3  0.0000    0.1779
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0300 0.0069 0.0492  0.5550     1.0     p_wild factor     all barber 3472         3  0.0000    0.1416
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0284 0.0196 0.2834  0.5383     1.0     p_wild factor     all barber 3472         3  0.0000    0.4016
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0333 0.0226 0.2787  0.5005     1.0     p_wild factor     all barber 3472         3  0.0000    0.4639
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1590 0.0200 0.0155  0.8669     1.0     p_wild factor     all barber 3472         3  0.0000    0.4105
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0387 0.0159 0.1350  0.5540     1.0     p_wild factor     all barber 3472         3  0.0000    0.3253
-final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0333 0.0226 0.2787  0.4954     1.0     p_wild factor     all barber 3472         3  0.0000    0.4639
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1590 0.0200 0.0155  0.8669     1.0     p_wild factor     all barber 3472         3  0.0000    0.4105
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0387 0.0159 0.1350  0.5540     1.0     p_wild factor     all barber 3472         3  0.0000    0.3253
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity  0.0017 0.0214 0.9439  0.9045     1.0     p_wild factor     log  odean  488         3  0.0000    0.4385
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2508 0.0293 0.0134  0.8469     1.0     p_wild factor     log  odean  488         3  0.0000    0.6020
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0138 0.0546 0.8239  0.7288     1.0     p_wild factor     log  odean  488         3  0.0000    1.1192
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.3107 0.0619 0.0375  0.1170     1.0     p_wild factor     log  odean  488         3  0.0000    1.2696
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0445 0.0193 0.1482  0.4410     1.0     p_wild factor     log  odean  488         3  0.0000    0.3966
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0756 0.0081 0.0112  0.3861     1.0     p_wild factor     log  odean  488         3  0.0000    0.1653
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0127 0.0234 0.6412  0.6366     1.0     p_wild factor     log  odean  488         3  0.0000    0.4791
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0445 0.0193 0.1482  0.4410     1.0     p_wild factor     log  odean  488         3  0.0000    0.3966
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0756 0.0081 0.0112  0.3811     1.0     p_wild factor     log  odean  488         3  0.0000    0.1653
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0127 0.0234 0.6412  0.6412     1.0     p_wild factor     log  odean  488         3  0.0000    0.4791
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.0445 0.0193 0.1482  0.4410     1.0     p_wild factor     log  odean  488         3  0.0000    0.3966
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0756 0.0081 0.0112  0.3861     1.0     p_wild factor     log  odean  488         3  0.0000    0.1653
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0127 0.0234 0.6412  0.6366     1.0     p_wild factor     log  odean  488         3  0.0000    0.4791
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity  0.0017 0.0214 0.9439  0.8995     1.0     p_wild factor     log  odean  488         3  0.0000    0.4385
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2508 0.0293 0.0134  0.8519     1.0     p_wild factor     log  odean  488         3  0.0000    0.6020
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0138 0.0546 0.8239  0.7238     1.0     p_wild factor     log  odean  488         3  0.0000    1.1192
-final_gpt-6-luna_A_pilot     A   base      3               horizon  0.0017 0.0214 0.9439  0.9091     1.0     p_wild factor     log  odean  488         3  0.0000    0.4385
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2508 0.0293 0.0134  0.8469     1.0     p_wild factor     log  odean  488         3  0.0000    0.6020
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0138 0.0546 0.8239  0.7238     1.0     p_wild factor     log  odean  488         3  0.0000    1.1192
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity  0.0100 0.0194 0.6571  0.6434     1.0     p_wild factor     log barber 1152         3  0.0000    0.3978
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2231 0.0232 0.0106  0.8593     1.0     p_wild factor     log barber 1152         3  0.0000    0.4760
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0374 0.0341 0.3871  0.5030     1.0     p_wild factor     log barber 1152         3  0.0000    0.7000
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2661 0.0463 0.0289  0.0728     1.0     p_wild factor     log barber 1152         3  0.0000    0.9492
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0697 0.0069 0.0097  0.4669     1.0     p_wild factor     log barber 1152         3  0.0000    0.1414
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0539 0.0125 0.0501  0.5286     1.0     p_wild factor     log barber 1152         3  0.0000    0.2573
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0375 0.0249 0.2704  0.5154     1.0     p_wild factor     log barber 1152         3  0.0000    0.5103
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0697 0.0069 0.0097  0.4619     1.0     p_wild factor     log barber 1152         3  0.0000    0.1414
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0539 0.0125 0.0501  0.5286     1.0     p_wild factor     log barber 1152         3  0.0000    0.2573
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0375 0.0249 0.2704  0.5154     1.0     p_wild factor     log barber 1152         3  0.0000    0.5103
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.0697 0.0069 0.0097  0.4619     1.0     p_wild factor     log barber 1152         3  0.0000    0.1414
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0539 0.0125 0.0501  0.5286     1.0     p_wild factor     log barber 1152         3  0.0000    0.2573
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0375 0.0249 0.2704  0.5154     1.0     p_wild factor     log barber 1152         3  0.0000    0.5103
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity  0.0100 0.0194 0.6571  0.6388     1.0     p_wild factor     log barber 1152         3  0.0000    0.3978
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2231 0.0232 0.0106  0.8593     1.0     p_wild factor     log barber 1152         3  0.0000    0.4760
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0374 0.0341 0.3871  0.5030     1.0     p_wild factor     log barber 1152         3  0.0000    0.7000
-final_gpt-6-luna_A_pilot     A   base      3               horizon  0.0100 0.0194 0.6571  0.6388     1.0     p_wild factor     log barber 1152         3  0.0000    0.3978
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2231 0.0232 0.0106  0.8593     1.0     p_wild factor     log barber 1152         3  0.0000    0.4760
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0374 0.0341 0.3871  0.5030     1.0     p_wild factor     log barber 1152         3  0.0000    0.7000
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0289 0.0392 0.5382  0.6263     1.0     p_wild factor    none  odean  641         3  0.7781    0.8044
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1942 0.0243 0.0153  0.6651     1.0     p_wild factor    none  odean  641         3  0.7781    0.4989
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0191 0.0236 0.5033  0.6231     1.0     p_wild factor    none  odean  641         3  0.7781    0.4852
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2167 0.0873 0.1312  0.1339     1.0     p_wild factor    none  odean  641         3  0.7781    1.7914
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.1119 0.0070 0.0039  0.4413     1.0     p_wild factor    none  odean  641         3  0.7781    0.1431
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0293 0.0131 0.1557  0.6342     1.0     p_wild factor    none  odean  641         3  0.7781    0.2693
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0197 0.0230 0.4820  0.5952     1.0     p_wild factor    none  odean  641         3  0.7781    0.4718
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.1119 0.0070 0.0039  0.4363     1.0     p_wild factor    none  odean  641         3  0.7781    0.1431
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0293 0.0131 0.1557  0.6392     1.0     p_wild factor    none  odean  641         3  0.7781    0.2693
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0197 0.0230 0.4820  0.5902     1.0     p_wild factor    none  odean  641         3  0.7781    0.4718
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.1119 0.0070 0.0039  0.4363     1.0     p_wild factor    none  odean  641         3  0.7781    0.1431
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0293 0.0131 0.1557  0.6392     1.0     p_wild factor    none  odean  641         3  0.7781    0.2693
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0197 0.0230 0.4820  0.5952     1.0     p_wild factor    none  odean  641         3  0.7781    0.4718
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0289 0.0392 0.5382  0.6267     1.0     p_wild factor    none  odean  641         3  0.7781    0.8044
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1942 0.0243 0.0153  0.6651     1.0     p_wild factor    none  odean  641         3  0.7781    0.4989
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0191 0.0236 0.5033  0.6185     1.0     p_wild factor    none  odean  641         3  0.7781    0.4852
-final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0289 0.0392 0.5382  0.6267     1.0     p_wild factor    none  odean  641         3  0.7781    0.8044
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1942 0.0243 0.0153  0.6651     1.0     p_wild factor    none  odean  641         3  0.7781    0.4989
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0191 0.0236 0.5033  0.6231     1.0     p_wild factor    none  odean  641         3  0.7781    0.4852
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0258 0.0337 0.5237  0.6265     1.0     p_wild factor    none barber 1199         3  0.0000    0.6908
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1824 0.0234 0.0161  0.8167     1.0     p_wild factor    none barber 1199         3  0.0000    0.4800
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0427 0.0138 0.0911  0.7144     1.0     p_wild factor    none barber 1199         3  0.0000    0.2841
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2201 0.0687 0.0851  0.1210     1.0     p_wild factor    none barber 1199         3  0.0000    1.4093
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0898 0.0120 0.0173  0.7839     1.0     p_wild factor    none barber 1199         3  0.0000    0.2452
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0320 0.0083 0.0612  0.7741     1.0     p_wild factor    none barber 1199         3  0.0000    0.1702
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0187 0.0198 0.4437  0.4936     1.0     p_wild factor    none barber 1199         3  0.0000    0.4060
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0898 0.0120 0.0173  0.7839     1.0     p_wild factor    none barber 1199         3  0.0000    0.2452
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0320 0.0083 0.0612  0.7691     1.0     p_wild factor    none barber 1199         3  0.0000    0.1702
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0187 0.0198 0.4437  0.4932     1.0     p_wild factor    none barber 1199         3  0.0000    0.4060
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.0898 0.0120 0.0173  0.7789     1.0     p_wild factor    none barber 1199         3  0.0000    0.2452
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0320 0.0083 0.0612  0.7741     1.0     p_wild factor    none barber 1199         3  0.0000    0.1702
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0187 0.0198 0.4437  0.4936     1.0     p_wild factor    none barber 1199         3  0.0000    0.4060
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0258 0.0337 0.5237  0.6265     1.0     p_wild factor    none barber 1199         3  0.0000    0.6908
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1824 0.0234 0.0161  0.8163     1.0     p_wild factor    none barber 1199         3  0.0000    0.4800
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0427 0.0138 0.0911  0.7144     1.0     p_wild factor    none barber 1199         3  0.0000    0.2841
-final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0258 0.0337 0.5237  0.6169     1.0     p_wild factor    none barber 1199         3  0.0000    0.6908
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1824 0.0234 0.0161  0.8163     1.0     p_wild factor    none barber 1199         3  0.0000    0.4800
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0427 0.0138 0.0911  0.7144     1.0     p_wild factor    none barber 1199         3  0.0000    0.2841
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0507 0.0339 0.2738  0.5703     1.0     p_wild factor reflect  odean  384         3  0.0000    0.6956
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2055 0.0384 0.0332  0.8591     1.0     p_wild factor reflect  odean  384         3  0.0000    0.7880
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0564 0.0251 0.1533  0.6260     1.0     p_wild factor reflect  odean  384         3  0.0000    0.5142
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2446 0.1231 0.1852  0.1274     1.0     p_wild factor reflect  odean  384         3  0.0000    2.5250
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0653 0.0206 0.0867  0.7543     1.0     p_wild factor reflect  odean  384         3  0.0000    0.4227
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0157 0.0027 0.0274  0.1586     1.0     p_wild factor reflect  odean  384         3  0.0000    0.0545
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f -0.0079 0.0159 0.6670  0.7725     1.0     p_wild factor reflect  odean  384         3  0.0000    0.3255
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0653 0.0206 0.0867  0.7593     1.0     p_wild factor reflect  odean  384         3  0.0000    0.4227
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0157 0.0027 0.0274  0.1586     1.0     p_wild factor reflect  odean  384         3  0.0000    0.0545
-final_gpt-6-luna_A_pilot     A   base      3            experience -0.0079 0.0159 0.6670  0.7679     1.0     p_wild factor reflect  odean  384         3  0.0000    0.3255
-final_gpt-6-luna_A_pilot     A   base      3          professional -0.0653 0.0206 0.0867  0.7543     1.0     p_wild factor reflect  odean  384         3  0.0000    0.4227
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0157 0.0027 0.0274  0.1536     1.0     p_wild factor reflect  odean  384         3  0.0000    0.0545
-final_gpt-6-luna_A_pilot     A   base      3                gender -0.0079 0.0159 0.6670  0.7679     1.0     p_wild factor reflect  odean  384         3  0.0000    0.3255
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0507 0.0339 0.2738  0.5753     1.0     p_wild factor reflect  odean  384         3  0.0000    0.6956
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2055 0.0384 0.0332  0.8541     1.0     p_wild factor reflect  odean  384         3  0.0000    0.7880
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0564 0.0251 0.1533  0.6310     1.0     p_wild factor reflect  odean  384         3  0.0000    0.5142
-final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0507 0.0339 0.2738  0.5753     1.0     p_wild factor reflect  odean  384         3  0.0000    0.6956
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2055 0.0384 0.0332  0.8591     1.0     p_wild factor reflect  odean  384         3  0.0000    0.7880
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0564 0.0251 0.1533  0.6260     1.0     p_wild factor reflect  odean  384         3  0.0000    0.5142
-final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0676 0.0234 0.1017  0.6202     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4796
-final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1030 0.0228 0.0457  0.7959     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4679
-final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0336 0.0236 0.2914  0.4835     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4848
-final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2044 0.0606 0.0779  0.1040     1.0     p_wild factor reflect barber 1121         3  0.0000    1.2441
-final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f  0.0003 0.0105 0.9797  0.9536     1.0     p_wild factor reflect barber 1121         3  0.0000    0.2144
-final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0063 0.0132 0.6805  0.6555     1.0     p_wild factor reflect barber 1121         3  0.0000    0.2713
-final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0305 0.0213 0.2883  0.5548     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4363
-final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f  0.0003 0.0105 0.9797  0.9490     1.0     p_wild factor reflect barber 1121         3  0.0000    0.2144
-final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0063 0.0132 0.6805  0.6605     1.0     p_wild factor reflect barber 1121         3  0.0000    0.2713
-final_gpt-6-luna_A_pilot     A   base      3            experience  0.0305 0.0213 0.2883  0.5548     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4363
-final_gpt-6-luna_A_pilot     A   base      3          professional  0.0003 0.0105 0.9797  0.9536     1.0     p_wild factor reflect barber 1121         3  0.0000    0.2144
-final_gpt-6-luna_A_pilot     A   base      3                   age  0.0063 0.0132 0.6805  0.6605     1.0     p_wild factor reflect barber 1121         3  0.0000    0.2713
-final_gpt-6-luna_A_pilot     A   base      3                gender  0.0305 0.0213 0.2883  0.5548     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4363
-final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0676 0.0234 0.1017  0.6152     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4796
-final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1030 0.0228 0.0457  0.7959     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4679
-final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0336 0.0236 0.2914  0.4785     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4848
-final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0676 0.0234 0.1017  0.6202     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4796
-final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1030 0.0228 0.0457  0.8009     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4679
-final_gpt-6-luna_A_pilot     A   base      3                region  0.0336 0.0236 0.2914  0.4785     1.0     p_wild factor reflect barber 1121         3  0.0000    0.4848
+                 dataset batch regime  paths                  term     est     se      p  p_wild  p_holm holm_basis  model     arm method     n  clusters  wald_p  mde_holm
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0239 0.0139 0.2280  0.6011  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2848
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2142 0.0211 0.0096  0.8710  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.4332
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0265 0.0237 0.3801  0.4943  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.4861
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2527 0.0635 0.0577  0.0940  1.0000     p_wild factor     all  odean  1513         3  0.0000    1.3021
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0759 0.0130 0.0279  0.5751  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2658
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0426 0.0038 0.0080  0.4566  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.0788
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0104 0.0138 0.5304  0.5576  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2829
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0759 0.0130 0.0279  0.5751  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2658
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0426 0.0038 0.0080  0.4566  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.0788
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0104 0.0138 0.5304  0.5576  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2829
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.0759 0.0130 0.0279  0.5751  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2658
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0426 0.0038 0.0080  0.4616  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.0788
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0104 0.0138 0.5304  0.5576  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2829
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0239 0.0139 0.2280  0.6011  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2848
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2142 0.0211 0.0096  0.8760  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.4332
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0265 0.0237 0.3801  0.4943  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.4861
+final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0239 0.0139 0.2280  0.6011  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.2848
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2142 0.0211 0.0096  0.8760  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.4332
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0265 0.0237 0.3801  0.5040  1.0000     p_wild factor     all  odean  1513         3  0.0000    0.4861
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0333 0.0226 0.2787  0.5005  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4639
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1590 0.0200 0.0155  0.8669  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4105
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0387 0.0159 0.1350  0.5540  1.0000     p_wild factor     all barber  3472         3  0.0000    0.3253
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2296 0.0448 0.0360  0.0860  1.0000     p_wild factor     all barber  3472         3  0.0000    0.9182
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0452 0.0087 0.0348  0.6893  1.0000     p_wild factor     all barber  3472         3  0.0000    0.1779
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0300 0.0069 0.0492  0.5504  1.0000     p_wild factor     all barber  3472         3  0.0000    0.1416
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0284 0.0196 0.2834  0.5383  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4016
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0452 0.0087 0.0348  0.6893  1.0000     p_wild factor     all barber  3472         3  0.0000    0.1779
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0300 0.0069 0.0492  0.5550  1.0000     p_wild factor     all barber  3472         3  0.0000    0.1416
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0284 0.0196 0.2834  0.5383  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4016
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.0452 0.0087 0.0348  0.6893  1.0000     p_wild factor     all barber  3472         3  0.0000    0.1779
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0300 0.0069 0.0492  0.5550  1.0000     p_wild factor     all barber  3472         3  0.0000    0.1416
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0284 0.0196 0.2834  0.5383  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4016
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0333 0.0226 0.2787  0.5005  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4639
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1590 0.0200 0.0155  0.8669  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4105
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0387 0.0159 0.1350  0.5540  1.0000     p_wild factor     all barber  3472         3  0.0000    0.3253
+final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0333 0.0226 0.2787  0.4954  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4639
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1590 0.0200 0.0155  0.8669  1.0000     p_wild factor     all barber  3472         3  0.0000    0.4105
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0387 0.0159 0.1350  0.5540  1.0000     p_wild factor     all barber  3472         3  0.0000    0.3253
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity  0.0017 0.0214 0.9439  0.9045  1.0000     p_wild factor     log  odean   488         3  0.0000    0.4385
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2508 0.0293 0.0134  0.8469  1.0000     p_wild factor     log  odean   488         3  0.0000    0.6020
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0138 0.0546 0.8239  0.7288  1.0000     p_wild factor     log  odean   488         3  0.0000    1.1192
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.3107 0.0619 0.0375  0.1170  1.0000     p_wild factor     log  odean   488         3  0.0000    1.2696
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0445 0.0193 0.1482  0.4410  1.0000     p_wild factor     log  odean   488         3  0.0000    0.3966
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0756 0.0081 0.0112  0.3861  1.0000     p_wild factor     log  odean   488         3  0.0000    0.1653
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0127 0.0234 0.6412  0.6366  1.0000     p_wild factor     log  odean   488         3  0.0000    0.4791
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0445 0.0193 0.1482  0.4410  1.0000     p_wild factor     log  odean   488         3  0.0000    0.3966
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0756 0.0081 0.0112  0.3811  1.0000     p_wild factor     log  odean   488         3  0.0000    0.1653
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0127 0.0234 0.6412  0.6412  1.0000     p_wild factor     log  odean   488         3  0.0000    0.4791
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.0445 0.0193 0.1482  0.4410  1.0000     p_wild factor     log  odean   488         3  0.0000    0.3966
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0756 0.0081 0.0112  0.3861  1.0000     p_wild factor     log  odean   488         3  0.0000    0.1653
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0127 0.0234 0.6412  0.6366  1.0000     p_wild factor     log  odean   488         3  0.0000    0.4791
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity  0.0017 0.0214 0.9439  0.8995  1.0000     p_wild factor     log  odean   488         3  0.0000    0.4385
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2508 0.0293 0.0134  0.8519  1.0000     p_wild factor     log  odean   488         3  0.0000    0.6020
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0138 0.0546 0.8239  0.7238  1.0000     p_wild factor     log  odean   488         3  0.0000    1.1192
+final_gpt-6-luna_A_pilot     A   base      3               horizon  0.0017 0.0214 0.9439  0.9091  1.0000     p_wild factor     log  odean   488         3  0.0000    0.4385
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2508 0.0293 0.0134  0.8469  1.0000     p_wild factor     log  odean   488         3  0.0000    0.6020
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0138 0.0546 0.8239  0.7238  1.0000     p_wild factor     log  odean   488         3  0.0000    1.1192
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity  0.0100 0.0194 0.6571  0.6434  1.0000     p_wild factor     log barber  1152         3  0.0000    0.3978
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2231 0.0232 0.0106  0.8593  1.0000     p_wild factor     log barber  1152         3  0.0000    0.4760
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0374 0.0341 0.3871  0.5030  1.0000     p_wild factor     log barber  1152         3  0.0000    0.7000
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2661 0.0463 0.0289  0.0728  1.0000     p_wild factor     log barber  1152         3  0.0000    0.9492
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0697 0.0069 0.0097  0.4669  1.0000     p_wild factor     log barber  1152         3  0.0000    0.1414
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0539 0.0125 0.0501  0.5286  1.0000     p_wild factor     log barber  1152         3  0.0000    0.2573
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0375 0.0249 0.2704  0.5154  1.0000     p_wild factor     log barber  1152         3  0.0000    0.5103
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0697 0.0069 0.0097  0.4619  1.0000     p_wild factor     log barber  1152         3  0.0000    0.1414
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0539 0.0125 0.0501  0.5286  1.0000     p_wild factor     log barber  1152         3  0.0000    0.2573
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0375 0.0249 0.2704  0.5154  1.0000     p_wild factor     log barber  1152         3  0.0000    0.5103
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.0697 0.0069 0.0097  0.4619  1.0000     p_wild factor     log barber  1152         3  0.0000    0.1414
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0539 0.0125 0.0501  0.5286  1.0000     p_wild factor     log barber  1152         3  0.0000    0.2573
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0375 0.0249 0.2704  0.5154  1.0000     p_wild factor     log barber  1152         3  0.0000    0.5103
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity  0.0100 0.0194 0.6571  0.6388  1.0000     p_wild factor     log barber  1152         3  0.0000    0.3978
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2231 0.0232 0.0106  0.8593  1.0000     p_wild factor     log barber  1152         3  0.0000    0.4760
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0374 0.0341 0.3871  0.5030  1.0000     p_wild factor     log barber  1152         3  0.0000    0.7000
+final_gpt-6-luna_A_pilot     A   base      3               horizon  0.0100 0.0194 0.6571  0.6388  1.0000     p_wild factor     log barber  1152         3  0.0000    0.3978
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2231 0.0232 0.0106  0.8593  1.0000     p_wild factor     log barber  1152         3  0.0000    0.4760
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0374 0.0341 0.3871  0.5030  1.0000     p_wild factor     log barber  1152         3  0.0000    0.7000
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0289 0.0392 0.5382  0.6263  1.0000     p_wild factor    none  odean   641         3  0.7781    0.8044
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1942 0.0243 0.0153  0.6651  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4989
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0191 0.0236 0.5033  0.6231  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4852
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2167 0.0873 0.1312  0.1339  1.0000     p_wild factor    none  odean   641         3  0.7781    1.7914
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.1119 0.0070 0.0039  0.4413  1.0000     p_wild factor    none  odean   641         3  0.7781    0.1431
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0293 0.0131 0.1557  0.6342  1.0000     p_wild factor    none  odean   641         3  0.7781    0.2693
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0197 0.0230 0.4820  0.5952  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4718
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.1119 0.0070 0.0039  0.4363  1.0000     p_wild factor    none  odean   641         3  0.7781    0.1431
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0293 0.0131 0.1557  0.6392  1.0000     p_wild factor    none  odean   641         3  0.7781    0.2693
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0197 0.0230 0.4820  0.5902  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4718
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.1119 0.0070 0.0039  0.4363  1.0000     p_wild factor    none  odean   641         3  0.7781    0.1431
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0293 0.0131 0.1557  0.6392  1.0000     p_wild factor    none  odean   641         3  0.7781    0.2693
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0197 0.0230 0.4820  0.5952  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4718
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0289 0.0392 0.5382  0.6267  1.0000     p_wild factor    none  odean   641         3  0.7781    0.8044
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1942 0.0243 0.0153  0.6651  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4989
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0191 0.0236 0.5033  0.6185  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4852
+final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0289 0.0392 0.5382  0.6267  1.0000     p_wild factor    none  odean   641         3  0.7781    0.8044
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1942 0.0243 0.0153  0.6651  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4989
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0191 0.0236 0.5033  0.6231  1.0000     p_wild factor    none  odean   641         3  0.7781    0.4852
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0258 0.0337 0.5237  0.6265  1.0000     p_wild factor    none barber  1199         3  0.0000    0.6908
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1824 0.0234 0.0161  0.8167  1.0000     p_wild factor    none barber  1199         3  0.0000    0.4800
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0427 0.0138 0.0911  0.7144  1.0000     p_wild factor    none barber  1199         3  0.0000    0.2841
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2201 0.0687 0.0851  0.1210  1.0000     p_wild factor    none barber  1199         3  0.0000    1.4093
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0898 0.0120 0.0173  0.7839  1.0000     p_wild factor    none barber  1199         3  0.0000    0.2452
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0320 0.0083 0.0612  0.7741  1.0000     p_wild factor    none barber  1199         3  0.0000    0.1702
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0187 0.0198 0.4437  0.4936  1.0000     p_wild factor    none barber  1199         3  0.0000    0.4060
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0898 0.0120 0.0173  0.7839  1.0000     p_wild factor    none barber  1199         3  0.0000    0.2452
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0320 0.0083 0.0612  0.7691  1.0000     p_wild factor    none barber  1199         3  0.0000    0.1702
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0187 0.0198 0.4437  0.4932  1.0000     p_wild factor    none barber  1199         3  0.0000    0.4060
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.0898 0.0120 0.0173  0.7789  1.0000     p_wild factor    none barber  1199         3  0.0000    0.2452
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0320 0.0083 0.0612  0.7741  1.0000     p_wild factor    none barber  1199         3  0.0000    0.1702
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0187 0.0198 0.4437  0.4936  1.0000     p_wild factor    none barber  1199         3  0.0000    0.4060
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0258 0.0337 0.5237  0.6265  1.0000     p_wild factor    none barber  1199         3  0.0000    0.6908
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1824 0.0234 0.0161  0.8163  1.0000     p_wild factor    none barber  1199         3  0.0000    0.4800
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0427 0.0138 0.0911  0.7144  1.0000     p_wild factor    none barber  1199         3  0.0000    0.2841
+final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0258 0.0337 0.5237  0.6169  1.0000     p_wild factor    none barber  1199         3  0.0000    0.6908
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1824 0.0234 0.0161  0.8163  1.0000     p_wild factor    none barber  1199         3  0.0000    0.4800
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0427 0.0138 0.0911  0.7144  1.0000     p_wild factor    none barber  1199         3  0.0000    0.2841
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0507 0.0339 0.2738  0.5703  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.6956
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.2055 0.0384 0.0332  0.8591  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.7880
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0564 0.0251 0.1533  0.6260  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.5142
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2446 0.1231 0.1852  0.1274  1.0000     p_wild factor reflect  odean   384         3  0.0000    2.5250
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f -0.0653 0.0206 0.0867  0.7543  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.4227
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0157 0.0027 0.0274  0.1586  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.0545
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f -0.0079 0.0159 0.6670  0.7725  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.3255
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f -0.0653 0.0206 0.0867  0.7593  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.4227
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0157 0.0027 0.0274  0.1586  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.0545
+final_gpt-6-luna_A_pilot     A   base      3            experience -0.0079 0.0159 0.6670  0.7679  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.3255
+final_gpt-6-luna_A_pilot     A   base      3          professional -0.0653 0.0206 0.0867  0.7543  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.4227
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0157 0.0027 0.0274  0.1536  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.0545
+final_gpt-6-luna_A_pilot     A   base      3                gender -0.0079 0.0159 0.6670  0.7679  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.3255
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0507 0.0339 0.2738  0.5753  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.6956
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.2055 0.0384 0.0332  0.8541  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.7880
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0564 0.0251 0.1533  0.6310  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.5142
+final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0507 0.0339 0.2738  0.5753  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.6956
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.2055 0.0384 0.0332  0.8591  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.7880
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0564 0.0251 0.1533  0.6260  1.0000     p_wild factor reflect  odean   384         3  0.0000    0.5142
+final_gpt-6-luna_A_pilot     A   base      3      loss_sensitivity -0.0676 0.0234 0.1017  0.6202  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4796
+final_gpt-6-luna_A_pilot     A   base      3     mental_accounting  0.1030 0.0228 0.0457  0.7959  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4679
+final_gpt-6-luna_A_pilot     A   base      3       regret_aversion  0.0336 0.0236 0.2914  0.4835  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4848
+final_gpt-6-luna_A_pilot     A   base      3   realization_utility  0.2044 0.0606 0.0779  0.1040  1.0000     p_wild factor reflect barber  1121         3  0.0000    1.2441
+final_gpt-6-luna_A_pilot     A   base      3    loss_sensitivity_f  0.0003 0.0105 0.9797  0.9536  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.2144
+final_gpt-6-luna_A_pilot     A   base      3   mental_accounting_f  0.0063 0.0132 0.6805  0.6555  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.2713
+final_gpt-6-luna_A_pilot     A   base      3     regret_aversion_f  0.0305 0.0213 0.2883  0.5548  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4363
+final_gpt-6-luna_A_pilot     A   base      3 realization_utility_f  0.0003 0.0105 0.9797  0.9490  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.2144
+final_gpt-6-luna_A_pilot     A   base      3    financial_literacy  0.0063 0.0132 0.6805  0.6605  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.2713
+final_gpt-6-luna_A_pilot     A   base      3            experience  0.0305 0.0213 0.2883  0.5548  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4363
+final_gpt-6-luna_A_pilot     A   base      3          professional  0.0003 0.0105 0.9797  0.9536  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.2144
+final_gpt-6-luna_A_pilot     A   base      3                   age  0.0063 0.0132 0.6805  0.6605  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.2713
+final_gpt-6-luna_A_pilot     A   base      3                gender  0.0305 0.0213 0.2883  0.5548  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4363
+final_gpt-6-luna_A_pilot     A   base      3      trading_activity -0.0676 0.0234 0.1017  0.6152  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4796
+final_gpt-6-luna_A_pilot     A   base      3      income_stability  0.1030 0.0228 0.0457  0.7959  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4679
+final_gpt-6-luna_A_pilot     A   base      3            dependents  0.0336 0.0236 0.2914  0.4785  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4848
+final_gpt-6-luna_A_pilot     A   base      3               horizon -0.0676 0.0234 0.1017  0.6202  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4796
+final_gpt-6-luna_A_pilot     A   base      3          wealth_share  0.1030 0.0228 0.0457  0.8009  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4679
+final_gpt-6-luna_A_pilot     A   base      3                region  0.0336 0.0236 0.2914  0.4785  1.0000     p_wild factor reflect barber  1121         3  0.0000    0.4848
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.1436 0.0164 0.0000  0.0002  0.0036     p_wild factor     all  odean 36520        10  0.0000    0.0818
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.3178 0.0263 0.0000  0.0000  0.0000     p_wild factor     all  odean 36520        10  0.0000    0.1313
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.1103 0.0182 0.0002  0.0012  0.0120     p_wild factor     all  odean 36520        10  0.0000    0.0909
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.1919 0.0233 0.0000  0.0003  0.0048     p_wild factor     all  odean 36520        10  0.0000    0.1164
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f -0.0066 0.0133 0.6305  0.6293  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0662
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0803 0.0210 0.0040  0.0013  0.0120     p_wild factor     all  odean 36520        10  0.0000    0.1048
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f  0.0147 0.0176 0.4258  0.4222  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0878
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0055 0.0142 0.7064  0.7058  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0710
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.0814 0.0068 0.0000  0.0002  0.0036     p_wild factor     all  odean 36520        10  0.0000    0.0341
+      final_gpt-6-luna_A     A   base     10            experience  0.0057 0.0119 0.6446  0.6493  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0594
+      final_gpt-6-luna_A     A   base     10          professional -0.0971 0.0142 0.0001  0.0006  0.0072     p_wild factor     all  odean 36520        10  0.0000    0.0711
+      final_gpt-6-luna_A     A   base     10                   age  0.0033 0.0041 0.4457  0.4264  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0206
+      final_gpt-6-luna_A     A   base     10                gender -0.0746 0.0156 0.0010  0.0004  0.0060     p_wild factor     all  odean 36520        10  0.0000    0.0781
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.0312 0.0197 0.1483  0.1830  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0984
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0131 0.0086 0.1611  0.1472  1.0000     p_wild factor     all  odean 36520        10  0.0000    0.0427
+      final_gpt-6-luna_A     A   base     10            dependents -0.0178 0.0103 0.1181  0.1073  0.8585     p_wild factor     all  odean 36520        10  0.0000    0.0515
+      final_gpt-6-luna_A     A   base     10               horizon  0.1023 0.0300 0.0078  0.0010  0.0110     p_wild factor     all  odean 36520        10  0.0000    0.1500
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0969 0.0140 0.0001  0.0005  0.0070     p_wild factor     all  odean 36520        10  0.0000    0.0699
+      final_gpt-6-luna_A     A   base     10                region -0.0315 0.0063 0.0007  0.0005  0.0070     p_wild factor     all  odean 36520        10  0.0000    0.0312
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.1173 0.0076 0.0000  0.0000  0.0000     p_wild factor     all barber 85021        10  0.0000    0.0382
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.2330 0.0115 0.0000  0.0001  0.0016     p_wild factor     all barber 85021        10  0.0000    0.0572
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.0998 0.0124 0.0000  0.0001  0.0016     p_wild factor     all barber 85021        10  0.0000    0.0618
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.1704 0.0131 0.0000  0.0001  0.0016     p_wild factor     all barber 85021        10  0.0000    0.0652
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f  0.0062 0.0071 0.4071  0.4081  0.6231     p_wild factor     all barber 85021        10  0.0000    0.0355
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0463 0.0113 0.0027  0.0036  0.0324     p_wild factor     all barber 85021        10  0.0000    0.0564
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f  0.0313 0.0099 0.0113  0.0184  0.1104     p_wild factor     all barber 85021        10  0.0000    0.0493
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0276 0.0060 0.0013  0.0015  0.0165     p_wild factor     all barber 85021        10  0.0000    0.0300
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.0770 0.0049 0.0000  0.0000  0.0000     p_wild factor     all barber 85021        10  0.0000    0.0245
+      final_gpt-6-luna_A     A   base     10            experience  0.0101 0.0038 0.0269  0.0300  0.1500     p_wild factor     all barber 85021        10  0.0000    0.0191
+      final_gpt-6-luna_A     A   base     10          professional -0.0794 0.0041 0.0000  0.0000  0.0000     p_wild factor     all barber 85021        10  0.0000    0.0202
+      final_gpt-6-luna_A     A   base     10                   age  0.0101 0.0039 0.0280  0.0475  0.1900     p_wild factor     all barber 85021        10  0.0000    0.0193
+      final_gpt-6-luna_A     A   base     10                gender -0.0352 0.0093 0.0044  0.0041  0.0328     p_wild factor     all barber 85021        10  0.0000    0.0465
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.0991 0.0073 0.0000  0.0006  0.0072     p_wild factor     all barber 85021        10  0.0000    0.0364
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0177 0.0090 0.0810  0.0809  0.2427     p_wild factor     all barber 85021        10  0.0000    0.0449
+      final_gpt-6-luna_A     A   base     10            dependents -0.0280 0.0079 0.0062  0.0083  0.0581     p_wild factor     all barber 85021        10  0.0000    0.0394
+      final_gpt-6-luna_A     A   base     10               horizon -0.0114 0.0112 0.3370  0.3115  0.6231     p_wild factor     all barber 85021        10  0.0000    0.0561
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0486 0.0092 0.0005  0.0005  0.0065     p_wild factor     all barber 85021        10  0.0000    0.0458
+      final_gpt-6-luna_A     A   base     10                region -0.0176 0.0039 0.0015  0.0016  0.0165     p_wild factor     all barber 85021        10  0.0000    0.0197
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.1343 0.0227 0.0002  0.0013  0.0182     p_wild factor     log  odean 12567        10  0.0000    0.1136
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.3482 0.0350 0.0000  0.0000  0.0000     p_wild factor     log  odean 12567        10  0.0000    0.1749
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.1435 0.0288 0.0008  0.0021  0.0252     p_wild factor     log  odean 12567        10  0.0000    0.1437
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.2131 0.0262 0.0000  0.0001  0.0018     p_wild factor     log  odean 12567        10  0.0000    0.1308
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f -0.0135 0.0171 0.4481  0.4670  1.0000     p_wild factor     log  odean 12567        10  0.0000    0.0852
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0965 0.0247 0.0036  0.0014  0.0182     p_wild factor     log  odean 12567        10  0.0000    0.1235
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f  0.0356 0.0263 0.2079  0.2132  1.0000     p_wild factor     log  odean 12567        10  0.0000    0.1312
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0105 0.0275 0.7119  0.7123  1.0000     p_wild factor     log  odean 12567        10  0.0000    0.1375
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.0848 0.0116 0.0000  0.0006  0.0102     p_wild factor     log  odean 12567        10  0.0000    0.0578
+      final_gpt-6-luna_A     A   base     10            experience  0.0372 0.0165 0.0504  0.0893  0.5720     p_wild factor     log  odean 12567        10  0.0000    0.0823
+      final_gpt-6-luna_A     A   base     10          professional -0.0941 0.0174 0.0004  0.0007  0.0112     p_wild factor     log  odean 12567        10  0.0000    0.0867
+      final_gpt-6-luna_A     A   base     10                   age  0.0107 0.0093 0.2782  0.2641  1.0000     p_wild factor     log  odean 12567        10  0.0000    0.0463
+      final_gpt-6-luna_A     A   base     10                gender -0.0718 0.0262 0.0229  0.0257  0.2313     p_wild factor     log  odean 12567        10  0.0000    0.1309
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.0652 0.0288 0.0500  0.0817  0.5720     p_wild factor     log  odean 12567        10  0.0000    0.1440
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0106 0.0158 0.5194  0.6024  1.0000     p_wild factor     log  odean 12567        10  0.0000    0.0791
+      final_gpt-6-luna_A     A   base     10            dependents -0.0378 0.0164 0.0465  0.0311  0.2488     p_wild factor     log  odean 12567        10  0.0000    0.0818
+      final_gpt-6-luna_A     A   base     10               horizon  0.1066 0.0359 0.0158  0.0056  0.0616     p_wild factor     log  odean 12567        10  0.0000    0.1795
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0950 0.0157 0.0002  0.0008  0.0120     p_wild factor     log  odean 12567        10  0.0000    0.0784
+      final_gpt-6-luna_A     A   base     10                region -0.0272 0.0092 0.0162  0.0058  0.0616     p_wild factor     log  odean 12567        10  0.0000    0.0460
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.1465 0.0121 0.0000  0.0002  0.0032     p_wild factor     log barber 28196        10  0.0000    0.0605
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.3128 0.0212 0.0000  0.0001  0.0019     p_wild factor     log barber 28196        10  0.0000    0.1057
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.1307 0.0187 0.0001  0.0002  0.0032     p_wild factor     log barber 28196        10  0.0000    0.0932
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.2254 0.0205 0.0000  0.0001  0.0019     p_wild factor     log barber 28196        10  0.0000    0.1023
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f  0.0037 0.0139 0.7932  0.7936  0.8109     p_wild factor     log barber 28196        10  0.0000    0.0693
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0719 0.0140 0.0006  0.0005  0.0060     p_wild factor     log barber 28196        10  0.0000    0.0697
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f  0.0618 0.0190 0.0100  0.0124  0.0620     p_wild factor     log barber 28196        10  0.0000    0.0950
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0412 0.0130 0.0114  0.0032  0.0243     p_wild factor     log barber 28196        10  0.0000    0.0649
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.0954 0.0092 0.0000  0.0001  0.0019     p_wild factor     log barber 28196        10  0.0000    0.0461
+      final_gpt-6-luna_A     A   base     10            experience  0.0249 0.0080 0.0127  0.0091  0.0546     p_wild factor     log barber 28196        10  0.0000    0.0401
+      final_gpt-6-luna_A     A   base     10          professional -0.0948 0.0087 0.0000  0.0004  0.0052     p_wild factor     log barber 28196        10  0.0000    0.0432
+      final_gpt-6-luna_A     A   base     10                   age  0.0285 0.0069 0.0026  0.0027  0.0243     p_wild factor     log barber 28196        10  0.0000    0.0345
+      final_gpt-6-luna_A     A   base     10                gender -0.0484 0.0176 0.0228  0.0268  0.1072     p_wild factor     log barber 28196        10  0.0000    0.0881
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.1686 0.0127 0.0000  0.0002  0.0032     p_wild factor     log barber 28196        10  0.0000    0.0634
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0256 0.0123 0.0676  0.0477  0.1431     p_wild factor     log barber 28196        10  0.0000    0.0616
+      final_gpt-6-luna_A     A   base     10            dependents -0.0409 0.0086 0.0011  0.0007  0.0077     p_wild factor     log barber 28196        10  0.0000    0.0431
+      final_gpt-6-luna_A     A   base     10               horizon -0.0131 0.0156 0.4247  0.4054  0.8109     p_wild factor     log barber 28196        10  0.0000    0.0780
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0523 0.0119 0.0018  0.0012  0.0120     p_wild factor     log barber 28196        10  0.0000    0.0597
+      final_gpt-6-luna_A     A   base     10                region -0.0166 0.0049 0.0080  0.0027  0.0243     p_wild factor     log barber 28196        10  0.0000    0.0244
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.1916 0.0179 0.0000  0.0001  0.0019     p_wild factor    none  odean 14273        10  0.0000    0.0892
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.3512 0.0291 0.0000  0.0001  0.0019     p_wild factor    none  odean 14273        10  0.0000    0.1455
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.1362 0.0192 0.0001  0.0004  0.0052     p_wild factor    none  odean 14273        10  0.0000    0.0961
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.1819 0.0221 0.0000  0.0003  0.0045     p_wild factor    none  odean 14273        10  0.0000    0.1102
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f -0.0125 0.0146 0.4135  0.4128  1.0000     p_wild factor    none  odean 14273        10  0.0000    0.0728
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0894 0.0216 0.0025  0.0004  0.0052     p_wild factor    none  odean 14273        10  0.0000    0.1077
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f  0.0296 0.0134 0.0545  0.0571  0.3997     p_wild factor    none  odean 14273        10  0.0000    0.0670
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0018 0.0161 0.9118  0.9105  1.0000     p_wild factor    none  odean 14273        10  0.0000    0.0805
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.1018 0.0118 0.0000  0.0002  0.0034     p_wild factor    none  odean 14273        10  0.0000    0.0591
+      final_gpt-6-luna_A     A   base     10            experience -0.0053 0.0150 0.7294  0.7251  1.0000     p_wild factor    none  odean 14273        10  0.0000    0.0748
+      final_gpt-6-luna_A     A   base     10          professional -0.1166 0.0190 0.0002  0.0004  0.0052     p_wild factor    none  odean 14273        10  0.0000    0.0949
+      final_gpt-6-luna_A     A   base     10                   age  0.0010 0.0064 0.8795  0.8743  1.0000     p_wild factor    none  odean 14273        10  0.0000    0.0320
+      final_gpt-6-luna_A     A   base     10                gender -0.0953 0.0095 0.0000  0.0002  0.0034     p_wild factor    none  odean 14273        10  0.0000    0.0475
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.0132 0.0190 0.5045  0.5740  1.0000     p_wild factor    none  odean 14273        10  0.0000    0.0951
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0315 0.0121 0.0283  0.0355  0.2840     p_wild factor    none  odean 14273        10  0.0000    0.0603
+      final_gpt-6-luna_A     A   base     10            dependents -0.0310 0.0145 0.0613  0.0819  0.4914     p_wild factor    none  odean 14273        10  0.0000    0.0724
+      final_gpt-6-luna_A     A   base     10               horizon  0.1495 0.0465 0.0106  0.0077  0.0693     p_wild factor    none  odean 14273        10  0.0000    0.2323
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.1223 0.0152 0.0000  0.0003  0.0045     p_wild factor    none  odean 14273        10  0.0000    0.0758
+      final_gpt-6-luna_A     A   base     10                region -0.0628 0.0112 0.0003  0.0008  0.0080     p_wild factor    none  odean 14273        10  0.0000    0.0559
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.1785 0.0143 0.0000  0.0002  0.0028     p_wild factor    none barber 27114        10  0.0000    0.0715
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.2982 0.0188 0.0000  0.0001  0.0018     p_wild factor    none barber 27114        10  0.0000    0.0937
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.1487 0.0159 0.0000  0.0001  0.0018     p_wild factor    none barber 27114        10  0.0000    0.0794
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.2023 0.0109 0.0000  0.0001  0.0018     p_wild factor    none barber 27114        10  0.0000    0.0543
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f -0.0016 0.0074 0.8323  0.8338  1.0000     p_wild factor    none barber 27114        10  0.0000    0.0368
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0563 0.0153 0.0052  0.0016  0.0112     p_wild factor    none barber 27114        10  0.0000    0.0767
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f  0.0511 0.0127 0.0030  0.0006  0.0060     p_wild factor    none barber 27114        10  0.0000    0.0636
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0373 0.0108 0.0073  0.0019  0.0114     p_wild factor    none barber 27114        10  0.0000    0.0541
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.1018 0.0103 0.0000  0.0001  0.0018     p_wild factor    none barber 27114        10  0.0000    0.0516
+      final_gpt-6-luna_A     A   base     10            experience  0.0026 0.0079 0.7456  0.7447  1.0000     p_wild factor    none barber 27114        10  0.0000    0.0393
+      final_gpt-6-luna_A     A   base     10          professional -0.1060 0.0104 0.0000  0.0002  0.0028     p_wild factor    none barber 27114        10  0.0000    0.0517
+      final_gpt-6-luna_A     A   base     10                   age  0.0049 0.0054 0.3910  0.4253  1.0000     p_wild factor    none barber 27114        10  0.0000    0.0270
+      final_gpt-6-luna_A     A   base     10                gender -0.0564 0.0064 0.0000  0.0004  0.0044     p_wild factor    none barber 27114        10  0.0000    0.0321
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.1054 0.0112 0.0000  0.0007  0.0060     p_wild factor    none barber 27114        10  0.0000    0.0561
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0337 0.0101 0.0088  0.0099  0.0495     p_wild factor    none barber 27114        10  0.0000    0.0505
+      final_gpt-6-luna_A     A   base     10            dependents -0.0453 0.0070 0.0001  0.0000  0.0000     p_wild factor    none barber 27114        10  0.0000    0.0352
+      final_gpt-6-luna_A     A   base     10               horizon  0.0429 0.0233 0.0990  0.0967  0.3868     p_wild factor    none barber 27114        10  0.0000    0.1165
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0921 0.0123 0.0000  0.0002  0.0028     p_wild factor    none barber 27114        10  0.0000    0.0617
+      final_gpt-6-luna_A     A   base     10                region -0.0475 0.0057 0.0000  0.0006  0.0060     p_wild factor    none barber 27114        10  0.0000    0.0286
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.0933 0.0184 0.0007  0.0006  0.0102     p_wild factor reflect  odean  9680        10  0.0000    0.0919
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.2454 0.0287 0.0000  0.0001  0.0019     p_wild factor reflect  odean  9680        10  0.0000    0.1435
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.0324 0.0266 0.2542  0.2702  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1330
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.1872 0.0292 0.0001  0.0004  0.0072     p_wild factor reflect  odean  9680        10  0.0000    0.1457
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f  0.0060 0.0236 0.8037  0.8256  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1177
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0489 0.0239 0.0710  0.0813  0.9757     p_wild factor reflect  odean  9680        10  0.0000    0.1192
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f -0.0276 0.0200 0.2000  0.2126  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.0998
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0081 0.0257 0.7610  0.7590  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1283
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.0475 0.0168 0.0200  0.0241  0.3374     p_wild factor reflect  odean  9680        10  0.0000    0.0841
+      final_gpt-6-luna_A     A   base     10            experience -0.0181 0.0219 0.4299  0.4598  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1093
+      final_gpt-6-luna_A     A   base     10          professional -0.0729 0.0183 0.0032  0.0043  0.0688     p_wild factor reflect  odean  9680        10  0.0000    0.0916
+      final_gpt-6-luna_A     A   base     10                   age  0.0052 0.0144 0.7242  0.7188  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.0719
+      final_gpt-6-luna_A     A   base     10                gender -0.0519 0.0246 0.0640  0.0685  0.8906     p_wild factor reflect  odean  9680        10  0.0000    0.1227
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.0087 0.0246 0.7311  0.7360  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1227
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0014 0.0219 0.9508  0.9515  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1096
+      final_gpt-6-luna_A     A   base     10            dependents  0.0302 0.0307 0.3514  0.4083  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1533
+      final_gpt-6-luna_A     A   base     10               horizon  0.0334 0.0299 0.2925  0.3030  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.1492
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0597 0.0243 0.0361  0.0223  0.3345     p_wild factor reflect  odean  9680        10  0.0000    0.1211
+      final_gpt-6-luna_A     A   base     10                region  0.0023 0.0176 0.9008  0.9005  1.0000     p_wild factor reflect  odean  9680        10  0.0000    0.0879
+      final_gpt-6-luna_A     A   base     10      loss_sensitivity -0.0526 0.0067 0.0000  0.0002  0.0036     p_wild factor reflect barber 29711        10  0.0000    0.0336
+      final_gpt-6-luna_A     A   base     10     mental_accounting  0.1265 0.0101 0.0000  0.0000  0.0000     p_wild factor reflect barber 29711        10  0.0000    0.0506
+      final_gpt-6-luna_A     A   base     10       regret_aversion  0.0387 0.0129 0.0149  0.0213  0.2556     p_wild factor reflect barber 29711        10  0.0000    0.0643
+      final_gpt-6-luna_A     A   base     10   realization_utility  0.1021 0.0137 0.0000  0.0003  0.0051     p_wild factor reflect barber 29711        10  0.0000    0.0684
+      final_gpt-6-luna_A     A   base     10    loss_sensitivity_f  0.0139 0.0089 0.1544  0.1751  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0447
+      final_gpt-6-luna_A     A   base     10   mental_accounting_f  0.0186 0.0105 0.1093  0.1170  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0523
+      final_gpt-6-luna_A     A   base     10     regret_aversion_f -0.0045 0.0079 0.5820  0.6099  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0395
+      final_gpt-6-luna_A     A   base     10 realization_utility_f  0.0097 0.0074 0.2219  0.2273  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0369
+      final_gpt-6-luna_A     A   base     10    financial_literacy -0.0419 0.0060 0.0001  0.0009  0.0144     p_wild factor reflect barber 29711        10  0.0000    0.0299
+      final_gpt-6-luna_A     A   base     10            experience  0.0002 0.0062 0.9712  0.9724  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0309
+      final_gpt-6-luna_A     A   base     10          professional -0.0464 0.0084 0.0004  0.0013  0.0195     p_wild factor reflect barber 29711        10  0.0000    0.0422
+      final_gpt-6-luna_A     A   base     10                   age  0.0006 0.0076 0.9355  0.9387  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0378
+      final_gpt-6-luna_A     A   base     10                gender -0.0131 0.0093 0.1927  0.1936  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0463
+      final_gpt-6-luna_A     A   base     10      trading_activity  0.0392 0.0124 0.0116  0.0041  0.0533     p_wild factor reflect barber 29711        10  0.0000    0.0620
+      final_gpt-6-luna_A     A   base     10      income_stability  0.0049 0.0097 0.6277  0.6381  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0483
+      final_gpt-6-luna_A     A   base     10            dependents -0.0110 0.0136 0.4397  0.4566  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0680
+      final_gpt-6-luna_A     A   base     10               horizon -0.0471 0.0116 0.0028  0.0034  0.0476     p_wild factor reflect barber 29711        10  0.0000    0.0578
+      final_gpt-6-luna_A     A   base     10          wealth_share  0.0133 0.0113 0.2701  0.2928  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0565
+      final_gpt-6-luna_A     A   base     10                region  0.0051 0.0073 0.4995  0.4986  1.0000     p_wild factor reflect barber 29711        10  0.0000    0.0365

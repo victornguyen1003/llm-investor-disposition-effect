@@ -1,0 +1,26 @@
+{
+  "dataset": "final_gpt-6-luna_A_paths10_19",
+  "model": "gpt-6-luna",
+  "runs": 360,
+  "status_counts": {
+    "complete": 360
+  },
+  "calls": 5640,
+  "calls_per_run": 15.666666666666666,
+  "mean_input_tokens": 952.1553191489362,
+  "mean_output_tokens": 340.27216312056737,
+  "mean_reasoning_tokens": 122.65851063829787,
+  "usage_priced_usd_total": 0.7482915499999986,
+  "cost_per_run_usd": 0.002078587638888885,
+  "cost_per_call_usd": 0.0001326758067375884,
+  "invalid_rate": 0.0,
+  "fallback_rate": 0.0,
+  "incomplete_rate": 0.0,
+  "rejected_orders_per_decision": 0.0,
+  "rate_429": 0.0,
+  "concurrency": 8,
+  "service_tiers": {
+    "flex": 5640
+  },
+  "note": "Usage-priced cost counts every call in the logs, cached or not, so it is what the stage costs from an empty cache. Rates are per call attempt."
+}

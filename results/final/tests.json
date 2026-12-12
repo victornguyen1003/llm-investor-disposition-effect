@@ -1,7 +1,8 @@
 {
-  "written": "2026-12-12T06:26:13+00:00",
+  "written": "2026-12-12T16:50:03+00:00",
   "datasets": {
-    "pilot": "final_gpt-6-luna_A_pilot"
+    "pilot": "final_gpt-6-luna_A_pilot",
+    "A": "final_gpt-6-luna_A"
   },
   "benchmark_barber_2007_individuals": {
     "PGR": 0.0439,
@@ -9,6 +10,11 @@
     "ratio": 2.62874251497006,
     "page": 433,
     "note": "Qualitative reference only (direction and PGR/PLR ratio); daily field data."
+  },
+  "rq3_out_of_sample": {},
+  "fixed_20_paths": {
+    "dataset": "final_gpt-6-luna_A+final_gpt-6-luna_A_paths10_19",
+    "paths": 20
   },
   "mde_paths_from_pilot": {
     "method": "simulated t-test on per-path level-1 minus level-0 differences, residuals resampled from the pilot (see analysis/final.py, mde_paths)",
