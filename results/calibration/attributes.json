@@ -1,0 +1,74 @@
+{
+  "younger_age": 32,
+  "older_age": 59,
+  "younger_age_exact": 31.911,
+  "older_age_exact": 59.087,
+  "younger_bins": [
+    "20--30 Years",
+    "31--40 Years"
+  ],
+  "older_bins": [
+    "41--50 Years",
+    "51--60 Years",
+    "61Years & Over"
+  ],
+  "excluded_bins": [
+    "0--19 Years",
+    "Others (Institutions)"
+  ],
+  "method": "Median age within each group of bins by linear interpolation inside the bin that holds the median ([20, 31), [31, 41), ...); individuals only; rounded to whole years.",
+  "source_title": "2026/11 Investors with Trading Accounts by Age",
+  "table_edition": "2026/11",
+  "source_url": null,
+  "file": "data/investor_statistics.csv",
+  "brackets": [
+    {
+      "label": "0--19 Years",
+      "lo": 0,
+      "hi": 19,
+      "male": 483079.0,
+      "female": 443148.0,
+      "total": 926227.0
+    },
+    {
+      "label": "20--30 Years",
+      "lo": 20,
+      "hi": 30,
+      "male": 998013.0,
+      "female": 975336.0,
+      "total": 1973349.0
+    },
+    {
+      "label": "31--40 Years",
+      "lo": 31,
+      "hi": 40,
+      "male": 1198020.0,
+      "female": 1214760.0,
+      "total": 2412780.0
+    },
+    {
+      "label": "41--50 Years",
+      "lo": 41,
+      "hi": 50,
+      "male": 1299597.0,
+      "female": 1454820.0,
+      "total": 2754417.0
+    },
+    {
+      "label": "51--60 Years",
+      "lo": 51,
+      "hi": 60,
+      "male": 1099032.0,
+      "female": 1325219.0,
+      "total": 2424251.0
+    },
+    {
+      "label": "61Years & Over",
+      "lo": 61,
+      "hi": null,
+      "male": 1998074.0,
+      "female": 2253263.0,
+      "total": 4251337.0
+    }
+  ]
+}

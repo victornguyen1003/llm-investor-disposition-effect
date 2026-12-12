@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-investors"
+version = "0.1.0"
+description = "LLM investor agents and the disposition effect: final run"
+requires-python = ">=3.11"
+# Exact versions used for the competition runs are pinned in requirements.txt.
+dependencies = [
+    "openai>=3.50", "numpy", "pandas", "pyarrow", "scipy", "statsmodels", "matplotlib",
+    "streamlit>=1.37", "rich", "PyYAML",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+calibrate = "llm_investors.calibration.report:main"
+run-final = "llm_investors.sim.run_final:main"
+build-dataset = "llm_investors.measure.dataset:cli"
+analyze-final = "llm_investors.analysis.final:cli"
+stage-stats = "llm_investors.sim.stage_stats:main"
+cache-stats = "llm_investors.sim.cache_stats:main"
+publish-logs = "llm_investors.sim.publish_logs:main"
+final-viewer = "llm_investors.app.launch:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
