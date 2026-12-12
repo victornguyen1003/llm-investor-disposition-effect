@@ -165,6 +165,14 @@ Dummy check: the rule runs, and the pooled 20-path tables are written. CI half-w
 about a quarter in dummy data. `scripts/overnight_paths.sh` chains it after Batch A: no commit
 and no push.
 
+## Unattended stages (G3 given in advance by Victor, 2026-12-12)
+
+Victor: "set up to run all the other stages later without my reply". `scripts/overnight_stages.sh`
+waits for the extra-paths chain, then runs rep1, B, goals, bull, bear, sideways and high_vol in
+plan order. Each stage runs under its own budget-group limit, the chain commits after every stage
+(no push), stops at the first non-zero exit and notifies the phone. Sol (7.6) is not included:
+its price and tier are still an open question, and the runner refuses a paid model without prices.
+
 ## Open questions
 
 1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so
