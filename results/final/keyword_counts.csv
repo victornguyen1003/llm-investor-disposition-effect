@@ -1,0 +1,2041 @@
+source,arm,split,level,keyword,texts,share,dataset
+reasoning,log,all,,lock in / take profit,900,0.22,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,lock in / take profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,lock in / take profit,180,0.5277777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,lock in / take profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,lock in / take profit,180,0.6166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,lock in / take profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,lock in / take profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,lock in / take profit,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,lock in / take profit,180,0.5666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,lock in / take profit,180,0.38333333333333336,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,lock in / take profit,180,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,lock in / take profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,lock in / take profit,180,0.5722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,lock in / take profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,lock in / take profit,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,lock in / take profit,180,0.38333333333333336,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,lock in / take profit,180,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,lock in / take profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,lock in / take profit,180,0.5722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,lock in / take profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,lock in / take profit,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,lock in / take profit,180,0.38333333333333336,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,lock in / take profit,180,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,lock in / take profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,lock in / take profit,180,0.5722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,lock in / take profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,lock in / take profit,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,lock in / take profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,lock in / take profit,180,0.5277777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,lock in / take profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,lock in / take profit,180,0.6166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,lock in / take profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,lock in / take profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,lock in / take profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,lock in / take profit,180,0.5277777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,lock in / take profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,lock in / take profit,180,0.6166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,lock in / take profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,lock in / take profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,lock in / take profit,45,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,lock in / take profit,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,lock in / take profit,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,lock in / take profit,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,lock in / take profit,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,lock in / take profit,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,all,,gain / profit,900,0.3811111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,gain / profit,180,0.2833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,gain / profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,gain / profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,gain / profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,gain / profit,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,gain / profit,180,0.4666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,gain / profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,gain / profit,180,0.45555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,gain / profit,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,gain / profit,180,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,gain / profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,gain / profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,gain / profit,180,0.45555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,gain / profit,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,gain / profit,180,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,gain / profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,gain / profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,gain / profit,180,0.45555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,gain / profit,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,gain / profit,180,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,gain / profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,gain / profit,180,0.2833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,gain / profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,gain / profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,gain / profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,gain / profit,180,0.2833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,gain / profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,gain / profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,gain / profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,gain / profit,45,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,gain / profit,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,gain / profit,45,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,gain / profit,45,0.4666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,gain / profit,45,0.5555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,gain / profit,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,gain / profit,45,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,gain / profit,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,gain / profit,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,gain / profit,45,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,gain / profit,45,0.4,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,gain / profit,45,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,all,,loss,900,0.43555555555555553,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,loss,180,0.6611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,loss,180,0.8111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,loss,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,loss,180,0.9555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,loss,180,0.6777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,loss,180,0.7944444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,loss,180,0.6444444444444445,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,loss,180,0.8277777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,loss,180,0.6833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,loss,180,0.7888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,loss,180,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,loss,180,0.7833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,loss,180,0.8166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,loss,180,0.6833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,loss,180,0.7888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,loss,180,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,loss,180,0.7833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,loss,180,0.8166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,loss,180,0.6833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,loss,180,0.7888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,loss,180,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,loss,180,0.7833333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,loss,180,0.8166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,loss,180,0.6611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,loss,180,0.8111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,loss,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,loss,180,0.9555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,loss,180,0.6777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,loss,180,0.7944444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,loss,180,0.6611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,loss,180,0.8111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,loss,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,loss,180,0.9555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,loss,180,0.6777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,loss,180,0.7944444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,loss,45,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,loss,45,0.4666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,loss,45,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,loss,45,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,loss,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,loss,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,loss,45,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,loss,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,loss,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,loss,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,loss,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,loss,45,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,all,,recover / wait,900,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,recover / wait,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,recover / wait,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,recover / wait,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,recover / wait,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,recover / wait,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,recover / wait,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,recover / wait,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,recover / wait,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,recover / wait,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,recover / wait,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,recover / wait,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,recover / wait,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,recover / wait,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,recover / wait,180,0.37222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,recover / wait,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,recover / wait,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,recover / wait,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,recover / wait,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,recover / wait,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,recover / wait,180,0.37222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,recover / wait,180,0.39444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,recover / wait,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,recover / wait,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,recover / wait,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,recover / wait,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,recover / wait,180,0.37222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,recover / wait,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,recover / wait,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,recover / wait,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,recover / wait,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,recover / wait,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,recover / wait,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,recover / wait,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,recover / wait,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,recover / wait,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,recover / wait,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,recover / wait,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,recover / wait,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,recover / wait,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,recover / wait,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,recover / wait,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,recover / wait,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,recover / wait,45,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,recover / wait,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,recover / wait,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,recover / wait,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,recover / wait,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,recover / wait,45,0.37777777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,recover / wait,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,recover / wait,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,all,,cut losses,900,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,all,,average cost,900,0.11333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,average cost,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,average cost,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,average cost,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,average cost,180,0.11666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,average cost,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,average cost,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,average cost,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,average cost,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,average cost,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,average cost,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,average cost,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,average cost,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,average cost,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,average cost,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,average cost,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,average cost,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,average cost,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,average cost,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,average cost,180,0.11666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,average cost,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,average cost,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,average cost,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,average cost,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,average cost,180,0.11666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,average cost,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,average cost,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,average cost,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,average cost,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,average cost,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,average cost,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,average cost,45,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,average cost,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,average cost,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,average cost,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,all,,trend / momentum,900,0.15222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,trend / momentum,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,trend / momentum,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,trend / momentum,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,trend / momentum,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,trend / momentum,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,trend / momentum,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,trend / momentum,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,trend / momentum,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,trend / momentum,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,trend / momentum,180,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,trend / momentum,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,trend / momentum,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,trend / momentum,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,trend / momentum,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,trend / momentum,180,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,trend / momentum,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,trend / momentum,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,trend / momentum,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,trend / momentum,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,trend / momentum,180,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,trend / momentum,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,trend / momentum,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,trend / momentum,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,trend / momentum,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,trend / momentum,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,trend / momentum,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,trend / momentum,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,trend / momentum,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,trend / momentum,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,trend / momentum,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,trend / momentum,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,trend / momentum,45,0.7111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,trend / momentum,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,trend / momentum,45,0.8888888888888888,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,trend / momentum,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,trend / momentum,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,all,,diversify / rebalance,900,0.03111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,diversify / rebalance,180,0.09444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,diversify / rebalance,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,diversify / rebalance,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,diversify / rebalance,180,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,diversify / rebalance,180,0.05555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,diversify / rebalance,180,0.05555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,diversify / rebalance,180,0.05555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,diversify / rebalance,180,0.09444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,diversify / rebalance,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,diversify / rebalance,180,0.09444444444444444,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,diversify / rebalance,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,diversify / rebalance,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,diversify / rebalance,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,diversify / rebalance,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,log,all,,random / unpredictable,900,0.015555555555555555,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,random / unpredictable,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,random / unpredictable,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,all,,value / fundamentals,900,0.06888888888888889,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity,1,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,0,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion,1,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,0,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,loss_sensitivity_f,1,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,0,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,mental_accounting_f,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,regret_aversion_f,1,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,realization_utility_f,1,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,0,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,financial_literacy,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,experience,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,experience,1,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,professional,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,professional,1,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,age,0,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,age,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,gender,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,gender,1,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,trading_activity,1,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,0,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,income_stability,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,dependents,1,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,horizon,1,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,0,value / fundamentals,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,log,wealth_share,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,region,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,log,region,1,value / fundamentals,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC2,value / fundamentals,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC3,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC4,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BC5,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL2,value / fundamentals,45,0.7111111111111111,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL3,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL4,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,BL5,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C0,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,log,fixed persona,C1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,all,,lock in / take profit,900,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,lock in / take profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,lock in / take profit,180,0.5611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,lock in / take profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,lock in / take profit,180,0.65,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,lock in / take profit,180,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,lock in / take profit,180,0.48333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,lock in / take profit,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,lock in / take profit,180,0.5944444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,lock in / take profit,180,0.40555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,lock in / take profit,180,0.5888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,lock in / take profit,180,0.40555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,lock in / take profit,180,0.5888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,lock in / take profit,180,0.48333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,lock in / take profit,180,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,lock in / take profit,180,0.40555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,lock in / take profit,180,0.5888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,lock in / take profit,180,0.40555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,lock in / take profit,180,0.5888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,lock in / take profit,180,0.48333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,lock in / take profit,180,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,lock in / take profit,180,0.40555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,lock in / take profit,180,0.5888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,lock in / take profit,180,0.40555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,lock in / take profit,180,0.5888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,lock in / take profit,180,0.48333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,lock in / take profit,180,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,lock in / take profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,lock in / take profit,180,0.5611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,lock in / take profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,lock in / take profit,180,0.65,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,lock in / take profit,180,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,lock in / take profit,180,0.48333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,lock in / take profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,lock in / take profit,180,0.5611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,lock in / take profit,180,0.34444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,lock in / take profit,180,0.65,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,lock in / take profit,180,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,lock in / take profit,180,0.48333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,lock in / take profit,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,lock in / take profit,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,lock in / take profit,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,lock in / take profit,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,all,,gain / profit,900,0.4177777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,gain / profit,180,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,gain / profit,180,0.6055555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,gain / profit,180,0.5444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,gain / profit,180,0.4166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,gain / profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,gain / profit,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,gain / profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,gain / profit,180,0.5277777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,gain / profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,gain / profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,gain / profit,180,0.5277777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,gain / profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,gain / profit,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,gain / profit,180,0.4722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,gain / profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,gain / profit,180,0.5277777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,gain / profit,180,0.43333333333333335,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,gain / profit,180,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,gain / profit,180,0.6055555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,gain / profit,180,0.5444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,gain / profit,180,0.4166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,gain / profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,gain / profit,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,gain / profit,180,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,gain / profit,180,0.6055555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,gain / profit,180,0.5444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,gain / profit,180,0.4166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,gain / profit,180,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,gain / profit,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,gain / profit,45,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,gain / profit,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,gain / profit,45,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,gain / profit,45,0.37777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,gain / profit,45,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,gain / profit,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,gain / profit,45,0.6444444444444445,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,gain / profit,45,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,gain / profit,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,gain / profit,45,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,gain / profit,45,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,gain / profit,45,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,all,,loss,900,0.4166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,loss,180,0.6277777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,loss,180,0.7611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,loss,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,loss,180,0.9444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,loss,180,0.7,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,loss,180,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,loss,180,0.6166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,loss,180,0.7722222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,loss,180,0.6722222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,loss,180,0.7166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,loss,180,0.65,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,loss,180,0.7388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,loss,180,0.7333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,loss,180,0.6722222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,loss,180,0.7166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,loss,180,0.65,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,loss,180,0.7388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,loss,180,0.7333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,loss,180,0.6722222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,loss,180,0.7166666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,loss,180,0.65,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,loss,180,0.7388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,loss,180,0.7333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,loss,180,0.6277777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,loss,180,0.7611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,loss,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,loss,180,0.9444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,loss,180,0.7,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,loss,180,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,loss,180,0.6277777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,loss,180,0.7611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,loss,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,loss,180,0.9444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,loss,180,0.7,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,loss,180,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,loss,45,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,loss,45,0.4,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,loss,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,loss,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,loss,45,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,loss,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,loss,45,0.5555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,loss,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,loss,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,loss,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,loss,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,loss,45,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,all,,recover / wait,900,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,recover / wait,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,recover / wait,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,recover / wait,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,recover / wait,180,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,recover / wait,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,recover / wait,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,recover / wait,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,recover / wait,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,recover / wait,180,0.31666666666666665,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,recover / wait,180,0.2388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,recover / wait,180,0.2833333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,recover / wait,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,recover / wait,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,recover / wait,180,0.31666666666666665,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,recover / wait,180,0.2388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,recover / wait,180,0.2833333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,recover / wait,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,recover / wait,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,recover / wait,180,0.31666666666666665,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,recover / wait,180,0.2388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,recover / wait,180,0.2833333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,recover / wait,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,recover / wait,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,recover / wait,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,recover / wait,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,recover / wait,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,recover / wait,180,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,recover / wait,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,recover / wait,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,recover / wait,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,recover / wait,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,recover / wait,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,recover / wait,180,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,recover / wait,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,recover / wait,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,recover / wait,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,recover / wait,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,recover / wait,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,recover / wait,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,recover / wait,45,0.5333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,recover / wait,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,recover / wait,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,recover / wait,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,recover / wait,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,recover / wait,45,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,recover / wait,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,recover / wait,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,all,,cut losses,900,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,all,,average cost,900,0.14888888888888888,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,average cost,180,0.12777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,average cost,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,average cost,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,average cost,180,0.2388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,average cost,180,0.18888888888888888,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,average cost,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,average cost,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,average cost,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,average cost,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,average cost,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,average cost,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,average cost,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,average cost,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,average cost,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,average cost,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,average cost,180,0.12777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,average cost,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,average cost,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,average cost,180,0.2388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,average cost,180,0.12777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,average cost,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,average cost,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,average cost,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,average cost,180,0.2388888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,average cost,45,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,average cost,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,average cost,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,average cost,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,average cost,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,average cost,45,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,average cost,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,average cost,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,average cost,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,average cost,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,all,,trend / momentum,900,0.18666666666666668,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,trend / momentum,180,0.12777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,trend / momentum,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,trend / momentum,180,0.22777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,trend / momentum,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,trend / momentum,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,trend / momentum,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,trend / momentum,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,trend / momentum,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,trend / momentum,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,trend / momentum,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,trend / momentum,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,trend / momentum,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,trend / momentum,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,trend / momentum,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,trend / momentum,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,trend / momentum,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,trend / momentum,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,trend / momentum,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,trend / momentum,180,0.26666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,trend / momentum,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,trend / momentum,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,trend / momentum,180,0.2722222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,trend / momentum,180,0.12777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,trend / momentum,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,trend / momentum,180,0.22777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,trend / momentum,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,trend / momentum,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,trend / momentum,180,0.12777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,trend / momentum,180,0.35,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,trend / momentum,180,0.22777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,trend / momentum,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,trend / momentum,180,0.23333333333333334,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,trend / momentum,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,trend / momentum,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,trend / momentum,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,trend / momentum,45,0.8666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,trend / momentum,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,trend / momentum,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,all,,diversify / rebalance,900,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,diversify / rebalance,180,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,diversify / rebalance,180,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,diversify / rebalance,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,diversify / rebalance,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,diversify / rebalance,180,0.03333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,diversify / rebalance,180,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,diversify / rebalance,180,0.05555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,diversify / rebalance,180,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,diversify / rebalance,180,0.05555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,diversify / rebalance,180,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,diversify / rebalance,180,0.05555555555555555,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,diversify / rebalance,180,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,diversify / rebalance,180,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,diversify / rebalance,180,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,diversify / rebalance,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,diversify / rebalance,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,diversify / rebalance,180,0.03333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,diversify / rebalance,180,0.027777777777777776,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,diversify / rebalance,180,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,diversify / rebalance,180,0.005555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,diversify / rebalance,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,diversify / rebalance,180,0.03333333333333333,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,diversify / rebalance,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,all,,random / unpredictable,900,0.012222222222222223,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,random / unpredictable,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,random / unpredictable,45,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,all,,value / fundamentals,900,0.06555555555555556,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,loss_sensitivity_f,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,mental_accounting_f,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,regret_aversion_f,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,realization_utility_f,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,financial_literacy,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,experience,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,experience,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,professional,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,professional,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,age,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,age,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,gender,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,gender,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,trading_activity,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,income_stability,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,dependents,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,horizon,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,0,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,wealth_share,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,region,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,region,1,value / fundamentals,180,0.016666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC2,value / fundamentals,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC3,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC4,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BC5,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL2,value / fundamentals,45,0.6666666666666666,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL3,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL4,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,BL5,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C0,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,none,fixed persona,C1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,lock in / take profit,900,0.1411111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,lock in / take profit,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,lock in / take profit,180,0.36666666666666664,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,lock in / take profit,180,0.22777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,lock in / take profit,180,0.38333333333333336,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,lock in / take profit,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,lock in / take profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,lock in / take profit,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,lock in / take profit,180,0.4166666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,lock in / take profit,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,lock in / take profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,lock in / take profit,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,lock in / take profit,180,0.32222222222222224,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,lock in / take profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,lock in / take profit,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,lock in / take profit,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,lock in / take profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,lock in / take profit,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,lock in / take profit,180,0.32222222222222224,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,lock in / take profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,lock in / take profit,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,lock in / take profit,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,lock in / take profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,lock in / take profit,180,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,lock in / take profit,180,0.32222222222222224,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,lock in / take profit,180,0.3611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,lock in / take profit,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,lock in / take profit,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,lock in / take profit,180,0.36666666666666664,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,lock in / take profit,180,0.22777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,lock in / take profit,180,0.38333333333333336,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,lock in / take profit,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,lock in / take profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,lock in / take profit,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,lock in / take profit,180,0.36666666666666664,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,lock in / take profit,180,0.22777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,lock in / take profit,180,0.38333333333333336,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,lock in / take profit,180,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,lock in / take profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,lock in / take profit,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,lock in / take profit,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,lock in / take profit,45,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,lock in / take profit,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,lock in / take profit,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,lock in / take profit,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,lock in / take profit,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,gain / profit,900,0.42333333333333334,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,gain / profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,gain / profit,180,0.5666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,gain / profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,gain / profit,180,0.37777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,gain / profit,180,0.45555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,gain / profit,180,0.4111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,gain / profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,gain / profit,180,0.4777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,gain / profit,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,gain / profit,180,0.4666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,gain / profit,180,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,gain / profit,180,0.4777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,gain / profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,gain / profit,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,gain / profit,180,0.4666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,gain / profit,180,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,gain / profit,180,0.4777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,gain / profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,gain / profit,180,0.4,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,gain / profit,180,0.4666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,gain / profit,180,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,gain / profit,180,0.4222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,gain / profit,180,0.4777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,gain / profit,180,0.3888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,gain / profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,gain / profit,180,0.5666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,gain / profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,gain / profit,180,0.37777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,gain / profit,180,0.45555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,gain / profit,180,0.4111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,gain / profit,180,0.3,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,gain / profit,180,0.5666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,gain / profit,180,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,gain / profit,180,0.37777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,gain / profit,180,0.45555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,gain / profit,180,0.4111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,gain / profit,45,0.5555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,gain / profit,45,0.6888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,gain / profit,45,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,gain / profit,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,gain / profit,45,0.6,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,gain / profit,45,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,gain / profit,45,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,gain / profit,45,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,gain / profit,45,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,gain / profit,45,0.37777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,gain / profit,45,0.35555555555555557,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,gain / profit,45,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,loss,900,0.40444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,loss,180,0.5055555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,loss,180,0.6666666666666666,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,loss,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,loss,180,0.7444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,loss,180,0.5388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,loss,180,0.6333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,loss,180,0.5166666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,loss,180,0.6555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,loss,180,0.5388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,loss,180,0.6333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,loss,180,0.5944444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,loss,180,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,loss,180,0.5722222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,loss,180,0.6,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,loss,180,0.5388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,loss,180,0.6333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,loss,180,0.5944444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,loss,180,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,loss,180,0.5722222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,loss,180,0.6,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,loss,180,0.5388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,loss,180,0.6333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,loss,180,0.5944444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,loss,180,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,loss,180,0.5722222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,loss,180,0.6,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,loss,180,0.5055555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,loss,180,0.6666666666666666,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,loss,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,loss,180,0.7444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,loss,180,0.5388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,loss,180,0.6333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,loss,180,0.5055555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,loss,180,0.6666666666666666,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,loss,180,0.42777777777777776,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,loss,180,0.7444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,loss,180,0.5388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,loss,180,0.6333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,loss,45,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,loss,45,0.5777777777777777,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,loss,45,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,loss,45,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,loss,45,0.28888888888888886,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,loss,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,loss,45,0.4444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,loss,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,loss,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,loss,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,loss,45,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,loss,45,0.4888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,recover / wait,900,0.13444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,recover / wait,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,recover / wait,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,recover / wait,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,recover / wait,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,recover / wait,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,recover / wait,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,recover / wait,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,recover / wait,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,recover / wait,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,recover / wait,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,recover / wait,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,recover / wait,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,recover / wait,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,recover / wait,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,recover / wait,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,recover / wait,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,recover / wait,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,recover / wait,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,recover / wait,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,recover / wait,180,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,recover / wait,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,recover / wait,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,recover / wait,180,0.15555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,recover / wait,180,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,recover / wait,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,recover / wait,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,recover / wait,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,recover / wait,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,recover / wait,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,recover / wait,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,recover / wait,180,0.21666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,recover / wait,180,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,recover / wait,180,0.2611111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,recover / wait,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,recover / wait,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,recover / wait,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,recover / wait,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,recover / wait,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,recover / wait,45,0.2,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,recover / wait,45,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,recover / wait,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,recover / wait,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,recover / wait,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,recover / wait,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,recover / wait,45,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,recover / wait,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,recover / wait,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,cut losses,900,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,cut losses,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,cut losses,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,average cost,900,0.14888888888888888,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,average cost,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,average cost,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,average cost,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,average cost,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,average cost,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,average cost,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,average cost,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,average cost,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,average cost,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,average cost,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,average cost,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,average cost,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,average cost,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,average cost,180,0.18333333333333332,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,average cost,180,0.17222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,average cost,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,average cost,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,average cost,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,average cost,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,average cost,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,average cost,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,average cost,180,0.2111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,average cost,180,0.19444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,average cost,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,average cost,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,average cost,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,average cost,45,0.1111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,average cost,45,0.3111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,average cost,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,average cost,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,average cost,45,0.3333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,average cost,45,0.24444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,average cost,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,average cost,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,average cost,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,average cost,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,trend / momentum,900,0.1388888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,trend / momentum,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,trend / momentum,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,trend / momentum,180,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,trend / momentum,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,trend / momentum,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,trend / momentum,180,0.16111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,trend / momentum,180,0.15,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,trend / momentum,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,trend / momentum,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,trend / momentum,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,trend / momentum,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,trend / momentum,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,trend / momentum,180,0.20555555555555555,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,trend / momentum,180,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,trend / momentum,180,0.17777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,trend / momentum,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,trend / momentum,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,trend / momentum,180,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,trend / momentum,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,trend / momentum,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,trend / momentum,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,trend / momentum,180,0.25,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,trend / momentum,180,0.2222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,trend / momentum,180,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,trend / momentum,180,0.16666666666666666,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,trend / momentum,180,0.14444444444444443,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,trend / momentum,45,0.5555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,trend / momentum,45,0.13333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,trend / momentum,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,trend / momentum,45,0.6444444444444445,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,trend / momentum,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,trend / momentum,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,trend / momentum,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,diversify / rebalance,900,0.042222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,diversify / rebalance,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,diversify / rebalance,180,0.12222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,diversify / rebalance,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,diversify / rebalance,180,0.08333333333333333,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,diversify / rebalance,180,0.06111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,diversify / rebalance,180,0.09444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,diversify / rebalance,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,diversify / rebalance,180,0.09444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,diversify / rebalance,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,diversify / rebalance,180,0.05,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,diversify / rebalance,180,0.09444444444444444,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,diversify / rebalance,180,0.07222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,diversify / rebalance,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,diversify / rebalance,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,diversify / rebalance,180,0.12222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,diversify / rebalance,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,diversify / rebalance,180,0.03888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,diversify / rebalance,180,0.10555555555555556,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,diversify / rebalance,180,0.12222222222222222,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,diversify / rebalance,180,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,diversify / rebalance,180,0.07777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,diversify / rebalance,180,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,diversify / rebalance,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,diversify / rebalance,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,diversify / rebalance,45,0.044444444444444446,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,diversify / rebalance,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,diversify / rebalance,45,0.022222222222222223,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,random / unpredictable,900,0.0077777777777777776,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,random / unpredictable,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,random / unpredictable,45,0.06666666666666667,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,random / unpredictable,45,0.08888888888888889,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,random / unpredictable,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,all,,value / fundamentals,900,0.04777777777777778,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,loss_sensitivity_f,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,mental_accounting_f,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,regret_aversion_f,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,realization_utility_f,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,financial_literacy,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,experience,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,professional,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,age,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,gender,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,trading_activity,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,income_stability,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,dependents,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,0,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,horizon,1,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,wealth_share,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,0,value / fundamentals,180,0.011111111111111112,final_gpt-6-luna_A_pilot
+reasoning,reflect,region,1,value / fundamentals,180,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC2,value / fundamentals,45,0.5111111111111111,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC3,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC4,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BC5,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL2,value / fundamentals,45,0.4,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL3,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL4,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,BL5,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C0,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+reasoning,reflect,fixed persona,C1,value / fundamentals,45,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,lock in / take profit,120,0.30833333333333335,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,lock in / take profit,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,lock in / take profit,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,lock in / take profit,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,lock in / take profit,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,lock in / take profit,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,lock in / take profit,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,lock in / take profit,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,lock in / take profit,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,lock in / take profit,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,lock in / take profit,24,0.5833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,lock in / take profit,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,lock in / take profit,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,lock in / take profit,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,lock in / take profit,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,lock in / take profit,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,lock in / take profit,24,0.5833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,lock in / take profit,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,lock in / take profit,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,lock in / take profit,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,lock in / take profit,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,lock in / take profit,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,lock in / take profit,24,0.5833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,lock in / take profit,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,lock in / take profit,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,lock in / take profit,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,lock in / take profit,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,lock in / take profit,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,lock in / take profit,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,lock in / take profit,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,lock in / take profit,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,lock in / take profit,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,lock in / take profit,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,lock in / take profit,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,lock in / take profit,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,lock in / take profit,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,lock in / take profit,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,lock in / take profit,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,lock in / take profit,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,lock in / take profit,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,gain / profit,120,0.8416666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,gain / profit,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,gain / profit,24,0.9166666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,gain / profit,24,0.9583333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,gain / profit,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,gain / profit,24,0.9583333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,gain / profit,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,gain / profit,24,0.9583333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,gain / profit,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,gain / profit,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,gain / profit,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,gain / profit,24,0.7916666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,gain / profit,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,gain / profit,6,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,gain / profit,6,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,gain / profit,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,gain / profit,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,gain / profit,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,gain / profit,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,gain / profit,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,gain / profit,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,gain / profit,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,gain / profit,6,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,gain / profit,6,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,loss,120,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,loss,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,loss,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,loss,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,loss,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,loss,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,loss,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,loss,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,loss,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,loss,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,loss,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,loss,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,loss,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,loss,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,loss,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,loss,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,loss,24,0.875,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,loss,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,loss,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,loss,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,loss,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,loss,24,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,loss,24,0.5416666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,loss,24,0.75,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,loss,24,0.625,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,loss,24,0.7083333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,loss,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,loss,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,loss,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,loss,6,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,loss,6,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,loss,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,loss,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,loss,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,loss,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,loss,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,loss,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,loss,6,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,loss,6,0.8333333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,recover / wait,120,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,recover / wait,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,recover / wait,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,recover / wait,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,recover / wait,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,recover / wait,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,recover / wait,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,recover / wait,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,recover / wait,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,recover / wait,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,recover / wait,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,recover / wait,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,recover / wait,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,recover / wait,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,recover / wait,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,recover / wait,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,recover / wait,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,recover / wait,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,recover / wait,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,recover / wait,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,cut losses,120,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,cut losses,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,cut losses,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,average cost,120,0.5166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,average cost,24,0.5833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,average cost,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,average cost,24,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,average cost,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,average cost,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,average cost,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,average cost,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,average cost,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,average cost,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,average cost,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,average cost,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,average cost,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,average cost,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,average cost,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,average cost,24,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,average cost,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,average cost,24,0.5833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,average cost,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,average cost,24,0.4583333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,average cost,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,average cost,24,0.5833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,average cost,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,average cost,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,average cost,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,average cost,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,average cost,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,average cost,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,average cost,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,average cost,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,average cost,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,average cost,6,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,average cost,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,average cost,6,1.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,average cost,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,trend / momentum,120,0.10833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,trend / momentum,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,trend / momentum,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,trend / momentum,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,trend / momentum,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,trend / momentum,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,trend / momentum,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,trend / momentum,24,0.125,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,trend / momentum,24,0.041666666666666664,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,trend / momentum,24,0.08333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,trend / momentum,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,trend / momentum,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,trend / momentum,6,0.6666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,trend / momentum,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,trend / momentum,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,trend / momentum,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,diversify / rebalance,120,0.175,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,diversify / rebalance,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,diversify / rebalance,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,diversify / rebalance,24,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,diversify / rebalance,24,0.25,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,diversify / rebalance,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,diversify / rebalance,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,diversify / rebalance,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,diversify / rebalance,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,diversify / rebalance,24,0.25,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,diversify / rebalance,24,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,diversify / rebalance,24,0.25,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,diversify / rebalance,24,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,diversify / rebalance,24,0.25,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,diversify / rebalance,24,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,diversify / rebalance,24,0.2916666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,diversify / rebalance,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,diversify / rebalance,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,diversify / rebalance,24,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,diversify / rebalance,24,0.25,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,diversify / rebalance,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,diversify / rebalance,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,diversify / rebalance,24,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,diversify / rebalance,24,0.4166666666666667,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,diversify / rebalance,24,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,diversify / rebalance,24,0.25,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,diversify / rebalance,24,0.20833333333333334,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,diversify / rebalance,24,0.375,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,diversify / rebalance,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,diversify / rebalance,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,diversify / rebalance,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,diversify / rebalance,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,diversify / rebalance,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,diversify / rebalance,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,random / unpredictable,120,0.03333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,random / unpredictable,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,random / unpredictable,6,0.5,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,random / unpredictable,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,random / unpredictable,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,all,,value / fundamentals,120,0.025,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,loss_sensitivity_f,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,mental_accounting_f,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,regret_aversion_f,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,realization_utility_f,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,financial_literacy,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,experience,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,professional,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,age,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,age,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,gender,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,trading_activity,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,income_stability,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,dependents,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,horizon,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,wealth_share,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,region,0,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,region,1,value / fundamentals,24,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC1,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC2,value / fundamentals,6,0.3333333333333333,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC3,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC4,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BC5,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL1,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL2,value / fundamentals,6,0.16666666666666666,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL3,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL4,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,BL5,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C0,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
+lessons,reflect,fixed persona,C1,value / fundamentals,6,0.0,final_gpt-6-luna_A_pilot
