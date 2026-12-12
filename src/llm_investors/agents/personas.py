@@ -219,3 +219,13 @@ def design_table(age_levels: dict | None = None):
     for p in all_personas(age_levels).values():
         rows.append({"id": p["id"], **p["levels"], "belief": p["belief"] or "none"})
     return pd.DataFrame(rows)
+
+
+DESIGN_CSV = "data/design/personas_final.csv"
+
+
+def write_design_csv(age_levels: dict | None = None):
+    p = ROOT / DESIGN_CSV
+    p.parent.mkdir(parents=True, exist_ok=True)
+    design_table(age_levels).to_csv(p, index=False)
+    return p

@@ -171,6 +171,9 @@ def main():
               + ("  FLAG" if r.get("flag") else ""))
     print(f"ages: younger {a['younger_age']} ({a['younger_age_exact']}), older {a['older_age']} "
           f"({a['older_age_exact']})")
+    from llm_investors.agents import personas
+    personas.ages.cache_clear()
+    print(f"design table -> {personas.write_design_csv()}")
     print(f"-> {OUT}")
 
 
