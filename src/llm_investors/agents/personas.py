@@ -89,6 +89,15 @@ BELIEF_IDS = [b[0] for b in BELIEFS]
 BELIEF_KEY = {b[0]: b[1] for b in BELIEFS}
 BELIEF_SENTENCE = {b[1]: b[2] for b in BELIEFS}
 
+# Belief group on the C1 background (added 2026-12-12 at Victor's request): BC1-BC5 = C1's
+# background with one belief sentence, compared with C1 as matched pairs. Text order follows
+# §5.4: intro, factor sentences, belief sentence, C1 cue.
+BELIEF_C1_IDS = [f"BC{i}" for i in range(1, 6)]
+BELIEF_C1_KEY = {f"BC{i}": b[1] for i, b in enumerate(BELIEFS, 1)}
+# persona id -> (belief key, background persona) for both belief groups
+BELIEF_GROUPS = {**{b: (BELIEF_KEY[b], "C0") for b in BELIEF_IDS},
+                 **{b: (BELIEF_C1_KEY[b], "C1") for b in BELIEF_C1_IDS}}
+
 C1_CUE = ("You tend to sell stocks that have gone up quickly and hold on to stocks that have "
           "gone down.")
 
@@ -162,6 +171,10 @@ def fixed_personas(age_levels: dict | None = None) -> list[dict]:
     for bid, key, _ in BELIEFS:
         out.append({"id": bid, "kind": "belief", "batch": None, "levels": dict(ZERO),
                     "belief": key, "text": compose(ZERO, belief=key, age_levels=age_levels)})
+    for bid, key in BELIEF_C1_KEY.items():
+        out.append({"id": bid, "kind": "belief_c1", "batch": None, "levels": dict(ZERO),
+                    "belief": key, "text": compose(ZERO, belief=key, c1=True,
+                                                   age_levels=age_levels)})
     return out
 
 
@@ -217,7 +230,8 @@ def design_table(age_levels: dict | None = None):
     import pandas as pd
     rows = []
     for p in all_personas(age_levels).values():
-        rows.append({"id": p["id"], **p["levels"], "belief": p["belief"] or "none"})
+        rows.append({"id": p["id"], **p["levels"], "belief": p["belief"] or "none",
+                     "c1_cue": int(p["kind"] in ("C1", "belief_c1"))})
     return pd.DataFrame(rows)
 
 

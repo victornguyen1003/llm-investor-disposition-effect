@@ -291,7 +291,7 @@ def print_projection(p: dict, limit: float | None, group_spent: float, cap_left:
 
 
 # --------------------------------------------------------------------------- example prompts
-def example_prompts(cfg: dict, ids=("C0", "C1", "A00", "BL1")) -> str:
+def example_prompts(cfg: dict, ids=("C0", "C1", "A00", "BL1", "BC1")) -> str:
     """Markdown with the full system prompt and the period-1 user prompt of each persona."""
     allp = PZ.all_personas()
     prices, _ = M.price_path(0, "base", cfg["market"]["market_seed"], cfg["market"]["periods"],

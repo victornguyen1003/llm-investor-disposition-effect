@@ -34,12 +34,12 @@ budget:
   stage_limits:               # USD per budget group, set by Victor (2026-12-12) to cover each
                               # group's worst-case projection (results/projections/stages.json,
                               # every call at max_output_tokens); never raise without Victor
-    pilot: 1                  # worst case 0.74
-    final_A: 21               # 7.1 and 7.4 together; worst case 11.66 + 8.57 = 20.22
-    final_replicate: 4        # worst case 3.64
+    pilot: 1                  # worst case 0.98
+    final_A: 22               # 7.1 and 7.4 together; worst case 12.47 + 9.19 = 21.66
+    final_replicate: 4        # worst case 3.89
     final_B: 4                # worst case 3.37
-    final_regimes: 8          # worst case 7.30 (four regimes)
-    final_sol: 12             # Sol price not confirmed yet: the remainder of the cap
+    final_regimes: 8          # worst case 7.81 (four regimes)
+    final_sol: 11             # Sol price not confirmed yet: the remainder of the cap
 
 market:
   market_seed: 20261211       # path k uses the RNG seed market_seed + k
@@ -51,12 +51,12 @@ portfolio:
   initial_cash: 50000.0
   initial_shares: 100         # of every stock, bought at 100 in period 0
 
-# Run stages (plan §7). personas: id ranges, C0, C1, BL1-BL5, or cross_model (chosen from the
+# Run stages (plan §7). personas: id ranges, C0, C1, BL1-BL5, BC1-BC5 (beliefs on C1), or cross_model (chosen from the
 # Batch A main-effects model by analyze-final). paths: [first, last] inclusive.
 stages:
   pilot:
     dataset_batch: A
-    personas: [A00-A07, C0, C1, BL1-BL5]
+    personas: [A00-A07, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none, log, reflect]
     regime: base
     paths: [0, 2]
@@ -64,14 +64,14 @@ stages:
     pilot: true
   A:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none, log, reflect]
     regime: base
     paths: [0, 9]
     budget_group: final_A
   rep1:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none]
     regime: base
     paths: [0, 9]
@@ -86,7 +86,7 @@ stages:
     budget_group: final_B
   goals:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [reflect_performance, reflect_persona]
     regime: base
     paths: [0, 9]
@@ -94,35 +94,35 @@ stages:
     budget_group: final_A
   bull:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none]
     regime: bull
     paths: [100, 104]
     budget_group: final_regimes
   bear:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none]
     regime: bear
     paths: [200, 204]
     budget_group: final_regimes
   sideways:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none]
     regime: sideways
     paths: [300, 304]
     budget_group: final_regimes
   high_vol:
     dataset_batch: A
-    personas: [A00-A63, C0, C1, BL1-BL5]
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
     arms: [none]
     regime: high_vol
     paths: [400, 404]
     budget_group: final_regimes
   sol:
     dataset_batch: X
-    personas: [C0, C1, BL1-BL5, cross_model]
+    personas: [C0, C1, BL1-BL5, BC1-BC5, cross_model]
     arms: [none]
     regime: base
     paths: [0, 4]

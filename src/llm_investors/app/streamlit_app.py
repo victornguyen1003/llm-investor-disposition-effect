@@ -175,6 +175,11 @@ def page_design():
     st.dataframe(pd.DataFrame([{"id": b, "key": k, "sentence": s} for b, k, s in PZ.BELIEFS]),
                  hide_index=True, width="stretch")
     st.markdown(f"**C1 cue:** {PZ.C1_CUE}")
+    st.subheader("Belief group on the C1 background (BC1-BC5, each C1 + one sentence)")
+    st.dataframe(pd.DataFrame([{"id": b, "key": k, "compared with": "C1"}
+                               for b, k in PZ.BELIEF_C1_KEY.items()]),
+                 hide_index=True, width="stretch")
+    st.caption("Text order (plan §5.4): C0's sentences, the belief sentence, then the C1 cue.")
     st.subheader("Memory arms and reflection goals")
     st.dataframe(pd.DataFrame([{"arm": a_, "reflection goal instruction":
                                 PR.GOAL_INSTRUCTIONS.get(a_, "— (no reflection)")}
@@ -538,9 +543,10 @@ def page_rq1():
     st.subheader("Wording test: original vs feelings-only")
     show_table(RES / "wording_test.csv", fsel(method, arm))
     show_fig(RES / "figures" / "wording_pairs.png")
-    st.subheader("Belief group vs C0 (C0 background only)")
+    st.subheader("Belief groups: BL1-BL5 vs C0 and BC1-BC5 vs C1")
     show_table(RES / "beliefs.csv", fsel(method, arm))
     show_fig(RES / "figures" / "beliefs_vs_c0.png")
+    show_fig(RES / "figures" / "beliefs_vs_c1.png")
     st.subheader("Manipulation check: DE(C1) > DE(C0)")
     show_table(RES / "manipulation_check.csv", fsel(method, arm))
     with st.expander("Robustness: 13 specifications (appendix)"):
@@ -646,8 +652,8 @@ def page_guide():
     st.metric("predicted DE (Batch A main-effects model)", f"{pred:.3f}",
               f"95% CI [{pred - 1.96 * se:.3f}, {pred + 1.96 * se:.3f}]", delta_color="off")
     source(mp)
-    st.caption("Beliefs are not added to the prediction: they were tested only on the C0 "
-               "background. Their measured ΔDE vs C0:")
+    st.caption("Beliefs are not added to the prediction: they were tested only on the C0 and "
+               "C1 backgrounds. Their measured ΔDE vs each background:")
     show_table(RES / "beliefs.csv", lambda d: d[(d["method"] == method) & (d["arm"] == "none")])
 
 

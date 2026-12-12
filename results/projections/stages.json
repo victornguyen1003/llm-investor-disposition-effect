@@ -1,24 +1,24 @@
 {
-  "written": "2026-12-12T05:00:55+00:00",
+  "written": "2026-12-12T05:22:05+00:00",
   "est_output_tokens": 450,
   "stage_limits": {
     "pilot": 1,
-    "final_A": 21,
+    "final_A": 22,
     "final_replicate": 4,
     "final_B": 4,
     "final_regimes": 8,
-    "final_sol": 12
+    "final_sol": 11
   },
   "cap_usd": 50.0,
   "stages": {
     "pilot": {
       "stage": "pilot",
       "model": "gpt-6-luna",
-      "runs": 135,
-      "calls": 2181,
-      "calls_per_run": 16.155555555555555,
-      "input_tokens": 1709163.75,
-      "mean_input_tokens": 783.6605914718019,
+      "runs": 180,
+      "calls": 2901,
+      "calls_per_run": 16.116666666666667,
+      "input_tokens": 2283411.75,
+      "mean_input_tokens": 787.1119441571872,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -26,20 +26,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 0.3308206875,
-      "upper_usd": 0.7397581875,
-      "per_run_typical_usd": 0.002450523611111111,
+      "typical_usd": 0.44053308750000003,
+      "upper_usd": 0.9844705875,
+      "per_run_typical_usd": 0.0024474060416666667,
       "budget_group": "pilot",
       "note": null
     },
     "A": {
       "stage": "A",
       "model": "gpt-6-luna",
-      "runs": 2130,
-      "calls": 34190,
-      "calls_per_run": 16.051643192488264,
-      "input_tokens": 27996572.5,
-      "mean_input_tokens": 818.8526615969582,
+      "runs": 2280,
+      "calls": 36590,
+      "calls_per_run": 16.04824561403509,
+      "input_tokens": 29910732.5,
+      "mean_input_tokens": 817.4564771795573,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -47,20 +47,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 5.246203625,
-      "upper_usd": 11.656828625,
-      "per_run_typical_usd": 0.002463006396713615,
+      "typical_usd": 5.611911625,
+      "upper_usd": 12.472536625,
+      "per_run_typical_usd": 0.002461364747807018,
       "budget_group": "final_A",
       "note": null
     },
     "rep1": {
       "stage": "rep1",
       "model": "gpt-6-luna",
-      "runs": 710,
-      "calls": 10990,
-      "calls_per_run": 15.47887323943662,
-      "input_tokens": 6950307.5,
-      "mean_input_tokens": 632.4210646041856,
+      "runs": 760,
+      "calls": 11750,
+      "calls_per_run": 15.460526315789474,
+      "input_tokens": 7387542.5,
+      "mean_input_tokens": 628.7270212765958,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -68,9 +68,9 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 1.583890375,
-      "upper_usd": 3.644515375,
-      "per_run_typical_usd": 0.002230831514084507,
+      "typical_usd": 1.691252125,
+      "upper_usd": 3.894377125,
+      "per_run_typical_usd": 0.0022253317434210527,
       "budget_group": "final_replicate",
       "note": null
     },
@@ -98,11 +98,11 @@
     "goals": {
       "stage": "goals",
       "model": "gpt-6-luna",
-      "runs": 1420,
-      "calls": 24830,
-      "calls_per_run": 17.485915492957748,
-      "input_tokens": 22347537.5,
-      "mean_input_tokens": 900.0216472009665,
+      "runs": 1520,
+      "calls": 26630,
+      "calls_per_run": 17.519736842105264,
+      "input_tokens": 23981880.0,
+      "mean_input_tokens": 900.5587683064214,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -110,20 +110,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 3.910751875,
-      "upper_usd": 8.566376875,
-      "per_run_typical_usd": 0.002754050616197183,
+      "typical_usd": 4.194969,
+      "upper_usd": 9.188094,
+      "per_run_typical_usd": 0.00275984802631579,
       "budget_group": "final_A",
       "note": null
     },
     "bull": {
       "stage": "bull",
       "model": "gpt-6-luna",
-      "runs": 355,
-      "calls": 5465,
-      "calls_per_run": 15.394366197183098,
-      "input_tokens": 3465503.75,
-      "mean_input_tokens": 634.126944190302,
+      "runs": 380,
+      "calls": 5860,
+      "calls_per_run": 15.421052631578947,
+      "input_tokens": 3694892.5,
+      "mean_input_tokens": 630.5277303754266,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -131,20 +131,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 0.7880876875,
-      "upper_usd": 1.8127751875,
-      "per_run_typical_usd": 0.0022199653169014087,
+      "typical_usd": 0.843994625,
+      "upper_usd": 1.942744625,
+      "per_run_typical_usd": 0.002221038486842105,
       "budget_group": "final_regimes",
       "note": null
     },
     "bear": {
       "stage": "bear",
       "model": "gpt-6-luna",
-      "runs": 355,
-      "calls": 5505,
-      "calls_per_run": 15.507042253521126,
-      "input_tokens": 3479725.0,
-      "mean_input_tokens": 632.102633969119,
+      "runs": 380,
+      "calls": 5885,
+      "calls_per_run": 15.486842105263158,
+      "input_tokens": 3698815.0,
+      "mean_input_tokens": 628.5157179269329,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -152,20 +152,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 0.79329875,
-      "upper_usd": 1.82548625,
-      "per_run_typical_usd": 0.0022346443661971833,
+      "typical_usd": 0.84700325,
+      "upper_usd": 1.95044075,
+      "per_run_typical_usd": 0.0022289559210526316,
       "budget_group": "final_regimes",
       "note": null
     },
     "sideways": {
       "stage": "sideways",
       "model": "gpt-6-luna",
-      "runs": 355,
-      "calls": 5530,
-      "calls_per_run": 15.577464788732394,
-      "input_tokens": 3493821.25,
-      "mean_input_tokens": 631.7940777576854,
+      "runs": 380,
+      "calls": 5915,
+      "calls_per_run": 15.56578947368421,
+      "input_tokens": 3715090.0,
+      "mean_input_tokens": 628.0794590025359,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -173,20 +173,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 0.7968160625,
-      "upper_usd": 1.8336910625,
-      "per_run_typical_usd": 0.0022445522887323942,
+      "typical_usd": 0.851192,
+      "upper_usd": 1.9602545,
+      "per_run_typical_usd": 0.002239978947368421,
       "budget_group": "final_regimes",
       "note": null
     },
     "high_vol": {
       "stage": "high_vol",
       "model": "gpt-6-luna",
-      "runs": 355,
-      "calls": 5515,
-      "calls_per_run": 15.535211267605634,
-      "input_tokens": 3488131.25,
-      "mean_input_tokens": 632.480734360834,
+      "runs": 380,
+      "calls": 5895,
+      "calls_per_run": 15.513157894736842,
+      "input_tokens": 3706530.0,
+      "mean_input_tokens": 628.7582697201018,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": {
@@ -194,20 +194,20 @@
         "cached_input": 0.05,
         "output": 0.25
       },
-      "typical_usd": 0.7948440625,
-      "upper_usd": 1.8289065625,
-      "per_run_typical_usd": 0.0022389973591549293,
+      "typical_usd": 0.848514,
+      "upper_usd": 1.9538265,
+      "per_run_typical_usd": 0.0022329315789473684,
       "budget_group": "final_regimes",
       "note": null
     },
     "sol": {
       "stage": "sol",
       "model": "gpt-6.2-sol",
-      "runs": 85,
-      "calls": 1310,
-      "calls_per_run": 15.411764705882353,
-      "input_tokens": 783240.0,
-      "mean_input_tokens": 597.8931297709923,
+      "runs": 110,
+      "calls": 1690,
+      "calls_per_run": 15.363636363636363,
+      "input_tokens": 1001925.0,
+      "mean_input_tokens": 592.8550295857988,
       "typical_output_tokens": 450,
       "max_output_tokens": 1200,
       "prices": null,
@@ -217,25 +217,25 @@
   },
   "budget_groups": {
     "pilot": {
-      "typical_usd": 0.3308206875,
-      "upper_usd": 0.7397581875,
+      "typical_usd": 0.44053308750000003,
+      "upper_usd": 0.9844705875,
       "stages": [
         "pilot"
       ],
       "limit_usd": 1
     },
     "final_A": {
-      "typical_usd": 9.156955499999999,
-      "upper_usd": 20.2232055,
+      "typical_usd": 9.806880625000002,
+      "upper_usd": 21.660630625,
       "stages": [
         "A",
         "goals"
       ],
-      "limit_usd": 21
+      "limit_usd": 22
     },
     "final_replicate": {
-      "typical_usd": 1.583890375,
-      "upper_usd": 3.644515375,
+      "typical_usd": 1.691252125,
+      "upper_usd": 3.894377125,
       "stages": [
         "rep1"
       ],
@@ -250,8 +250,8 @@
       "limit_usd": 4
     },
     "final_regimes": {
-      "typical_usd": 3.1730465624999997,
-      "upper_usd": 7.3008590625,
+      "typical_usd": 3.390703875,
+      "upper_usd": 7.807266374999999,
       "stages": [
         "bull",
         "bear",
@@ -266,7 +266,7 @@
       "stages": [
         "sol"
       ],
-      "limit_usd": 12
+      "limit_usd": 11
     }
   }
 }

@@ -21,6 +21,9 @@ from . import stats as S
 BELIEF_KEYS = [BELIEF_KEY[b] for b in BELIEF_IDS]
 CONTROLS = ["ret", "holding_period", "drawdown"]
 BASE_ARMS = ["none", "log", "reflect"]
+# persona kinds in each model; the reference persona of a belief model is its background
+MODEL_KINDS = {"factor": ["balanced"], "belief": ["C0", "belief"],
+               "belief_c1": ["C1", "belief_c1"]}
 
 SPECS = {
     "S1": "Main: LPM, the three 7.1 arms pooled, SEs clustered by path",
@@ -180,9 +183,9 @@ def fit_logit(p: pd.DataFrame, model: str) -> dict:
 def run_spec(pos: pd.DataFrame, model: str, spec: str, wild_draws: int, seed: int) -> dict | None:
     p = rows_for(pos, "odean")
     p = p[p["arm"].isin(BASE_ARMS)]
-    kinds = ["balanced"] if model == "factor" else ["C0", "belief"]
+    kinds = MODEL_KINDS[model]
     p = p[p["kind"].isin(kinds)]
-    if spec in ("S2", "S3") and model == "belief":
+    if spec in ("S2", "S3") and model != "factor":
         return None                                    # six personas: not estimable
     kw: dict = {}
     if spec == "S2":

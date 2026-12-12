@@ -2,6 +2,9 @@
 
 **Status:** plan, written 2026-12-10 on branch `final-run`. Revised 2026-12-12: the belief
 statements moved out of the balanced design into a separate belief group (§5.4, §5.5); final check: TEJ export (§5.6), 7.4 as its own dataset, rules for undefined DE, incomplete runs, retries and concurrency.
+Amended 2026-12-12 at Victor's request: a second belief group on the C1 background (BC1–BC5,
+§5.4a), a $50 cap with stage limits covering each worst case (§9a), and a 10-trading-day
+market-month threshold (§5.6a).
 
 This document is the complete specification for the final experiment. Build whatever the
 repository is missing; any code that already exists must be brought in line with this document.
@@ -402,6 +405,18 @@ arm and path, so each belief is compared with C0 as a matched pair. A belief's e
 measured on one background (C0's) only, not averaged over persona combinations; say so in the
 limitations. Test: each BL text equals C0's text + one space + its belief sentence.
 
+### 5.4a Amendment: belief group on the C1 background (2026-12-12)
+
+Five more fixed personas, BC1–BC5: each is C1's background with one belief sentence, in the
+§5.4 text order (C0's sentences, the belief sentence, then the C1 cue), so BCi = C0 + belief
+sentence i + C1 cue. Every stage that runs BL1–BL5 also runs BC1–BC5 (pilot, 7.1, 7.2, 7.4,
+7.5, 7.6; not 7.3, where they would only replay 7.1). Each BC persona is compared with C1 on
+the same arms and paths, exactly as BL is compared with C0 (RQ1.5 for both backgrounds; a third
+regression model, the belief model with C1 as reference, in §8.2 and the robustness set, where
+S2 and S3 are n/a as for the C0 belief model). Belief effects are thus measured on two
+backgrounds, C0 and C1, and still not crossed with the factors. Persona ids `BC1`–`BC5`;
+`data/design/personas_final.csv` gains a `c1_cue` column.
+
 ### 5.5 Balanced design (64-run fractional factorial, resolution IV)
 
 The design is deterministic: no random draws are involved, so the code always produces the
@@ -674,6 +689,12 @@ regime; example simulated paths per regime.
   investor type), in `data/benchmarks/barber_2007_table3_panelB.csv` (values as fractions,
   with a `page` column: p. 433). Values were checked against the paper on 2026-12-12. The
   PGR/PLR ratio is computed in code, not stored.
+
+### 5.6a Amendment: market-month threshold (2026-12-12)
+
+Calendar months need at least 10 trading days in the file, not 15: with 15, 13 Lunar New Year
+Februaries were dropped and only 71 regime windows survived (details in the progress note).
+The Student-t df stays at the 4.5 bound.
 
 ### 5.7 Memory arms and reflection
 
@@ -995,6 +1016,11 @@ budget:
 Prices (USD per 1M tokens) go in the config per model; a paid run for a model without prices
 stops before any call. `gpt-6-luna` Flex: input 0.05, output 0.25. `gpt-6.2-sol`: confirm
 before G3. Report actual spend after each stage. Never raise a limit without Victor.
+
+### 9a Amendment: budget (2026-12-12)
+
+Cap $50. Stage limits cover each group's worst-case projection (`results/projections/stages.json`):
+pilot 1, final_A 22, final_replicate 4, final_B 4, final_regimes 8, final_sol 11.
 
 ---
 

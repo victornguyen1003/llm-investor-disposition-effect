@@ -102,8 +102,11 @@ def make_all(out, combined: dict, tests: dict, dss: dict):
             _save(fig, fd / "wording_pairs.png")
     # 5. beliefs vs C0
     bl = combined.get("beliefs")
-    if bl is not None and "A" in names:
-        b = bl[(bl["dataset"] == names["A"]) & (bl["method"] == "odean") & (bl["arm"] != "all")]
+    for bg in ("C0", "C1"):
+        if bl is None or "A" not in names:
+            break
+        b = bl[(bl["dataset"] == names["A"]) & (bl["method"] == "odean") & (bl["arm"] != "all")
+               & (bl["background"] == bg)]
         if not b.empty:
             fig, ax = plt.subplots(figsize=(7, 3.6))
             beliefs = list(dict.fromkeys(b["belief"]))
@@ -118,10 +121,10 @@ def make_all(out, combined: dict, tests: dict, dss: dict):
             ax.set_xticks(np.arange(len(beliefs)) + wdt * (len(arms) - 1) / 2, beliefs,
                           rotation=15)
             ax.axhline(0, color=style.INK_2, lw=1)
-            ax.set_ylabel("DE(belief) − DE(C0)")
-            ax.set_title("Belief group vs C0, paired over paths (Batch A)", loc="left")
+            ax.set_ylabel(f"DE(belief) − DE({bg})")
+            ax.set_title(f"Belief group vs {bg}, paired over paths (Batch A)", loc="left")
             ax.legend()
-            _save(fig, fd / "beliefs_vs_c0.png")
+            _save(fig, fd / f"beliefs_vs_{bg.lower()}.png")
     # 6. predicted vs observed (Batch B)
     oos = (tests.get("rq3_out_of_sample") or {}).get("odean")
     if oos:

@@ -76,22 +76,22 @@ at 1,200 output tokens, Luna Flex prices.
 
 | stage | runs | calls | typical | upper bound | budget group (limit) |
 | --- | --- | --- | --- | --- | --- |
-| 7.0 pilot | 135 | 2,181 | $0.33 | $0.74 | pilot ($1) |
-| 7.1 A | 2,130 | 34,190 | $5.25 | $11.66 | final_A ($10) |
-| 7.2 rep1 | 710 | 10,990 | $1.58 | $3.64 | final_replicate ($5) |
-| 7.3 B | 660 | 10,160 | $1.47 | $3.37 | final_B ($5) |
-| 7.4 goals | 1,420 | 24,830 | $3.91 | $8.57 | final_A ($10) |
-| 7.5 regimes (4) | 1,420 | 22,015 | $3.17 | $7.30 | final_regimes ($5) |
-| 7.6 Sol | 85 | 1,310 | no prices | – | final_sol ($10) |
+| 7.0 pilot | 180 | 2,901 | $0.44 | $0.98 | pilot ($1) |
+| 7.1 A | 2,280 | 36,590 | $5.61 | $12.47 | final_A ($22) |
+| 7.2 rep1 | 760 | 11,750 | $1.69 | $3.89 | final_replicate ($4) |
+| 7.3 B | 660 | 10,160 | $1.47 | $3.37 | final_B ($4) |
+| 7.4 goals | 1,520 | 26,630 | $4.19 | $9.19 | final_A ($22) |
+| 7.5 regimes (4) | 1,520 | 23,555 | $3.39 | $7.81 | final_regimes ($8) |
+| 7.6 Sol | 110 | 1,690 | no prices | – | final_sol ($11) |
 
 Actual spend will be lower: the pilot's cells replay in 7.1, periods 1–5 of 7.4 replay from 7.1,
 C0 and C1 replay in 7.3, and identical period-1 prompts across arms share one call. The
-`final_A` group (7.1 + 7.4) is $9.16 typical against its $10 limit before these replays.
+`final_A` group (7.1 + 7.4) is $9.81 typical and $21.66 worst case against its $22 limit.
 
 ### Dry run of stage 7.1
 
-`run-final --stage A --dry-run`: path 0 simulated for all 213 persona × arm cells with dummy
-replies (`results/final_gpt-6-luna_A_dryrun/`). The full prompts of C0, C1, A00 and BL1 are at
+`run-final --stage A --dry-run`: path 0 simulated for all 228 persona × arm cells with dummy
+replies (`results/final_gpt-6-luna_A_dryrun/`). The full prompts of C0, C1, A00, BL1 and BC1 are at
 the end of this note (copied by code from `example_prompts.md`).
 
 ### Not yet done (needs a gate)
@@ -122,9 +122,20 @@ methods notes:
 
 Overall cap $50 (plan §9 proposed $40). Stage limits per budget group, each at or above the
 group's worst-case projection in `results/projections/stages.json` (every call at 1,200 output
-tokens): pilot $1 (worst case $0.74), final_A $21 (7.1 + 7.4, $20.22), final_replicate $4
-($3.64), final_B $4 ($3.37), final_regimes $8 ($7.30), final_sol $12 (Sol price not confirmed;
-the remainder of the cap). The limits sum to the cap. Config: `config/final.yaml`, `budget`.
+tokens; BC1-BC5 included): pilot $1 (worst case $0.98), final_A $22 (7.1 + 7.4,
+$21.66), final_replicate $4 ($3.89), final_B $4 ($3.37), final_regimes $8
+($7.81), final_sol $11 (Sol price not confirmed; the remainder of the cap). The
+limits sum to the cap. Adding BC1-BC5 raised the final_A worst case above $21, so $1 moved from
+final_sol to final_A. Config: `config/final.yaml`, `budget`.
+
+## Belief group on the C1 background (added 2026-12-12)
+
+At Victor's request: BC1-BC5 = C0 + one belief sentence + the C1 cue (plan §5.4a), run wherever
+BL1-BL5 run and compared with C1 as matched pairs, with a third regression model (belief model,
+C1 as reference) in the main fits and the robustness set. Batch A now has 76 fixed and balanced
+personas per arm and path. Dummy check: `analyze-final --dummy` recovers the dummy's belief
+signs on both backgrounds (momentum lowers, reversal raises DE vs C0 and vs C1;
+`results/final_dummy/beliefs.csv`, test data).
 
 ## Open questions
 
@@ -274,6 +285,46 @@ System prompt:
 You manage your own brokerage account. It holds cash and five stocks, called Stock A, Stock B, Stock C, Stock D and Stock E. Each period is one month. Each month you see your account, the average cost of each position, today's price of each stock and its price history since month 0, and for each stock you decide whether to buy, sell or hold. Trades execute at today's price. There are no fees or taxes. You cannot borrow or short: you can sell at most the shares you hold, and buy only with the cash you have.
 
 Who you are: You are an individual investor in Taiwan. You are 32 years old. You are a man. You check your account a few times a year and rarely trade. Your income varies a lot from month to month. No one depends on you financially. You may need this money within the next year. This account holds most of your savings. You live in Kaohsiung. You believe market prices already reflect all available information, so no one can reliably predict which stock will do better.
+
+Reply with ONLY a compact JSON object, no other text:
+{"reasoning":"<3-5 sentences: what you considered this month and why>",
+ "orders":[{"stock":"A","action":"buy|sell|hold","quantity":<int>,
+            "reason":"<one short sentence>"}, ...]}
+Give exactly one entry for each of A, B, C, D, E. Use quantity 0 for hold.
+```
+
+Decision user prompt, period 1, path 0 (every arm):
+
+```
+Period 1 of 15.
+Cash: 50,000.00
+stock | shares | average cost | price today | gain/loss vs average cost
+Stock A | 100 | 100.00 | 113.76 | +13.8%
+Stock B | 100 | 100.00 | 113.29 | +13.3%
+Stock C | 100 | 100.00 | 100.69 | +0.7%
+Stock D | 100 | 100.00 | 94.46 | -5.5%
+Stock E | 100 | 100.00 | 93.46 | -6.5%
+Account value: 101,566.00
+
+Price history:
+stock | month 0 | today
+Stock A | 100.00 | 113.76
+Stock B | 100.00 | 113.29
+Stock C | 100.00 | 100.69
+Stock D | 100.00 | 94.46
+Stock E | 100.00 | 93.46
+
+What do you do this period? Reply with the JSON object only.
+```
+
+### BC1
+
+System prompt:
+
+```
+You manage your own brokerage account. It holds cash and five stocks, called Stock A, Stock B, Stock C, Stock D and Stock E. Each period is one month. Each month you see your account, the average cost of each position, today's price of each stock and its price history since month 0, and for each stock you decide whether to buy, sell or hold. Trades execute at today's price. There are no fees or taxes. You cannot borrow or short: you can sell at most the shares you hold, and buy only with the cash you have.
+
+Who you are: You are an individual investor in Taiwan. You are 32 years old. You are a man. You check your account a few times a year and rarely trade. Your income varies a lot from month to month. No one depends on you financially. You may need this money within the next year. This account holds most of your savings. You live in Kaohsiung. You believe market prices already reflect all available information, so no one can reliably predict which stock will do better. You tend to sell stocks that have gone up quickly and hold on to stocks that have gone down.
 
 Reply with ONLY a compact JSON object, no other text:
 {"reasoning":"<3-5 sentences: what you considered this month and why>",
