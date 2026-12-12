@@ -476,3 +476,41 @@ def stop_code(results: list[dict], out_dir: Path) -> int:
 
 if __name__ == "__main__":
     main()
+
+
+def project_all():
+    """`project-stages`: dry-run projections of every stage -> results/projections/stages.json
+    (free; for gate G1). The cross-model stage needs its 10 personas from the Batch A analysis;
+    before that, it is projected with 10 placeholder Batch A personas (same prompt sizes)."""
+    cfg = load_config()
+    out = {"written": now(), "est_output_tokens": cfg["llm"]["est_output_tokens"],
+           "stage_limits": cfg["budget"]["stage_limits"], "cap_usd": cfg["budget"]["cap_usd"],
+           "stages": {}}
+    for st in cfg["stage_order"]:
+        c = cfg
+        note = None
+        if "cross_model" in cfg["stages"][st]["personas"] and cross_model_ids("openai") is None:
+            import copy
+            c = copy.deepcopy(cfg)
+            c["stages"][st]["personas"] = [p if p != "cross_model" else "A00-A09"
+                                           for p in c["stages"][st]["personas"]]
+            note = "placeholder personas A00-A09 (the real 10 come from the Batch A model)"
+        p = project(c, st)
+        p["budget_group"] = cfg["stages"][st]["budget_group"]
+        p["note"] = note
+        out["stages"][st] = p
+        print(f"{st:<9} {p['runs']:>5} runs  {p['calls']:>7,.0f} calls  typical "
+              f"{'$%.2f' % p['typical_usd'] if 'typical_usd' in p else 'no prices':>9}  upper "
+              f"{'$%.2f' % p['upper_usd'] if 'upper_usd' in p else '-':>7}")
+    groups: dict = {}
+    for st, p in out["stages"].items():
+        g = groups.setdefault(p["budget_group"], {"typical_usd": 0.0, "upper_usd": 0.0,
+                                                   "stages": []})
+        g["stages"].append(st)
+        g["typical_usd"] += p.get("typical_usd", 0.0)
+        g["upper_usd"] += p.get("upper_usd", 0.0)
+        g["limit_usd"] = cfg["budget"]["stage_limits"].get(p["budget_group"])
+    out["budget_groups"] = groups
+    path = RESULTS / "projections" / "stages.json"
+    write_json_atomic(path, out)
+    print(f"-> {path}")

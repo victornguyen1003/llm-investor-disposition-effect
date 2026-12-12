@@ -19,6 +19,7 @@ dev = ["pytest"]
 [project.scripts]
 calibrate = "llm_investors.calibration.report:main"
 run-final = "llm_investors.sim.run_final:main"
+project-stages = "llm_investors.sim.run_final:project_all"
 build-dataset = "llm_investors.measure.dataset:cli"
 analyze-final = "llm_investors.analysis.final:cli"
 stage-stats = "llm_investors.sim.stage_stats:main"
