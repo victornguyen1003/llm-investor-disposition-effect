@@ -1,0 +1,9 @@
+dataset,batch,regime,model,paths,arm,method,personas,personas_DE_defined,share_DE_positive,lo,hi
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,none,odean,64,64,0.9375,0.859375,1.0
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,none,barber,64,64,1.0,0.890625,1.0
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,log,odean,64,64,1.0,0.90625,1.0
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,log,barber,64,64,0.984375,0.921875,1.0
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,reflect,odean,64,64,0.921875,0.8277343750000007,0.96875
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,reflect,barber,64,64,0.921875,0.8125,0.953125
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,all,odean,64,64,0.96875,0.875,1.0
+final_gpt-6-luna_A,A,base,gpt-6-luna,10,all,barber,64,64,0.984375,0.890625,1.0

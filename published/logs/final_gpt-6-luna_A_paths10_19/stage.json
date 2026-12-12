@@ -1,0 +1,73 @@
+{
+  "stage": "A_paths10_19",
+  "dataset": "final_gpt-6-luna_A_paths10_19",
+  "model": "gpt-6-luna",
+  "backend": "openai",
+  "mode": "openai",
+  "grid_runs": 360,
+  "personas": 12,
+  "arms": [
+    "none",
+    "log",
+    "reflect"
+  ],
+  "paths": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "budget_group": "final_A",
+  "stage_limit_usd": 22,
+  "projection": {
+    "stage": "A_paths10_19",
+    "model": "gpt-6-luna",
+    "runs": 360,
+    "calls": 5860,
+    "calls_per_run": 16.27777777777778,
+    "input_tokens": 4412947.5,
+    "mean_input_tokens": 753.0627133105802,
+    "typical_output_tokens": 375,
+    "max_output_tokens": 1200,
+    "prices": {
+      "input": 0.05,
+      "cached_input": 0.05,
+      "output": 0.25
+    },
+    "typical_usd": 0.770022375,
+    "upper_usd": 1.978647375,
+    "per_run_typical_usd": 0.0021389510416666667
+  },
+  "concurrency": 8,
+  "replicate": null,
+  "started": "2026-12-12T15:30:44+00:00",
+  "status": "done",
+  "finished": "2026-12-12T16:49:38+00:00",
+  "status_counts": {
+    "complete": 360
+  },
+  "spend": {
+    "spent_usd": 0.6561134500000007,
+    "api_calls": 4920,
+    "cache_hits": 720,
+    "input_tokens": 4875564,
+    "cached_input_tokens": 0,
+    "output_tokens": 1649341,
+    "reasoning_tokens": 582454,
+    "spent_total_usd": 5.356954,
+    "cap_usd": 50.0,
+    "stage_limit_usd": 22.0,
+    "group_spent_usd": 5.019385
+  },
+  "retries": {
+    "rate_limit_retries": 0,
+    "other_retries": 0
+  },
+  "rate_429": 0.0
+}
