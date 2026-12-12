@@ -13,7 +13,9 @@ from scipy import stats
 
 from llm_investors.envs.market import simulate_log_returns
 
-MIN_MARKET_DAYS = 15      # calendar months with fewer trading days in the file are dropped
+MIN_MARKET_DAYS = 10      # calendar months with fewer trading days in the file are dropped.
+                          # Plan §5.6 says 15; lowered to 10 (decision 2026-12-12) because 15
+                          # dropped 13 Lunar-New-Year Februaries and broke the regime windows.
 MIN_DAYS = 10             # stock-months with fewer daily returns are dropped
 MIN_MONTHS_POOL = 24      # base σ pool: stocks with at least this many months
 WINDOW = 15               # regime windows: the length of the experiment
