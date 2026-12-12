@@ -1,0 +1,148 @@
+# Final run (docs/final-run-plan.md). Changing anything under `llm` (except prices and
+# concurrency), `market` or `portfolio` changes the prompts or the paths, so the next run makes
+# new paid calls. Analysis, dummy runs, dry runs and --replay are free.
+
+study: final                  # cache/final/ holds every reply of every stage
+
+llm:
+  backend: openai             # openai | dummy (rule-based agents, no API)
+  model: gpt-6-luna
+  service_tier: flex
+  reasoning_effort: low
+  max_output_tokens: 1200     # includes reasoning tokens
+  json_mode: true             # text.format = json_object; every user message contains "JSON"
+  timeout_s: 900
+  max_incomplete_retries: 5
+  retry_stop_s: 3600          # one request failing this long with retryable errors stops the stage
+  concurrency: 8              # requests in flight; may be raised after the pilot if 429s < 1%
+  # Expected output tokens per call for the "typical" projection (the upper bound always uses
+  # max_output_tokens). Prototype-2 pilot measured 423 (results/study1_v3_gpt-6-luna_pilot/
+  # pilot_projection.json on victor-prototype-2); replace with this pilot's measurement.
+  est_output_tokens: 450
+  # USD per 1M tokens, per model. A paid run for a model without prices stops before any call.
+  # cached_input is set to the full input price (conservative) until the cached rate is known.
+  prices:
+    gpt-6-luna: {input: 0.05, cached_input: 0.05, output: 0.25}
+    # gpt-6.2-sol: confirm price and tier before G3 (plan §7.6). Flex was rejected for it in
+    # prototype 2 testing, so it is set to the standard tier.
+  service_tiers:
+    gpt-6-luna: flex
+    gpt-6.2-sol: default
+
+budget:
+  cap_usd: 40.00
+  stage_limits:               # USD per budget group (plan §9); never raise without Victor
+    pilot: 1
+    final_A: 10               # 7.1 and 7.4 together
+    final_replicate: 5
+    final_B: 5
+    final_regimes: 5
+    final_sol: 10
+
+market:
+  market_seed: 20261211       # path k uses the RNG seed market_seed + k
+  periods: 15
+  start_price: 100.0
+  calibration_file: results/calibration/prices.json
+
+portfolio:
+  initial_cash: 50000.0
+  initial_shares: 100         # of every stock, bought at 100 in period 0
+
+# Run stages (plan §7). personas: id ranges, C0, C1, BL1-BL5, or cross_model (chosen from the
+# Batch A main-effects model by analyze-final). paths: [first, last] inclusive.
+stages:
+  pilot:
+    dataset_batch: A
+    personas: [A00-A07, C0, C1, BL1-BL5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [0, 2]
+    budget_group: pilot
+    pilot: true
+  A:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [0, 9]
+    budget_group: final_A
+  rep1:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    replicate: 1
+    budget_group: final_replicate
+  B:
+    dataset_batch: B
+    personas: [B00-B63, C0, C1]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    budget_group: final_B
+  goals:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [reflect_performance, reflect_persona]
+    regime: base
+    paths: [0, 9]
+    goals: true
+    budget_group: final_A
+  bull:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [none]
+    regime: bull
+    paths: [100, 104]
+    budget_group: final_regimes
+  bear:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [none]
+    regime: bear
+    paths: [200, 204]
+    budget_group: final_regimes
+  sideways:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [none]
+    regime: sideways
+    paths: [300, 304]
+    budget_group: final_regimes
+  high_vol:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5]
+    arms: [none]
+    regime: high_vol
+    paths: [400, 404]
+    budget_group: final_regimes
+  sol:
+    dataset_batch: X
+    personas: [C0, C1, BL1-BL5, cross_model]
+    arms: [none]
+    regime: base
+    paths: [0, 4]
+    model: gpt-6.2-sol
+    budget_group: final_sol
+
+# `run-final --stage regimes` runs these four in order.
+stage_groups:
+  regimes: [bull, bear, sideways, high_vol]
+
+# Stage order of the plan (§1, §7), for the app's overview.
+stage_order: [pilot, A, rep1, B, goals, bull, bear, sideways, high_vol, sol]
+
+calibration:
+  tej_path: data/raw/allcompany_20y.csv
+  tdcc_age_path: data/investor_statistics.csv
+  tdcc_source_url: null       # TODO (open question): URL of the TDCC "Investors with Trading Accounts by Age" page
+  tdcc_edition: "2026/11"
+  seed: 20261212              # simulation draws inside the calibration (df fit, checks)
+
+analysis:
+  bootstrap_draws: 2000
+  bootstrap_seed: 20261213
+  wild_draws: 9999
+  equivalence_band: 0.03
