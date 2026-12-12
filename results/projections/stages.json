@@ -1,0 +1,272 @@
+{
+  "written": "2026-12-12T04:47:14+00:00",
+  "est_output_tokens": 450,
+  "stage_limits": {
+    "pilot": 1,
+    "final_A": 10,
+    "final_replicate": 5,
+    "final_B": 5,
+    "final_regimes": 5,
+    "final_sol": 10
+  },
+  "cap_usd": 40.0,
+  "stages": {
+    "pilot": {
+      "stage": "pilot",
+      "model": "gpt-6-luna",
+      "runs": 135,
+      "calls": 2181,
+      "calls_per_run": 16.155555555555555,
+      "input_tokens": 1709172.0,
+      "mean_input_tokens": 783.6643741403026,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.3308211,
+      "upper_usd": 0.7397585999999999,
+      "per_run_typical_usd": 0.0024505266666666665,
+      "budget_group": "pilot",
+      "note": null
+    },
+    "A": {
+      "stage": "A",
+      "model": "gpt-6-luna",
+      "runs": 2130,
+      "calls": 34190,
+      "calls_per_run": 16.051643192488264,
+      "input_tokens": 27994377.5,
+      "mean_input_tokens": 818.7884615384615,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 5.246093875,
+      "upper_usd": 11.656718875,
+      "per_run_typical_usd": 0.0024629548708920185,
+      "budget_group": "final_A",
+      "note": null
+    },
+    "rep1": {
+      "stage": "rep1",
+      "model": "gpt-6-luna",
+      "runs": 710,
+      "calls": 10990,
+      "calls_per_run": 15.47887323943662,
+      "input_tokens": 6950312.5,
+      "mean_input_tokens": 632.4215195632393,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 1.583890625,
+      "upper_usd": 3.644515625,
+      "per_run_typical_usd": 0.002230831866197183,
+      "budget_group": "final_replicate",
+      "note": null
+    },
+    "B": {
+      "stage": "B",
+      "model": "gpt-6-luna",
+      "runs": 660,
+      "calls": 10160,
+      "calls_per_run": 15.393939393939394,
+      "input_tokens": 6483215.0,
+      "mean_input_tokens": 638.1117125984252,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 1.46716075,
+      "upper_usd": 3.37216075,
+      "per_run_typical_usd": 0.0022229708333333332,
+      "budget_group": "final_B",
+      "note": null
+    },
+    "goals": {
+      "stage": "goals",
+      "model": "gpt-6-luna",
+      "runs": 1420,
+      "calls": 24830,
+      "calls_per_run": 17.485915492957748,
+      "input_tokens": 22347765.0,
+      "mean_input_tokens": 900.0308095046315,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 3.91076325,
+      "upper_usd": 8.56638825,
+      "per_run_typical_usd": 0.0027540586267605634,
+      "budget_group": "final_A",
+      "note": null
+    },
+    "bull": {
+      "stage": "bull",
+      "model": "gpt-6-luna",
+      "runs": 355,
+      "calls": 5465,
+      "calls_per_run": 15.394366197183098,
+      "input_tokens": 3453060.0,
+      "mean_input_tokens": 631.8499542543458,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.7874655,
+      "upper_usd": 1.812153,
+      "per_run_typical_usd": 0.0022182126760563383,
+      "budget_group": "final_regimes",
+      "note": null
+    },
+    "bear": {
+      "stage": "bear",
+      "model": "gpt-6-luna",
+      "runs": 355,
+      "calls": 5505,
+      "calls_per_run": 15.507042253521126,
+      "input_tokens": 3478122.5,
+      "mean_input_tokens": 631.8115349682107,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.793218625,
+      "upper_usd": 1.825406125,
+      "per_run_typical_usd": 0.002234418661971831,
+      "budget_group": "final_regimes",
+      "note": null
+    },
+    "sideways": {
+      "stage": "sideways",
+      "model": "gpt-6-luna",
+      "runs": 355,
+      "calls": 5530,
+      "calls_per_run": 15.577464788732394,
+      "input_tokens": 3493761.25,
+      "mean_input_tokens": 631.7832278481013,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.7968130625,
+      "upper_usd": 1.8336880625,
+      "per_run_typical_usd": 0.002244543838028169,
+      "budget_group": "final_regimes",
+      "note": null
+    },
+    "high_vol": {
+      "stage": "high_vol",
+      "model": "gpt-6-luna",
+      "runs": 355,
+      "calls": 5515,
+      "calls_per_run": 15.535211267605634,
+      "input_tokens": 3488245.0,
+      "mean_input_tokens": 632.5013599274705,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.79484975,
+      "upper_usd": 1.82891225,
+      "per_run_typical_usd": 0.00223901338028169,
+      "budget_group": "final_regimes",
+      "note": null
+    },
+    "sol": {
+      "stage": "sol",
+      "model": "gpt-6.2-sol",
+      "runs": 85,
+      "calls": 1310,
+      "calls_per_run": 15.411764705882353,
+      "input_tokens": 783242.5,
+      "mean_input_tokens": 597.8950381679389,
+      "typical_output_tokens": 450,
+      "max_output_tokens": 1200,
+      "prices": null,
+      "budget_group": "final_sol",
+      "note": "placeholder personas A00-A09 (the real 10 come from the Batch A model)"
+    }
+  },
+  "budget_groups": {
+    "pilot": {
+      "typical_usd": 0.3308211,
+      "upper_usd": 0.7397585999999999,
+      "stages": [
+        "pilot"
+      ],
+      "limit_usd": 1
+    },
+    "final_A": {
+      "typical_usd": 9.156857125,
+      "upper_usd": 20.223107125,
+      "stages": [
+        "A",
+        "goals"
+      ],
+      "limit_usd": 10
+    },
+    "final_replicate": {
+      "typical_usd": 1.583890625,
+      "upper_usd": 3.644515625,
+      "stages": [
+        "rep1"
+      ],
+      "limit_usd": 5
+    },
+    "final_B": {
+      "typical_usd": 1.46716075,
+      "upper_usd": 3.37216075,
+      "stages": [
+        "B"
+      ],
+      "limit_usd": 5
+    },
+    "final_regimes": {
+      "typical_usd": 3.1723469375,
+      "upper_usd": 7.3001594375000005,
+      "stages": [
+        "bull",
+        "bear",
+        "sideways",
+        "high_vol"
+      ],
+      "limit_usd": 5
+    },
+    "final_sol": {
+      "typical_usd": 0.0,
+      "upper_usd": 0.0,
+      "stages": [
+        "sol"
+      ],
+      "limit_usd": 10
+    }
+  }
+}
