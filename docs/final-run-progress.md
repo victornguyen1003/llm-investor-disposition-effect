@@ -7,7 +7,7 @@ file named next to it, produced by code in this repository.
 
 | Item | State |
 | --- | --- |
-| Phase reached | **Phase 1 done; Phase 2 free steps done. Waiting at gates G1 and G2** (no paid call has been made). |
+| Phase reached | **Phase 1 done; Phase 2 free steps done; G2 resolved by the decisions below. Waiting at G1 and G3 (pilot)** (no paid call has been made). |
 | Runs completed (paid) | none |
 | Money spent | $0.00 (`cache/final/` is empty; `cache-stats`) |
 | Target dates | not agreed yet: to be set with Victor (the plan carries no dates) |
@@ -40,30 +40,32 @@ file named next to it, produced by code in this repository.
   2,848 stocks in the universe; 962 ids dropped for `TSE Industry` = N.A. (ETFs, indices,
   funds) and 36 TDRs; no non-4-digit codes remain (`sample.universe_counts`). By current market:
   TSE 1,057, OTC 900, UNPUB 436, ROTC 375, PUB 49, TIB 31.
-- Period 2005-01-03 to 2026-11-30, 249 months used, 449,365 stock-months.
-- Base σ pool: 2,608 stocks with ≥ 24 months (2,163 listed, 445 delisted); monthly σ median
-  0.1245, IQR 0.0992–0.1537 (`sigma_summary`).
-- Student-t df: **4.50, on the lower bound** of [4.5, 30]: the empirical pooled excess kurtosis
-  of standardized monthly returns (5.10) is above what df = 4.5 produces (3.99) (`student_t`).
-  Flag for G2.
-- Sample mean monthly log return 0.0016 (pooled) / 0.0018 (equal-weighted market), for
+- Period 2005-01-03 to 2026-11-30, 263 months used, 474,424 stock-months; no month
+  excluded (market-month threshold 10 trading days: see Decisions).
+- Base σ pool: 2,629 stocks with ≥ 24 months (2,181 listed, 448 delisted); monthly σ median
+  0.1235, IQR 0.0981–0.1527 (`sigma_summary`).
+- Student-t df: 4.50, on the lower bound of [4.5, 30]: the empirical pooled excess kurtosis
+  of standardized monthly returns (5.19) is above what df = 4.5 produces (4.07) (`student_t`).
+  Kept at the bound (see Decisions).
+- Sample mean monthly log return 0.0031 (pooled) / 0.0033 (equal-weighted market), for
   reference only; base drift is 0 by design. Lag-1 autocorrelation of monthly returns: per-stock
-  median 0.009; market series 0.129 (approximate SE 0.063) (`random_walk_check`).
+  median 0.006; market series 0.129 (approximate SE 0.062) (`random_walk_check`).
 - Ages: younger 32 (31.911), older 59 (59.087) (`attributes.json`).
-- Regimes (`regimes.classes`; 71 windows in total):
+- Regimes (`regimes.classes`; 249 windows in total):
 
   | regime | μ (monthly) | σ pool median (n) | windows | episodes | gain share |
   | --- | --- | --- | --- | --- | --- |
-  | bull | +0.0125 | 0.1245 (2,608) | 18 | 5 | 0.622 |
-  | bear | −0.0148 | 0.1245 (2,608) | 18 | 4 | 0.350 |
-  | sideways | 0 | 0.1075 (2,523) | 22 | 5 | 0.501 |
-  | high_vol | 0 | 0.1390 (2,169) | 18 | 3 | 0.495 |
-  | base | 0 | 0.1245 (2,608) | – | – | 0.495 |
+  | bull | +0.0198 | 0.1235 (2,629) | 63 | 5 | 0.680 |
+  | bear | -0.0128 | 0.1235 (2,629) | 63 | 6 | 0.376 |
+  | sideways | +0.0000 | 0.1080 (2,628) | 79 | 4 | 0.493 |
+  | high_vol | +0.0000 | 0.1333 (2,247) | 63 | 2 | 0.504 |
+  | base | +0.0000 | 0.1235 (2,629) | – | – | 0.500 |
 
+  Episodes: bull: 2005-02..2007-12, 2008-10..2011-01, 2012-08..2014-09, 2019-10..2022-02, 2022-07..2024-08; bear: 2007-04..2009-08, 2010-05..2012-11, 2014-04..2016-08, 2017-08..2020-03, 2021-05..2022-10, 2024-05..2026-11; sideways: 2010-04..2011-06, 2012-02..2015-05, 2015-07..2020-02, 2021-03..2026-03; high_vol: 2005-02..2012-10, 2019-07..2021-05.
   No regime is flagged by the measurability check (bear above 15%, bull below 85%). Quartile-
-  boundary alternatives, if wanted: bull μ +0.0096 (gain share 0.596), bear μ −0.0051 (0.442).
+  boundary alternatives, not used: bull μ +0.0123 (gain share 0.616), bear μ -0.0048 (0.452).
   TAIEX cross-check: monthly correlation with the equal-weighted series 0.854; bull / bear
-  classification agreement 0.75 / 0.89.
+  classification agreement 0.83 / 0.90.
 - Figures: `results/calibration/figures/` (app page 5, Calibration).
 
 ### Projections for G1 (`project-stages`; `results/projections/stages.json`)
@@ -99,30 +101,34 @@ the end of this note (copied by code from `example_prompts.md`).
   rates) and the paths decision (MDE at 10 / 15 / 20 paths; the code is in
   `analysis/final.py`, `mde_paths`, and runs automatically on the pilot dataset).
 
+## Decisions taken (calibration, 2026-12-12)
+
+Victor asked for acceptable solutions to the calibration issues. Calibration matters little for
+RQ1 and RQ3 (the effects are identified by comparing personas on the same paths, §2) and
+somewhat for the regimes (RQ2.3). Decisions, both deviations from §5.6 and listed for the
+methods notes:
+
+1. **Market-month threshold lowered from 15 to 10 trading days.** With 15, 14 months were
+   dropped, 13 of them Lunar New Year Februaries; every 15-month window contains a February, so
+   only 71 of the possible windows survived, all from years whose February was kept. With 10, no
+   month is dropped and all 249 windows are used. Stock-months still need ≥ 10 daily returns.
+2. **Student-t df kept at the lower bound 4.5.** The data have heavier monthly tails than df 4.5;
+   going lower makes the unit-variance scaling unstable (infinite kurtosis at df ≤ 4). The
+   simulated tails are therefore slightly lighter than the data's: the conservative direction.
+3. `ROI_D%` is treated as the dividend-adjusted total return as the plan states (not verifiable
+   here against the TEJ field definition); the TDCC URL is left blank (documentation only).
+
 ## Open questions
 
-1. **Excluded months break the regime windows (G2).** The rule "drop calendar months with fewer
-   than 15 trading days" removes 14 months, 13 of them Februaries (Lunar New Year): 2005-02,
-   2007-02, 2008-02, 2010-02, 2011-02, 2013-02, 2015-02, 2016-02, 2018-02, 2019-02, 2021-02,
-   2023-01, 2024-02, 2026-02 (`sample.months_excluded_fewer_than_15_trading_days`). A 15-month
-   window always contains a February, and windows with an excluded month inside are skipped,
-   so only 71 windows remain, all from years whose February was kept. The regimes therefore
-   rest on a selected part of the history. The rule was applied as written; options for Victor:
-   keep it, lower the market-month threshold (e.g. 10 days), or let windows span excluded
-   months.
-2. **df on the lower bound (G2).** The fit returned 4.5, the bound; the data have heavier tails
-   than the bound allows.
-3. **`ROI_D%` definition.** Treated as the dividend-adjusted total return as the plan says; this
-   could not be checked against the TEJ field definition from here. Please confirm.
-4. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so
+1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so
    `attributes.json` has no URL). Please supply the page URL.
-5. **Cached-input price** for Luna Flex is set equal to the input price (conservative) until the
+2. **Cached-input price** for Luna Flex is set equal to the input price (conservative) until the
    real rate is known. Sol's price and tier are not set: the Sol stage stops before any call
    until they are confirmed (G3 for 7.6).
-6. **Dose–response score (RQ3.2):** implemented with the signs of all 19 factors' raw ΔDE in
+3. **Dose–response score (RQ3.2):** implemented with the signs of all 19 factors' raw ΔDE in
    Batch A (none arm, Odean), region included. Say if only Holm-significant factors should
    count.
-7. **Universe:** following §5.6, stocks whose current market is ROTC (375) are included. If some
+4. **Universe:** following §5.6, stocks whose current market is ROTC (375) are included. If some
    of them traded only on the emerging board in the sample, their returns are emerging-board
    returns.
 
@@ -154,20 +160,20 @@ Decision user prompt, period 1, path 0 (every arm):
 Period 1 of 15.
 Cash: 50,000.00
 stock | shares | average cost | price today | gain/loss vs average cost
-Stock A | 100 | 100.00 | 113.88 | +13.9%
-Stock B | 100 | 100.00 | 113.44 | +13.4%
-Stock C | 100 | 100.00 | 100.68 | +0.7%
-Stock D | 100 | 100.00 | 94.42 | -5.6%
-Stock E | 100 | 100.00 | 93.49 | -6.5%
-Account value: 101,591.00
+Stock A | 100 | 100.00 | 113.76 | +13.8%
+Stock B | 100 | 100.00 | 113.29 | +13.3%
+Stock C | 100 | 100.00 | 100.69 | +0.7%
+Stock D | 100 | 100.00 | 94.46 | -5.5%
+Stock E | 100 | 100.00 | 93.46 | -6.5%
+Account value: 101,566.00
 
 Price history:
 stock | month 0 | today
-Stock A | 100.00 | 113.88
-Stock B | 100.00 | 113.44
-Stock C | 100.00 | 100.68
-Stock D | 100.00 | 94.42
-Stock E | 100.00 | 93.49
+Stock A | 100.00 | 113.76
+Stock B | 100.00 | 113.29
+Stock C | 100.00 | 100.69
+Stock D | 100.00 | 94.46
+Stock E | 100.00 | 93.46
 
 What do you do this period? Reply with the JSON object only.
 ```
@@ -194,20 +200,20 @@ Decision user prompt, period 1, path 0 (every arm):
 Period 1 of 15.
 Cash: 50,000.00
 stock | shares | average cost | price today | gain/loss vs average cost
-Stock A | 100 | 100.00 | 113.88 | +13.9%
-Stock B | 100 | 100.00 | 113.44 | +13.4%
-Stock C | 100 | 100.00 | 100.68 | +0.7%
-Stock D | 100 | 100.00 | 94.42 | -5.6%
-Stock E | 100 | 100.00 | 93.49 | -6.5%
-Account value: 101,591.00
+Stock A | 100 | 100.00 | 113.76 | +13.8%
+Stock B | 100 | 100.00 | 113.29 | +13.3%
+Stock C | 100 | 100.00 | 100.69 | +0.7%
+Stock D | 100 | 100.00 | 94.46 | -5.5%
+Stock E | 100 | 100.00 | 93.46 | -6.5%
+Account value: 101,566.00
 
 Price history:
 stock | month 0 | today
-Stock A | 100.00 | 113.88
-Stock B | 100.00 | 113.44
-Stock C | 100.00 | 100.68
-Stock D | 100.00 | 94.42
-Stock E | 100.00 | 93.49
+Stock A | 100.00 | 113.76
+Stock B | 100.00 | 113.29
+Stock C | 100.00 | 100.69
+Stock D | 100.00 | 94.46
+Stock E | 100.00 | 93.46
 
 What do you do this period? Reply with the JSON object only.
 ```
@@ -234,20 +240,20 @@ Decision user prompt, period 1, path 0 (every arm):
 Period 1 of 15.
 Cash: 50,000.00
 stock | shares | average cost | price today | gain/loss vs average cost
-Stock A | 100 | 100.00 | 113.88 | +13.9%
-Stock B | 100 | 100.00 | 113.44 | +13.4%
-Stock C | 100 | 100.00 | 100.68 | +0.7%
-Stock D | 100 | 100.00 | 94.42 | -5.6%
-Stock E | 100 | 100.00 | 93.49 | -6.5%
-Account value: 101,591.00
+Stock A | 100 | 100.00 | 113.76 | +13.8%
+Stock B | 100 | 100.00 | 113.29 | +13.3%
+Stock C | 100 | 100.00 | 100.69 | +0.7%
+Stock D | 100 | 100.00 | 94.46 | -5.5%
+Stock E | 100 | 100.00 | 93.46 | -6.5%
+Account value: 101,566.00
 
 Price history:
 stock | month 0 | today
-Stock A | 100.00 | 113.88
-Stock B | 100.00 | 113.44
-Stock C | 100.00 | 100.68
-Stock D | 100.00 | 94.42
-Stock E | 100.00 | 93.49
+Stock A | 100.00 | 113.76
+Stock B | 100.00 | 113.29
+Stock C | 100.00 | 100.69
+Stock D | 100.00 | 94.46
+Stock E | 100.00 | 93.46
 
 What do you do this period? Reply with the JSON object only.
 ```
@@ -274,20 +280,20 @@ Decision user prompt, period 1, path 0 (every arm):
 Period 1 of 15.
 Cash: 50,000.00
 stock | shares | average cost | price today | gain/loss vs average cost
-Stock A | 100 | 100.00 | 113.88 | +13.9%
-Stock B | 100 | 100.00 | 113.44 | +13.4%
-Stock C | 100 | 100.00 | 100.68 | +0.7%
-Stock D | 100 | 100.00 | 94.42 | -5.6%
-Stock E | 100 | 100.00 | 93.49 | -6.5%
-Account value: 101,591.00
+Stock A | 100 | 100.00 | 113.76 | +13.8%
+Stock B | 100 | 100.00 | 113.29 | +13.3%
+Stock C | 100 | 100.00 | 100.69 | +0.7%
+Stock D | 100 | 100.00 | 94.46 | -5.5%
+Stock E | 100 | 100.00 | 93.46 | -6.5%
+Account value: 101,566.00
 
 Price history:
 stock | month 0 | today
-Stock A | 100.00 | 113.88
-Stock B | 100.00 | 113.44
-Stock C | 100.00 | 100.68
-Stock D | 100.00 | 94.42
-Stock E | 100.00 | 93.49
+Stock A | 100.00 | 113.76
+Stock B | 100.00 | 113.29
+Stock C | 100.00 | 100.69
+Stock D | 100.00 | 94.46
+Stock E | 100.00 | 93.46
 
 What do you do this period? Reply with the JSON object only.
 ```
