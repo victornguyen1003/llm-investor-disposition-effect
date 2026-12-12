@@ -27,6 +27,8 @@ ROLE_STAGES = {"pilot": "pilot", "A": "A", "rep1": "rep1", "B": "B", "goals": "g
                "bull": "bull", "bear": "bear", "sideways": "sideways", "high_vol": "high_vol",
                "sol": "sol"}
 REGIMES = ("bull", "bear", "sideways", "high_vol")
+EXT_STAGE = "A_paths10_19"          # optional: fixed personas on paths 10-19 (plan §5.4b)
+FIXED_KINDS = ("C0", "C1", "belief", "belief_c1")
 
 
 def now():
@@ -37,10 +39,10 @@ def now():
 class DS:
     """One dataset: its positions, cell counts and bootstrap."""
 
-    def __init__(self, name: str, acfg: dict):
+    def __init__(self, name: str, acfg: dict, pos: pd.DataFrame | None = None):
         self.name = name
-        self.pos = load(name, "positions")
-        self.runs = load(name, "runs")
+        self.pos = load(name, "positions") if pos is None else pos
+        self.runs = load(name, "runs") if pos is None else None
         self.ok = self.pos is not None and not self.pos.empty
         if not self.ok:
             return
@@ -549,6 +551,24 @@ def mde_paths(pilot: DS, acfg, paths_grid=(10, 15, 20), sims=400) -> dict:
     return out
 
 
+# --------------------------------------------------------------------------- fixed, 20 paths
+def fixed_20_paths(A: DS, ext_name: str, acfg: dict) -> dict[str, pd.DataFrame] | None:
+    """C0, C1 and both belief groups on Batch A paths 0-9 plus the extension's paths 10-19,
+    same arms: cells, the manipulation check and the belief contrasts (plan §5.4b). The main
+    tables stay on paths 0-9."""
+    ext = DS(ext_name, acfg)
+    if not ext.ok:
+        return None
+    pos = pd.concat([A.pos[A.pos["kind"].isin(FIXED_KINDS)], ext.pos], ignore_index=True)
+    ds = DS(f"{A.name}+{ext_name}", acfg, pos=pos)
+    out = {"cells": T.cells(ds.cc, ds.boot), "manipulation_check": T.manipulation(ds.cc, ds.boot),
+           "beliefs": T.beliefs(ds.cc, ds.boot)}
+    for df in out.values():
+        df.insert(0, "paths", len(ds.paths))
+        df.insert(0, "dataset", ds.name)
+    return out
+
+
 # --------------------------------------------------------------------------- main
 def roles(cfg: dict, dummy: bool) -> dict[str, str]:
     return {r: dataset_name(cfg, st, "dummy" if dummy else "openai")
@@ -640,6 +660,13 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
         save(rcorr, out / "regimes_vs_base.csv")
         save(scorecard(tabs, None), out / "stability_scorecard.csv")
         save(range_table(model_json, oos, tabs), out / "range.csv")
+        f20 = fixed_20_paths(A, dataset_name(cfg, EXT_STAGE, "dummy" if dummy else "openai"),
+                             acfg)
+        if f20:
+            for k, df in f20.items():
+                save(df, out / f"fixed_20_paths_{k}.csv")
+            tests["fixed_20_paths"] = {"dataset": f20["cells"]["dataset"].iloc[0],
+                                       "paths": int(f20["cells"]["paths"].iloc[0])}
         if robustness:
             specs = [R.robustness(A.pos, "factor", list(R.SPECS), acfg["wild_draws"],
                                   acfg["bootstrap_seed"]).assign(dataset=A.name)]

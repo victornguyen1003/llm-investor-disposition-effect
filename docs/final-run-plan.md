@@ -417,6 +417,16 @@ S2 and S3 are n/a as for the C0 belief model). Belief effects are thus measured 
 backgrounds, C0 and C1, and still not crossed with the factors. Persona ids `BC1`–`BC5`;
 `data/design/personas_final.csv` gains a `c1_cue` column.
 
+### 5.4b Amendment: paths 10-19 for the fixed personas (2026-12-12)
+
+Victor authorised in advance (2026-12-12, before any Batch A result was read) an optional stage
+`A_paths10_19`: the 12 fixed personas (C0, C1, BL1-BL5, BC1-BC5), the three Batch A arms, paths
+10-19 (360 runs; $0.77 typical, $1.98 worst case; budget group final_A). It runs only if the rule
+in `paths-rule` says so: of the 11 fixed-persona contrasts in Batch A (C1 - C0, BL1-BL5 vs C0,
+BC1-BC5 vs C1; Odean, arms pooled), at least one is inconclusive (95% path-bootstrap CI contains
+0 and is not inside ±0.03). The main tables stay on paths 0-9; `analyze-final` adds
+`fixed_20_paths_{cells,manipulation_check,beliefs}.csv`, pooled over paths 0-19.
+
 ### 5.5 Balanced design (64-run fractional factorial, resolution IV)
 
 The design is deterministic: no random draws are involved, so the code always produces the

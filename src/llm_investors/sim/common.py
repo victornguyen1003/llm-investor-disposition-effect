@@ -37,7 +37,7 @@ def stage_model(cfg: dict, stage: str) -> str:
 
 
 def dataset_name(cfg: dict, stage: str, backend: str = "openai", dry_run: bool = False) -> str:
-    """final_<model>_<batch>[_<regime>][_rep<k>][_goals][_pilot], plus _dummy / _dryrun."""
+    """final_<model>_<batch>[_<regime>][_rep<k>][_goals][_pilot][_<suffix>], plus _dummy / _dryrun."""
     st = cfg["stages"][stage]
     name = f"final_{stage_model(cfg, stage)}_{st['dataset_batch']}"
     if st.get("regime", "base") != "base":
@@ -48,6 +48,8 @@ def dataset_name(cfg: dict, stage: str, backend: str = "openai", dry_run: bool =
         name += "_goals"
     if st.get("pilot"):
         name += "_pilot"
+    if st.get("suffix"):
+        name += f"_{st['suffix']}"
     if dry_run:
         return name + "_dryrun"
     if backend == "dummy":

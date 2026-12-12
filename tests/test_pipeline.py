@@ -52,3 +52,15 @@ def test_icc_and_ccc():
 
 def test_holm():
     assert S.holm([0.01, 0.04, 0.03]).tolist() == pytest.approx([0.03, 0.06, 0.06])
+
+
+def test_paths_rule_classify_and_ext_name():
+    from llm_investors.analysis.paths_rule import classify
+    from llm_investors.sim.common import dataset_name, load_config
+    assert classify(0.01, 0.2, 0.03) == "CI excludes 0"
+    assert classify(-0.02, 0.025, 0.03) == "inside the equivalence band"
+    assert classify(-0.05, 0.1, 0.03) == "inconclusive"
+    assert classify(float("nan"), 0.1, 0.03) == "inconclusive"
+    cfg = load_config()
+    assert dataset_name(cfg, "A_paths10_19") == "final_gpt-6-luna_A_paths10_19"
+    assert dataset_name(cfg, "A") == "final_gpt-6-luna_A"
