@@ -75,11 +75,12 @@ def write(out, dummy: bool):
     bl = _read(out / "beliefs.csv")
     if bl is not None and A:
         b = bl[(bl["dataset"] == A) & (bl["method"] == "odean")]
-        L += ["### RQ1: belief group vs C0 (effects on the C0 background only)", "",
-              "Source: `beliefs.csv`", "", "| belief | arm | ΔDE [95% CI] | ΔPGR | ΔPLR | Holm p |",
-              "|---|---|---|---|---|---|"]
+        L += ["### RQ1: belief groups vs their background (BL1-BL5 vs C0, BC1-BC5 vs C1)", "",
+              "Source: `beliefs.csv`", "",
+              "| belief | background | arm | ΔDE [95% CI] | ΔPGR | ΔPLR | Holm p |",
+              "|---|---|---|---|---|---|---|"]
         for _, r in b.iterrows():
-            L.append(f"| {r['belief']} | {r['arm']} | {_r(r['dDE'])} "
+            L.append(f"| {r['belief']} | {r['background']} | {r['arm']} | {_r(r['dDE'])} "
                      f"{_ci(r['dDE_lo'], r['dDE_hi'])} | {_r(r['dPGR'])} | {_r(r['dPLR'])} | "
                      f"{_r(r['boot_p_holm'])} |")
         L.append("")

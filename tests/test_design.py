@@ -57,8 +57,12 @@ def test_design_csv_matches_code():
     saved = pd.read_csv(p)
     assert saved.equals(PZ.design_table(AGES)) or saved.astype(str).equals(
         PZ.design_table(AGES).astype(str))
-    assert set(saved[saved["id"].str.startswith("BL")]["belief"]) == set(PZ.BELIEF_KEY.values())
-    assert (saved[~saved["id"].str.startswith("BL")]["belief"] == "none").all()
+    for pre in ("BL", "BC"):
+        assert set(saved[saved["id"].str.startswith(pre)]["belief"]) == \
+            set(PZ.BELIEF_KEY.values())
+    assert (saved[~saved["id"].str.match(r"B[LC]\d")]["belief"] == "none").all()
+    assert saved.set_index("id").loc[["C1", "BC1", "BC5"], "c1_cue"].tolist() == [1, 1, 1]
+    assert len(saved) == 140
 
 
 def test_no_banned_terms_anywhere():                                    # 5.
@@ -77,9 +81,12 @@ def test_fixed_personas():
     assert c0.startswith(PZ.INTRO + " You are 32 years old. You are a man.")
     assert "Kaohsiung" in c0 and "Taipei" not in c0
     assert allp["C1"]["text"] == c0 + " " + PZ.C1_CUE
-    for bid, key, sentence in PZ.BELIEFS:
+    for i, (bid, key, sentence) in enumerate(PZ.BELIEFS, 1):
         assert allp[bid]["text"] == c0 + " " + sentence
         assert allp[bid]["belief"] == key
+        bc = allp[f"BC{i}"]
+        assert bc["text"] == c0 + " " + sentence + " " + PZ.C1_CUE    # belief, then the cue
+        assert bc["belief"] == key and bc["kind"] == "belief_c1"
 
 
 def test_all_ones_text_has_every_level1_sentence():

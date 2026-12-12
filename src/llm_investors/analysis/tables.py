@@ -6,7 +6,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from llm_investors.agents.personas import BELIEF_IDS, BELIEF_KEY, FACTOR_KEYS, WORDING_PAIRS
+from llm_investors.agents.personas import BELIEF_GROUPS, FACTOR_KEYS, WORDING_PAIRS
 
 from . import stats as S
 
@@ -66,7 +66,8 @@ def _arm_mask(cc, arm):
 
 GROUPS = {"C0": lambda c: c["kind"] == "C0", "C1": lambda c: c["kind"] == "C1",
           "balanced": lambda c: c["kind"] == "balanced",
-          "belief group": lambda c: c["kind"] == "belief"}
+          "belief group (C0)": lambda c: c["kind"] == "belief",
+          "belief group (C1)": lambda c: c["kind"] == "belief_c1"}
 
 
 def cells(cc, boot) -> pd.DataFrame:
@@ -167,13 +168,14 @@ def wording(cc, boot) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def versus_c0(cc, boot, persona_ids: list[str]) -> pd.DataFrame:
-    """Each persona's DE minus C0's on the same arms and paths (paired by construction)."""
+def versus_c0(cc, boot, persona_ids: list[str], ref: str = "C0") -> pd.DataFrame:
+    """Each persona's DE minus the reference persona's (C0 or C1) on the same arms and paths
+    (paired by construction)."""
     K = Counter(cc, boot)
     rows = []
     for arm in _arms(cc):
         am = _arm_mask(cc, arm)
-        c0m = am & (cc["persona"] == "C0")
+        c0m = am & (cc["persona"] == ref)
         if not c0m.any():
             continue
         for method in METHODS:
@@ -183,8 +185,8 @@ def versus_c0(cc, boot, persona_ids: list[str]) -> pd.DataFrame:
                 if not m.any():
                     continue
                 p1, b1 = K.pooled(m, method)
-                r = {"persona": pid, "arm": arm, "method": method,
-                     "DE": float(p1["DE"]), "DE_C0": float(p0["DE"])}
+                r = {"persona": pid, "background": ref, "arm": arm, "method": method,
+                     "DE": float(p1["DE"]), "DE_background": float(p0["DE"])}
                 for met in ("DE", "PGR", "PLR"):
                     r[f"d{met}"] = float(p1[met] - p0[met])
                     r[f"d{met}_lo"], r[f"d{met}_hi"] = S.ci(b1[met] - b0[met])
@@ -194,12 +196,17 @@ def versus_c0(cc, boot, persona_ids: list[str]) -> pd.DataFrame:
 
 
 def beliefs(cc, boot) -> pd.DataFrame:
-    t = versus_c0(cc, boot, BELIEF_IDS)
-    if t.empty:
-        return t
-    t.insert(1, "belief", t["persona"].map(BELIEF_KEY))
+    """Both belief groups: BL1-BL5 vs C0 and BC1-BC5 vs C1. Holm within each background,
+    arm and counting method (5 beliefs)."""
+    parts = [versus_c0(cc, boot, [p for p, (_, b) in BELIEF_GROUPS.items() if b == bg], bg)
+             for bg in ("C0", "C1")]
+    parts = [x for x in parts if not x.empty]
+    if not parts:
+        return pd.DataFrame()
+    t = pd.concat(parts, ignore_index=True)
+    t.insert(1, "belief", t["persona"].map(lambda p: BELIEF_GROUPS[p][0]))
     t["boot_p_holm"] = np.nan
-    for _, g in t.groupby(["arm", "method"]):
+    for _, g in t.groupby(["background", "arm", "method"]):
         t.loc[g.index, "boot_p_holm"] = S.holm(g["boot_p"].to_numpy())
     return t
 

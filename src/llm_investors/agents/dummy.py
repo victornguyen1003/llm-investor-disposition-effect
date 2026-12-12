@@ -29,7 +29,7 @@ REASONS = [
 def sell_gain_prob(persona: dict) -> float:
     p = SELL_GAIN_BASE + sum(v * persona["levels"].get(k, 0) for k, v in EFFECTS.items())
     p += BELIEF_EFFECTS.get(persona.get("belief") or "", 0.0)
-    p += C1_EFFECT * (persona["kind"] == "C1")
+    p += C1_EFFECT * (persona["kind"] in ("C1", "belief_c1"))      # the cue is in both texts
     return min(0.95, max(0.02, p))
 
 
