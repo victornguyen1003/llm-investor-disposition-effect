@@ -69,6 +69,15 @@ stages:
     regime: base
     paths: [0, 9]
     budget_group: final_A
+  A_paths10_19:               # optional: the 12 fixed personas on paths 10-19 (plan §5.4b);
+                              # started only by the rule in `paths-rule` (Victor, 2026-12-12)
+    dataset_batch: A
+    personas: [C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [10, 19]
+    suffix: paths10_19
+    budget_group: final_A
   rep1:
     dataset_batch: A
     personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
@@ -134,7 +143,7 @@ stage_groups:
   regimes: [bull, bear, sideways, high_vol]
 
 # Stage order of the plan (§1, §7), for the app's overview.
-stage_order: [pilot, A, rep1, B, goals, bull, bear, sideways, high_vol, sol]
+stage_order: [pilot, A, A_paths10_19, rep1, B, goals, bull, bear, sideways, high_vol, sol]
 
 calibration:
   tej_path: data/raw/allcompany_20y.csv

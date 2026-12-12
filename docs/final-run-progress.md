@@ -152,6 +152,19 @@ personas per arm and path. Dummy check: `analyze-final --dummy` recovers the dum
 signs on both backgrounds (momentum lowers, reversal raises DE vs C0 and vs C1;
 `results/final_dummy/beliefs.csv`, test data).
 
+## Extra paths for the fixed personas (rule set 2026-12-12, before Batch A results)
+
+Victor: "after the run finishes, consider if more paths needed. If needed, can you
+automatically start running yourself?" Rule (plan §5.4b, code `paths-rule`, output
+`results/final/paths_rule.json`): extend to paths 10-19 for C0, C1, BL1-BL5 and BC1-BC5 if
+at least one of the 11 fixed-persona contrasts (Odean, arms pooled) is inconclusive (CI contains
+0 and is not inside ±0.03). Stage `A_paths10_19`: 360 runs, $0.77 typical, $1.98 worst case
+(`results/projections/stages.json`), budget group final_A. Batch A spent about $4.3 of that
+group's $22, so goals at its worst case ($9.19) and this stage at its worst case still fit.
+Dummy check: the rule runs, and the pooled 20-path tables are written. CI half-widths fell by
+about a quarter in dummy data. `scripts/overnight_paths.sh` chains it after Batch A: no commit
+and no push.
+
 ## Open questions
 
 1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so

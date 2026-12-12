@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-12T06:26:22+00:00",
+  "written": "2026-12-12T14:20:26+00:00",
   "est_output_tokens": 375,
   "stage_limits": {
     "pilot": 1,
@@ -50,6 +50,27 @@
       "typical_usd": 4.925849125,
       "upper_usd": 12.472536625,
       "per_run_typical_usd": 0.00216046014254386,
+      "budget_group": "final_A",
+      "note": null
+    },
+    "A_paths10_19": {
+      "stage": "A_paths10_19",
+      "model": "gpt-6-luna",
+      "runs": 360,
+      "calls": 5860,
+      "calls_per_run": 16.27777777777778,
+      "input_tokens": 4412947.5,
+      "mean_input_tokens": 753.0627133105802,
+      "typical_output_tokens": 375,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.770022375,
+      "upper_usd": 1.978647375,
+      "per_run_typical_usd": 0.0021389510416666667,
       "budget_group": "final_A",
       "note": null
     },
@@ -225,10 +246,11 @@
       "limit_usd": 1
     },
     "final_A": {
-      "typical_usd": 8.621505625000001,
-      "upper_usd": 21.660630625,
+      "typical_usd": 9.391528000000001,
+      "upper_usd": 23.639277999999997,
       "stages": [
         "A",
+        "A_paths10_19",
         "goals"
       ],
       "limit_usd": 22
