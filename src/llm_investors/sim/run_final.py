@@ -325,10 +325,41 @@ def main():
     cfg = load_config(args.config)
     code = 0
     for stage in stage_names(cfg, args.stage):
-        code = run_stage(cfg, stage, args)
+        paid = (args.backend or cfg["llm"]["backend"]) == "openai" and not args.dry_run \
+            and not args.replay
+        try:
+            code = run_stage(cfg, stage, args)
+        except BaseException as e:                   # crash or Ctrl-C: still tell Victor
+            if paid:
+                notify_stage(cfg, stage, None, f"{type(e).__name__}: {e}"[:300])
+            raise
+        if paid:
+            notify_stage(cfg, stage, code)
         if code:
             break
     sys.exit(code)
+
+
+def notify_stage(cfg: dict, stage: str, code: int | None, crash: str | None = None):
+    """Phone notification through ntfy (NTFY_TOPIC in .env) when a paid stage ends. Messages
+    carry only statuses and spend, never keys or prompts. A failed notification is ignored."""
+    from llm_investors.notify import notify
+    name = dataset_name(cfg, stage)
+    sj_path = LOGS / name / "stage.json"
+    sj = json.loads(sj_path.read_text()) if sj_path.exists() else {}
+    sp = sj.get("spend") or {}
+    msg = (f"runs {sj.get('status_counts', {})}\n"
+           f"spent ${sp.get('spent_usd', 0):.4f} this stage, ${sp.get('spent_total_usd', 0):.4f}"
+           f" of ${cfg['budget']['cap_usd']:.0f} in total")
+    if crash:
+        notify(f"run-final {stage} CRASHED", f"{crash}\n{msg}", tags="rotating_light",
+               priority="high")
+    elif code:
+        what = {v: k for k, v in EXIT.items()}.get(code, str(code))
+        notify(f"run-final {stage} STOPPED ({what})", msg + f"\nexit code {code}; see "
+               f"logs/{name}/", tags="warning", priority="high")
+    elif sj.get("status") is not None:
+        notify(f"run-final {stage} finished", msg, tags="white_check_mark")
 
 
 def run_stage(cfg: dict, stage: str, args) -> int:
