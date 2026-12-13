@@ -133,7 +133,7 @@ stages:
     budget_group: final_regimes
   sol:
     dataset_batch: X
-    personas: [C0, C1, BL1-BL5, BC1-BC5, cross_model]
+    personas: [N0, N1, NL1-NL5, NC1-NC5, cross_model]   # bare set (plan §5.4c)
     arms: [none]
     regime: base
     paths: [0, 4]
@@ -159,6 +159,14 @@ stages:
     paths: [10, 19]
     suffix: paths10_19_bare
     budget_group: final_A
+  B_bare:                     # N0 and N1 in Batch B: same prompts and paths as A_bare (cache)
+    dataset_batch: B
+    personas: [N0, N1]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    suffix: bare
+    budget_group: final_B
   rep1_bare:
     dataset_batch: A
     personas: [N0, N1, NL1-NL5, NC1-NC5]
@@ -218,7 +226,7 @@ stage_groups:
 
 # Stage order of the plan (§1, §7), for the app's overview.
 stage_order: [pilot, A, A_paths10_19, rep1, B, goals, bull, bear, sideways, high_vol, sol,
-              A_bare, A_paths10_19_bare, rep1_bare, goals_bare, bull_bare, bear_bare,
+              A_bare, A_paths10_19_bare, B_bare, rep1_bare, goals_bare, bull_bare, bear_bare,
               sideways_bare, high_vol_bare]
 
 calibration:
