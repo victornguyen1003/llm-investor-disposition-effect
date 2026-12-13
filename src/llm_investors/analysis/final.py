@@ -23,10 +23,11 @@ from . import regress as R
 from . import stats as S
 from . import tables as T
 
-ROLE_STAGES = {"pilot": "pilot", "A": "A", "rep1": "rep1", "B": "B", "goals": "goals",
+ROLE_STAGES = {"A": "A", "rep1": "rep1", "B": "B", "goals": "goals",
                "bull": "bull", "bear": "bear", "sideways": "sideways", "high_vol": "high_vol",
                "sol": "sol"}
 REGIMES = ("bull", "bear", "sideways", "high_vol")
+PILOT_STAGE = "pilot"   # never in the results tables (Victor, 2026-12-13); only its own MDE file
 EXT_STAGE = "A_paths10_19"          # optional: fixed personas on paths 10-19 (plan §5.4b)
 FIXED_KINDS = ("C0", "C1", "belief", "belief_c1")
 
@@ -684,8 +685,10 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
                               for d, g in sp.groupby("dataset")], ignore_index=True)
             save(summ, out / "robustness_summary.csv")
         print("  RQ2 / RQ3 tables written")
-    if "pilot" in dss:
-        tests["mde_paths_from_pilot"] = mde_paths(dss["pilot"], acfg)
+    pilot = DS(dataset_name(cfg, PILOT_STAGE, "dummy" if dummy else "openai"), acfg)
+    if pilot.ok:        # the number-of-paths check (plan §7, Phase 2 step 5), kept apart
+        write_json_atomic(RESULTS / pilot.name / "analysis" / "mde_paths.json",
+                          {"written": now(), **mde_paths(pilot, acfg)})
     kw = pd.concat([keyword_counts(d.name).assign(dataset=d.name) for d in dss.values()],
                    ignore_index=True) if dss else pd.DataFrame()
     save(kw, out / "keyword_counts.csv")

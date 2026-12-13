@@ -1,0 +1,20 @@
+{
+  "written": "2026-12-13T01:25:58+00:00",
+  "method": "simulated t-test on per-path level-1 minus level-0 differences, residuals resampled from the pilot (see analysis/final.py, mde_paths)",
+  "odean": {
+    "residual_sd": 0.1710505324599254,
+    "missing_share": 0.0,
+    "mde_10_paths": 0.025,
+    "mde_15_paths": 0.02,
+    "mde_20_paths": 0.02,
+    "propose_more_paths": false
+  },
+  "barber": {
+    "residual_sd": 0.12614693780114108,
+    "missing_share": 0.0,
+    "mde_10_paths": 0.02,
+    "mde_15_paths": 0.015,
+    "mde_20_paths": 0.015,
+    "propose_more_paths": false
+  }
+}
