@@ -1,6 +1,6 @@
 # Final run: summary of results
 
-Generated 2026-12-13T14:24:06+00:00 by `analyze-final`. Every number below is read from the file named next to it.
+Generated 2026-12-13T14:43:38+00:00 by `analyze-final`. Every number below is read from the file named next to it.
 
 ## Body-level material
 
@@ -181,7 +181,7 @@ Source: `tests.json` → rq3_out_of_sample. Slope 0.84 [0.768, 0.885], R² 0.66 
 
 ### RQ2: replicate
 
-Source: `replicate_icc.json`. ICC(2,1) 0.96 [0.874, 0.956] (threshold 0.75: pass); Pearson r 0.96.
+Source: `replicate_icc.json`. ICC(2,1) 0.97 [0.896, 0.963] (threshold 0.75: pass); Pearson r 0.96.
 
 ### RQ2: Batch A vs Batch B (none arm)
 

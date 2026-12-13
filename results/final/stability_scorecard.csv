@@ -28,13 +28,13 @@ belief_c1,mispricing,0.1360341034956798,False,n/a (belief group not run in B),,T
 belief_c1,random_walk,-0.0634767591734805,False,n/a (belief group not run in B),,True,False,True,False,False,False,True,False,True,False,not run
 belief_c1,momentum,-0.021874844759066092,False,n/a (belief group not run in B),,True,False,True,False,True,False,True,False,True,False,not run
 belief_c1,reversal,0.3226195138447578,True,n/a (belief group not run in B),,True,True,True,False,True,False,True,False,True,False,not run
-belief_n0,efficient_market,0.8190082179443882,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n0,mispricing,0.34791869898930694,True,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n0,random_walk,0.06900821794438816,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n0,momentum,-0.6105154222973467,True,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n0,reversal,0.6171302107083722,True,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n1,efficient_market,0.0856477241823318,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n1,mispricing,0.015084992132464059,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n1,random_walk,0.02383771134536139,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n1,momentum,-0.05965563687178721,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
-belief_n1,reversal,-0.052726513298161914,False,n/a (belief group not run in B),,not run,,not run,,not run,,not run,,not run,,not run
+belief_n0,efficient_market,0.8190082179443882,False,n/a (belief group not run in B),,True,True,not run,,not run,,not run,,not run,,not run
+belief_n0,mispricing,0.34791869898930694,True,n/a (belief group not run in B),,True,True,not run,,not run,,not run,,not run,,not run
+belief_n0,random_walk,0.06900821794438816,False,n/a (belief group not run in B),,,,not run,,not run,,not run,,not run,,not run
+belief_n0,momentum,-0.6105154222973467,True,n/a (belief group not run in B),,True,True,not run,,not run,,not run,,not run,,not run
+belief_n0,reversal,0.6171302107083722,True,n/a (belief group not run in B),,True,True,not run,,not run,,not run,,not run,,not run
+belief_n1,efficient_market,0.0856477241823318,False,n/a (belief group not run in B),,True,False,not run,,not run,,not run,,not run,,not run
+belief_n1,mispricing,0.015084992132464059,False,n/a (belief group not run in B),,False,False,not run,,not run,,not run,,not run,,not run
+belief_n1,random_walk,0.02383771134536139,False,n/a (belief group not run in B),,True,False,not run,,not run,,not run,,not run,,not run
+belief_n1,momentum,-0.05965563687178721,False,n/a (belief group not run in B),,True,False,not run,,not run,,not run,,not run,,not run
+belief_n1,reversal,-0.052726513298161914,False,n/a (belief group not run in B),,True,False,not run,,not run,,not run,,not run,,not run

@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-13T14:23:53+00:00",
+  "written": "2026-12-13T14:43:25+00:00",
   "method": "simulated t-test on per-path level-1 minus level-0 differences, residuals resampled from the pilot (see analysis/final.py, mde_paths)",
   "odean": {
     "residual_sd": 0.1710505324599254,
