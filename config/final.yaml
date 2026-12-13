@@ -40,8 +40,8 @@ budget:
     final_replicate: 4        # worst case 3.89
     final_B: 4                # worst case 3.37
     final_regimes: 8          # worst case 7.81 (four regimes)
-    final_sol: 23             # worst case 22.16 with the standard-tier price (2026-12-13); the
-                              # $50 cap still bounds the total (spent ~$12 when set)
+    final_sol: 10             # Victor, 2026-12-13: Sol capped at $10 for now (typical $8.30,
+                              # worst case $22.16); may be raised later to run more
 
 market:
   market_seed: 20261211       # path k uses the RNG seed market_seed + k
