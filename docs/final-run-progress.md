@@ -196,8 +196,10 @@ stage and its $10 limit stay in the config for later.
 Victor: C0/C1 are not neutral, so a bare C0 (role sentence only) and C1 (bare + cue) were added
 with their belief groups (N0, N1, NL1-NL5, NC1-NC5). Existing personas are byte-identical (checked
 against the previous code), so all earlier data and the reply cache stay valid; the old fixed
-set is now the full-background set. Bare stages: A_bare and A_paths10_19_bare (20 paths, 3 arms),
-rep1_bare, goals_bare, bull/bear/sideways/high_vol_bare: 1,320 runs, $2.7 typical, $7.1 worst
+set is reported only as a secondary analysis (the same sentences on persona A00); N0/N1 and
+NL/NC are the fixed personas of the main results everywhere (Victor, 2026-12-13). Bare stages: A_bare and A_paths10_19_bare (20 paths, 3 arms),
+B_bare (N0, N1; cache replay of A_bare), rep1_bare, goals_bare, bull/bear/sideways/high_vol_bare:
+1,340 runs, $2.7 typical, $7.1 worst
 case (`results/projections/stages.json`). Remaining worst cases fit every group (spent when set:
 final_A $7.76 of $22, final_regimes $0.85 of $8, final_replicate $1.67 of $4; total about $25 of
 $50 at worst). Dummy check: all four backgrounds analysed; the dummy's cue and belief signs

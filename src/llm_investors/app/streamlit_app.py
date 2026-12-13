@@ -530,12 +530,29 @@ def fsel(method, arm=None, ds_role=None):
     return f
 
 
+def fixed_filter(f, bgs):
+    """Keep the rows of one fixed set: main (N0/N1) or secondary (C0/C1 on persona A00)."""
+    def g(df):
+        df = f(df)
+        if "background" in df:
+            return df[df["background"].isin(bgs)]
+        if "group" in df:
+            keep = {"balanced", *bgs, *(f"belief group ({b})" for b in bgs)}
+            return df[df["group"].isin(keep) | ~df["group"].isin(
+                [*PZ.BACKGROUNDS, *(f"belief group ({b})" for b in PZ.BACKGROUNDS)])]
+        return df
+    return g
+
+
 def page_rq1():
     st.title("Results: RQ1 Reproducibility")
     results_banner()
     method, arm = method_arm_filter("1")
-    st.subheader("Cells: N0, N1 (bare), C0, C1 (full), pooled balanced personas, belief groups")
-    show_table(RES / "cells.csv", fsel(method, arm))
+    which = st.radio("Fixed personas", ["main: N0 / N1 (no persona)",
+                                        "secondary: C0 / C1 (persona A00)"], horizontal=True)
+    bgs = ("N0", "N1") if which.startswith("main") else ("C0", "C1")
+    st.subheader(f"Cells: {bgs[0]}, {bgs[1]}, their belief groups, pooled balanced personas")
+    show_table(RES / "cells.csv", fixed_filter(fsel(method, arm), bgs))
     show_fig(RES / "figures" / "cells_by_arm.png")
     t = RES / "tests.json"
     if t.exists():
@@ -551,17 +568,17 @@ def page_rq1():
     st.subheader("Wording test: original vs feelings-only")
     show_table(RES / "wording_test.csv", fsel(method, arm))
     show_fig(RES / "figures" / "wording_pairs.png")
-    st.subheader("Belief groups vs their background (NL vs N0, NC vs N1, BL vs C0, BC vs C1)")
-    show_table(RES / "beliefs.csv", fsel(method, arm))
-    for bg in PZ.BACKGROUNDS:
+    st.subheader(f"Belief groups vs {bgs[0]} and vs {bgs[1]}")
+    show_table(RES / "beliefs.csv", fixed_filter(fsel(method, arm), bgs))
+    for bg in bgs:
         show_fig(RES / "figures" / f"beliefs_vs_{bg.lower()}.png")
+    st.subheader(f"Manipulation check: DE({bgs[1]}) > DE({bgs[0]})")
+    show_table(RES / "manipulation_check.csv", fixed_filter(fsel(method, arm), bgs))
     st.subheader("Fixed personas on 20 paths (paths 0-19)")
-    show_table(RES / "fixed_20_paths_beliefs.csv", fsel(method, arm),
+    show_table(RES / "fixed_20_paths_beliefs.csv", fixed_filter(fsel(method, arm), bgs),
                what="the paths 10-19 extensions")
-    show_table(RES / "fixed_20_paths_manipulation_check.csv", fsel(method, arm),
-               what="the paths 10-19 extensions")
-    st.subheader("Manipulation check: DE(N1) > DE(N0) and DE(C1) > DE(C0)")
-    show_table(RES / "manipulation_check.csv", fsel(method, arm))
+    show_table(RES / "fixed_20_paths_manipulation_check.csv",
+               fixed_filter(fsel(method, arm), bgs), what="the paths 10-19 extensions")
     with st.expander("Robustness: 13 specifications (appendix)"):
         show_table(RES / "robustness_summary.csv")
         show_table(RES / "robustness_specs.csv")

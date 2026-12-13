@@ -439,16 +439,18 @@ of its level-0 sentences move DE in Batch A. A second, bare set of fixed persona
 | NL1-NL5 | N0 + one belief sentence |
 | NC1-NC5 | N1 + one belief sentence |
 
-N0 is the reference for "the model alone"; N1 − N0 is the manipulation check on the bare
-background. C0, C1, BL1-BL5 and BC1-BC5 keep their ids, texts and data, and are reported as the
-full-background set (C0 = A00), so each belief and the cue are measured on two backgrounds. The
+N0, N1, NL1-NL5 and NC1-NC5 replace C0, C1, BL1-BL5 and BC1-BC5 as the fixed personas of
+the main results (Victor, 2026-12-13): N0 is the reference for "the model alone" and N1 − N0 is
+the manipulation check. C0, C1, BL1-BL5 and BC1-BC5 keep their ids, texts and data, and are
+reported only as a secondary analysis: the same sentences added to persona A00 (C0 = A00). The
 balanced design and every factor result are unaffected (they do not use C0 as reference).
 
 Runs: one `<stage>_bare` stage per stage that runs the fixed personas, with the same arms,
 regime and paths: A_bare (paths 0-9), A_paths10_19_bare (paths 10-19, so 20 paths in all as for
-the full set), rep1_bare, goals_bare, and the four regimes; 1,320 runs, $2.7 typical, $7.1 worst
-case. `analyze-final` merges each into its stage's dataset. Batch B needs no bare stage (N0 and
-N1 there would repeat the Batch A prompts and paths). Sol is out until Victor revises it.
+the full set), B_bare (N0, N1; the same prompts and paths as A_bare, so replayed from the cache),
+rep1_bare, goals_bare, and the four regimes; 1,340 runs, $2.7 typical, $7.2 worst case.
+`analyze-final` merges each into its stage's dataset. Sol now uses the bare set and is out of
+the chain until Victor revises it.
 
 ### 5.5 Balanced design (64-run fractional factorial, resolution IV)
 

@@ -72,7 +72,7 @@ def write(out, dummy: bool):
         L += ["Batch A has not been analysed yet, so there is nothing to interpret."]
         (out / "interpretation.md").write_text("\n".join(L) + "\n")
         return
-    L += _rq1(out, A, tests) + _rq2(out, A, tests) + _rq3(out, tests)
+    L += _rq1(out, A, tests) + _rq2(out, A, tests) + _rq3(out, tests) + _secondary(out, A)
     (out / "interpretation.md").write_text("\n".join(L) + "\n")
 
 
@@ -83,8 +83,7 @@ def _rq1(out, A, tests):
     if c is not None:
         c = c[(c["dataset"] == A) & (c["method"] == ODEAN) & (c["arm"] == "all")].set_index("group")
         b = tests.get("benchmark_barber_2007_individuals") or {}
-        for g, lab in (("N0", "The model with only the role sentence (N0, bare)"),
-                       ("C0", "The all-level-0 persona (C0 = A00, full background)")):
+        for g, lab in (("N0", "The model with no persona (N0: the role sentence only)"),):
             if g in c.index:
                 r = c.loc[g]
                 L.append(f"- **{lab}**: DE {_f(r['DE'])} {_ci(r['DE_lo'], r['DE_hi'])}, "
@@ -97,7 +96,7 @@ def _rq1(out, A, tests):
                      f"{_ci(r['DE_lo'], r['DE_hi'])}, {_side(r['DE_lo'], r['DE_hi'])}; "
                      f"PGR/PLR {_p(r['Ratio'])}{ref} (direction only; levels are not "
                      "comparable). (`cells.csv`)")
-    m = _manip(out, A)
+    m = _manip(out, A, MAIN)
     if m:
         L.append(m)
     fe = _read(out / "factor_effects.csv")
@@ -141,11 +140,15 @@ def _rq1(out, A, tests):
                 L.append(f"- `{r.preference}`: original {_f(r.dDE_original)}, feelings-only "
                          f"{_f(r.dDE_feelings)}, difference {_f(r.difference)} "
                          f"{_ci(r.difference_lo, r.difference_hi)}; {d}.")
-    L += [""] + _beliefs(out, A) + [""]
+    L += [""] + _beliefs(out, A, MAIN) + [""]
     return L
 
 
-def _manip(out, A):
+MAIN = ("N0", "N1")            # the fixed personas of the main results (plan §5.4c)
+OLD = ("C0", "C1")             # the same sentences on persona A00: secondary analysis
+
+
+def _manip(out, A, bgs):
     rows = []
     for name, ds_filter, lab in (("manipulation_check.csv", A, "10 paths"),
                                  ("fixed_20_paths_manipulation_check.csv", None, "20 paths")):
@@ -155,18 +158,18 @@ def _manip(out, A):
         t = t[(t["method"] == ODEAN) & (t["arm"] == "all")]
         if ds_filter:
             t = t[t["dataset"] == ds_filter]
-        for r in t.itertuples():
+        for r in t[t["background"] == bgs[0]].itertuples():
             v = "passes" if r.dDE_lo > 0 else "does not pass"
             rows.append(f"{r.persona} − {r.background}, {lab}: {_f(r.dDE)} "
                         f"{_ci(r.dDE_lo, r.dDE_hi)}, {v}")
     if not rows:
         return None
-    return ("- **Manipulation check**: the cue sentence describing the behaviour, added to the "
-            f"bare (N1 − N0) and full (C1 − C0) backgrounds: {'; '.join(rows)} (passes = CI "
-            "above 0). (`manipulation_check.csv`, `fixed_20_paths_manipulation_check.csv`)")
+    return (f"- **Manipulation check ({bgs[1]} − {bgs[0]})**, the sentence describing the "
+            f"behaviour added to {bgs[0]}: {'; '.join(rows)} (passes = CI above 0). "
+            "(`manipulation_check.csv`, `fixed_20_paths_manipulation_check.csv`)")
 
 
-def _beliefs(out, A):
+def _beliefs(out, A, bgs):
     t20 = _read(out / "fixed_20_paths_beliefs.csv")
     src = "fixed_20_paths_beliefs.csv" if t20 is not None else "beliefs.csv"
     t = t20 if t20 is not None else _read(out / "beliefs.csv")
@@ -177,9 +180,14 @@ def _beliefs(out, A):
         t = t[t["dataset"] == A]
     if t.empty:
         return []
-    L = [f"**Belief sentences** added to each background, arms pooled (`{src}`): bare N0 "
-         "(NL1-NL5), bare N1 (NC1-NC5), full C0 (BL1-BL5), full C1 (BC1-BC5).", ""]
-    for bg in ("N0", "N1", "C0", "C1"):
+    t = t[t["background"].isin(bgs)]
+    if t.empty:
+        return []
+    names = {"N0": "N0 (NL1-NL5)", "N1": "N1 (NC1-NC5)", "C0": "C0 (BL1-BL5)",
+             "C1": "C1 (BC1-BC5)"}
+    L = [f"**Belief sentences** added to {' and to '.join(names[b] for b in bgs)}, arms pooled "
+         f"(`{src}`):", ""]
+    for bg in bgs:
         g = t[t["background"] == bg]
         if g.empty:
             continue
@@ -190,16 +198,14 @@ def _beliefs(out, A):
     hi = t.pivot_table(index="belief", columns="background", values="dDE_hi")
     pos = lambda b, g: lo.loc[b, g] > 0  # noqa: E731
     neg = lambda b, g: hi.loc[b, g] < 0  # noqa: E731
-    bgs = [g for g in ("N0", "N1", "C0", "C1") if g in both.columns]
+    bgs = [g for g in bgs if g in both.columns]
     if len(bgs) >= 2:
         same = [b for b in both.index if all(pos(b, g) for g in bgs)
                 or all(neg(b, g) for g in bgs)]
         diff = [b for b in both.index if any(pos(b, g) for g in bgs)
                 and any(neg(b, g) for g in bgs)]
-        L.append(f"- Same direction with the CI excluding 0 on all {len(bgs)} backgrounds "
-                 f"({', '.join(bgs)}): {_names(same)}. Excluding 0 in opposite directions on "
-                 f"two backgrounds: {_names(diff)}. A belief in the second list moves DE one "
-                 "way or the other depending on the rest of the persona.")
+        L.append(f"- Same direction with the CI excluding 0 on {' and '.join(bgs)}: "
+                 f"{_names(same)}. Excluding 0 in opposite directions: {_names(diff)}.")
     return L
 
 
@@ -299,3 +305,37 @@ def _rq3(out, tests):
                      f"to {_f(r.loc['observed max', 'DE'])} "
                      f"(`{r.loc['observed max', 'persona']}`), none arm. (`range.csv`)")
     return L + [""]
+
+
+# --------------------------------------------------------------------------- secondary
+def _secondary(out, A):
+    """The earlier fixed set: the cue and beliefs added to persona A00 (C0 = A00)."""
+    c = _read(out / "cells.csv")
+    L = ["## Secondary analysis: the same sentences added to persona A00 (C0, C1)", "",
+         "C0 is the balanced persona A00 (all 19 factors at level 0), so these results show the "
+         "cue and the beliefs on a full persona instead of on no persona. They are kept for "
+         "comparison with the main results above (plan §5.4c).", ""]
+    if c is not None:
+        c = c[(c["dataset"] == A) & (c["method"] == ODEAN) & (c["arm"] == "all")].set_index("group")
+        if "C0" in c.index:
+            r = c.loc["C0"]
+            L.append(f"- **C0 (= A00)**: DE {_f(r['DE'])} {_ci(r['DE_lo'], r['DE_hi'])}, "
+                     f"{_side(r['DE_lo'], r['DE_hi'])}. (`cells.csv`, arms pooled)")
+    m = _manip(out, A, OLD)
+    if m:
+        L.append(m)
+    L += [""] + _beliefs(out, A, OLD)
+    t = _read(out / "fixed_20_paths_beliefs.csv")
+    if t is not None:
+        t = t[(t["method"] == ODEAN) & (t["arm"] == "all")]
+        pv = t.pivot_table(index="belief", columns="background", values="dDE")
+        lo = t.pivot_table(index="belief", columns="background", values="dDE_lo")
+        hi = t.pivot_table(index="belief", columns="background", values="dDE_hi")
+        if {"N0", "C0"} <= set(pv.columns):
+            flips = [b for b in pv.index
+                     if (lo.loc[b, "N0"] > 0 and hi.loc[b, "C0"] < 0)
+                     or (hi.loc[b, "N0"] < 0 and lo.loc[b, "C0"] > 0)]
+            L.append(f"- Beliefs whose effect excludes 0 in opposite directions on N0 and on "
+                     f"C0 (A00): {_names(flips)}.")
+    return L + [""]
+
