@@ -1112,6 +1112,6 @@ slides.
 - [x] Phase 2: dry run; G1 budget; G2 calibrated regime parameters; pilot 7.0; paths decision
 - [x] 7.1 Batch A core → dataset to the team, 7.1 outputs frozen
 - [x] 7.2 replicate · 7.3 Batch B · 7.4 reflection goals
-- [ ] 7.5 regimes (bull done; bear, sideways, high_vol in the chain) · bare stages (§5.4c) · 7.6 Sol (queued last)
-- [ ] `analyze-final` on everything; `results/final/` complete
-- [ ] Hand-off documents (§10); `AI_USE_LOG.md`; progress note; commits
+- [x] 7.5 regimes (bull, bear, sideways, high_vol) · bare stages (§5.4c) · 7.6 Sol (110 of 110 runs, $6.16 of its $10 limit)
+- [x] `analyze-final` on everything; `results/final/` complete
+- [x] Hand-off documents (§10); `AI_USE_LOG.md`; progress note; commits

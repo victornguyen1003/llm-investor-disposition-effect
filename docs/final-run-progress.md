@@ -3,14 +3,14 @@
 Kept current by the executing agent (plan §0.7). Every number here is copied from the results
 file named next to it, produced by code in this repository.
 
-## Status (2026-12-12)
+## Status (2026-12-14)
 
 | Item | State |
 | --- | --- |
-| Phase reached | **Phase 2 done: pilot 7.0 complete. Waiting at G3 for 7.1 (Batch A).** |
-| Runs completed (paid) | pilot 7.0: 180 of 180 complete (`final_gpt-6-luna_A_pilot`) |
-| Money spent | $0.3376 of $50 (pilot $0.3376; `logs/final_gpt-6-luna_A_pilot/stage.json`, `cache-stats`) |
-| Target dates | not agreed yet: to be set with Victor (the plan carries no dates) |
+| Phase reached | **All paid stages done (7.0-7.6 and the bare stages, §5.4c); `analyze-final` run on everything; hand-off documents generated.** |
+| Runs completed (paid, pilot excluded) | 8,550 of 8,550 complete in 19 datasets; 0 invalid replies, 0 fallbacks, 0 incomplete replies (`results/final_gpt-*/runs.csv`; list in `results/final/README.md`) |
+| Money spent | $23.26 of $50, pilot included (budget ledger, `logs/sol_run.out`); Sol $6.16 of its $10 limit |
+| Not done (waits for Victor) | Streamlit deploy; merge of `final-run` into `main` |
 
 ## Phase 1: build (done)
 
@@ -206,19 +206,33 @@ $50 at worst). Dummy check: all four backgrounds analysed; the dummy's cue and b
 recovered on each. The chain was interrupted at bear (8 of 380 runs); it resumes bear, sideways,
 high_vol, then the bare stages (`scripts/run_chain.sh`).
 
+## Chain completion (2026-12-13 to 2026-12-14)
+
+- bear, sideways, high_vol, then all bare stages, B_bare and Sol ran in one chain
+  (`scripts/run_chain.sh`, `logs/run_chain.out`); every stage exit 0, each analysed, committed
+  and pushed by `scripts/auto_update.sh`.
+- A_paths10_19_bare hung at 144 of 360 runs (no reply from 21:35 for about 16 minutes while the
+  API answered other requests; log kept as `logs/A_paths10_19_bare_run.hung-2026-12-13.out`).
+  It was stopped and rerun; the 144 finished runs replayed from the cache. `run_chain.sh` now
+  has a watchdog: a stage whose log is silent for 25 minutes is killed and rerun (at most two
+  reruns). It did not fire afterwards.
+- Sol: 110 of 110 runs, $6.16 (`results/final_gpt-6.2-sol_X/`); it did not reach its $10 limit.
+
 ## Open questions
 
 1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so
    `attributes.json` has no URL). Please supply the page URL.
-2. **Cached-input price** for Luna Flex is set equal to the input price (conservative) until the
-   real rate is known. Sol's price and tier are not set: the Sol stage stops before any call
-   until they are confirmed (G3 for 7.6).
+2. **Cached-input price** for Luna is kept at a conservative $0.05 per million tokens; the real
+   Flex rate is $0.005, so recorded Luna spend is slightly above the true cost. Sol's price
+   (standard tier) was confirmed by Victor on 2026-12-13.
 3. **Dose–response score (RQ3.2):** implemented with the signs of all 19 factors' raw ΔDE in
    Batch A (none arm, Odean), region included. Say if only Holm-significant factors should
    count.
 4. **Universe:** following §5.6, stocks whose current market is ROTC (375) are included. If some
    of them traded only on the emerging board in the sample, their returns are emerging-board
    returns.
+5. **ICC interval:** the replicate ICC point estimate (0.97) lies just above its bootstrap CI
+   upper bound (0.96) (`replicate_icc.json`); the interval method may need checking.
 
 ## Skipped and why
 
