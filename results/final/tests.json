@@ -1,11 +1,14 @@
 {
-  "written": "2026-12-13T05:06:23+00:00",
+  "written": "2026-12-13T10:05:35+00:00",
   "datasets": {
     "A": "final_gpt-6-luna_A",
     "rep1": "final_gpt-6-luna_A_rep1",
     "B": "final_gpt-6-luna_B",
-    "goals": "final_gpt-6-luna_A_goals"
+    "goals": "final_gpt-6-luna_A_goals",
+    "bull": "final_gpt-6-luna_A_bull",
+    "bear": "final_gpt-6-luna_A_bear"
   },
+  "merged_bare_datasets": {},
   "benchmark_barber_2007_individuals": {
     "PGR": 0.0439,
     "PLR": 0.0167,
@@ -433,14 +436,16 @@
       "agree": 17,
       "of": 19
     },
-    "beliefs": {
+    "beliefs_C0": {
       "agree": 2,
       "of": 5
     },
-    "beliefs_c1": {
+    "beliefs_C1": {
       "agree": 5,
       "of": 5
-    }
+    },
+    "beliefs_N0": null,
+    "beliefs_N1": null
   },
   "fixed_20_paths": {
     "dataset": "final_gpt-6-luna_A+final_gpt-6-luna_A_paths10_19",

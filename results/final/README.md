@@ -1,6 +1,6 @@
 # Final run: results
 
-Generated 2026-12-13T09:24:26+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
+Generated 2026-12-13T10:06:11+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
 
 ## Datasets
 
@@ -13,8 +13,8 @@ Generated 2026-12-13T09:24:26+00:00 by `handoff-docs` from the stage records (`l
 | `final_gpt-6-luna_B` | B | 660 | 660 | 1.47 | 2026-12-12T23:28:55+00:00 |
 | `final_gpt-6-luna_A_goals` | goals | 1520 | 1520 | 2.74 | 2026-12-13T04:09:11+00:00 |
 | `final_gpt-6-luna_A_bull` | bull | 380 | 380 | 0.84 | 2026-12-13T05:34:17+00:00 |
-| `final_gpt-6-luna_A_bear` | bear | 380 | 0 | 0.00 | running |
-| `final_gpt-6-luna_A_sideways` | sideways | not run | | | |
+| `final_gpt-6-luna_A_bear` | bear | 380 | 380 | 0.82 | 2026-12-13T10:02:47+00:00 |
+| `final_gpt-6-luna_A_sideways` | sideways | 380 | 0 | 0.00 | running |
 | `final_gpt-6-luna_A_high_vol` | high_vol | not run | | | |
 | `final_gpt-6.2-sol_X` | sol | not run | | | |
 | `final_gpt-6-luna_A_bare` | A_bare | not run | | | |
@@ -27,7 +27,7 @@ Generated 2026-12-13T09:24:26+00:00 by `handoff-docs` from the stage records (`l
 | `final_gpt-6-luna_A_sideways_bare` | sideways_bare | not run | | | |
 | `final_gpt-6-luna_A_high_vol_bare` | high_vol_bare | not run | | | |
 
-Spend over these stages: $12.08 (cap $50). The pilot (`final_gpt-6-luna_A_pilot`) is excluded from every results table; its only use is the number-of-paths check in its own `analysis/mde_paths.json`.
+Spend over these stages: $12.90 (cap $50). The pilot (`final_gpt-6-luna_A_pilot`) is excluded from every results table; its only use is the number-of-paths check in its own `analysis/mde_paths.json`.
 
 Bare-background datasets (`*_bare`, plan §5.4c) are merged into the stage they extend by `analyze-final`; N0/N1 and their belief groups are the fixed personas of the main results, C0/C1 (persona A00) a secondary analysis.
 

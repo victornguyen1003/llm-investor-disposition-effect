@@ -1,1 +1,5 @@
-
+regime,method,factor_corr_with_base,factor_sign_agreement,belief_C0_sign_agreement,belief_C1_sign_agreement
+bull,odean,0.9443934566221208,17,3,5
+bull,barber,0.9751188207693368,19,2,4
+bear,odean,0.9688667985689035,19,2,4
+bear,barber,0.99034491105945,19,3,3

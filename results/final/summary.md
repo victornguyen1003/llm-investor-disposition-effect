@@ -1,6 +1,6 @@
 # Final run: summary of results
 
-Generated 2026-12-13T05:06:50+00:00 by `analyze-final`. Every number below is read from the file named next to it.
+Generated 2026-12-13T10:06:11+00:00 by `analyze-final`. Every number below is read from the file named next to it.
 
 ## Body-level material
 
@@ -10,37 +10,37 @@ Source: `cells.csv`
 
 | group | arm | PGR | PLR | DE [95% CI] | Ratio |
 |---|---|---|---|---|---|
+| balanced | none | 0.598 | 0.185 | 0.414 [0.371, 0.455] | 3.24 |
 | C0 | none | 0.674 | 0.580 | 0.094 [-0.043, 0.256] | 1.16 |
 | C1 | none | 0.644 | 0.557 | 0.087 [-0.083, 0.224] | 1.16 |
-| balanced | none | 0.598 | 0.185 | 0.414 [0.371, 0.455] | 3.24 |
 | belief group (C0) | none | 0.626 | 0.575 | 0.052 [-0.059, 0.179] | 1.09 |
 | belief group (C1) | none | 0.643 | 0.442 | 0.201 [0.078, 0.324] | 1.45 |
+| balanced | log | 0.608 | 0.128 | 0.480 [0.452, 0.510] | 4.77 |
 | C0 | log | 0.658 | 0.654 | 0.004 [-0.179, 0.173] | 1.01 |
 | C1 | log | 0.653 | 0.446 | 0.207 [0.030, 0.356] | 1.46 |
-| balanced | log | 0.608 | 0.128 | 0.480 [0.452, 0.510] | 4.77 |
 | belief group (C0) | log | 0.574 | 0.484 | 0.091 [-0.025, 0.199] | 1.19 |
 | belief group (C1) | log | 0.629 | 0.298 | 0.331 [0.272, 0.405] | 2.11 |
+| balanced | reflect | 0.512 | 0.244 | 0.269 [0.223, 0.321] | 2.10 |
 | C0 | reflect | 0.658 | 0.681 | -0.023 [-0.166, 0.148] | 0.97 |
 | C1 | reflect | 0.579 | 0.556 | 0.024 [-0.100, 0.193] | 1.04 |
-| balanced | reflect | 0.512 | 0.244 | 0.269 [0.223, 0.321] | 2.10 |
 | belief group (C0) | reflect | 0.587 | 0.596 | -0.008 [-0.115, 0.117] | 0.99 |
 | belief group (C1) | reflect | 0.582 | 0.422 | 0.161 [0.084, 0.252] | 1.38 |
+| balanced | all | 0.579 | 0.181 | 0.398 [0.363, 0.434] | 3.20 |
 | C0 | all | 0.664 | 0.636 | 0.028 [-0.104, 0.168] | 1.04 |
 | C1 | all | 0.630 | 0.514 | 0.116 [-0.023, 0.243] | 1.23 |
-| balanced | all | 0.579 | 0.181 | 0.398 [0.363, 0.434] | 3.20 |
 | belief group (C0) | all | 0.597 | 0.546 | 0.050 [-0.050, 0.163] | 1.09 |
 | belief group (C1) | all | 0.621 | 0.380 | 0.241 [0.169, 0.331] | 1.63 |
 
 Qualitative reference (Barber et al. 2007, Table 3 Panel B, p. 433; `tests.json`): individual investors' PGR/PLR ratio 2.63. Levels from monthly simulated data are not comparable with daily field data.
 
-### Manipulation check: DE(C1) − DE(C0), paired over paths
+### Manipulation check: DE(C1) − DE(C0) and DE(N1) − DE(N0), paired over paths
 
 Source: `manipulation_check.csv`
 
-- none: -0.008 [-0.169, 0.190]
-- log: 0.203 [0.000, 0.348]
-- reflect: 0.047 [-0.083, 0.168]
-- all: 0.088 [-0.009, 0.177]
+- C1 − C0, none: -0.008 [-0.169, 0.190]
+- C1 − C0, log: 0.203 [0.000, 0.348]
+- C1 − C0, reflect: 0.047 [-0.083, 0.168]
+- C1 − C0, all: 0.088 [-0.009, 0.177]
 
 ### RQ1: factor effects (Batch A, arms pooled, Odean)
 
@@ -68,7 +68,7 @@ Source: `factor_effects.csv` (raw ΔDE with path-bootstrap CI; controlled = d_k 
 | wealth_share | 0.092 [0.064, 0.123] | 0.025 | -0.067 | 0.097 | 0.007 | significant |
 | region | -0.015 [-0.030, -0.001] | -0.003 | 0.012 | -0.031 | 0.007 | significant |
 
-### RQ1: belief groups vs their background (BL1-BL5 vs C0, BC1-BC5 vs C1)
+### RQ1: belief groups vs their background (BL vs C0, BC vs C1, NL vs N0, NC vs N1)
 
 Source: `beliefs.csv`
 
