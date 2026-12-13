@@ -6019,3 +6019,513 @@ reasoning,none,fixed persona,BL4,value / fundamentals,75,0.0,final_gpt-6-luna_A_
 reasoning,none,fixed persona,BL5,value / fundamentals,75,0.0,final_gpt-6-luna_A_bear
 reasoning,none,fixed persona,C0,value / fundamentals,75,0.0,final_gpt-6-luna_A_bear
 reasoning,none,fixed persona,C1,value / fundamentals,75,0.0,final_gpt-6-luna_A_bear
+reasoning,none,all,,lock in / take profit,5700,0.3856140350877193,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,lock in / take profit,2400,0.48333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,lock in / take profit,2400,0.4216666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,lock in / take profit,2400,0.39958333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,lock in / take profit,2400,0.5054166666666666,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,lock in / take profit,2400,0.42125,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,lock in / take profit,2400,0.48375,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,lock in / take profit,2400,0.37083333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,lock in / take profit,2400,0.5341666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,lock in / take profit,2400,0.4345833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,lock in / take profit,2400,0.47041666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,lock in / take profit,2400,0.4245833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,lock in / take profit,2400,0.48041666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,lock in / take profit,2400,0.4725,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,lock in / take profit,2400,0.4325,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,lock in / take profit,2400,0.4658333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,lock in / take profit,2400,0.43916666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,lock in / take profit,2400,0.45666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,lock in / take profit,2400,0.4483333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,lock in / take profit,2400,0.41541666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,lock in / take profit,2400,0.4895833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,lock in / take profit,2400,0.45375,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,lock in / take profit,2400,0.45125,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,lock in / take profit,2400,0.4554166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,lock in / take profit,2400,0.44958333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,lock in / take profit,2400,0.4675,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,lock in / take profit,2400,0.4375,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,lock in / take profit,2400,0.40375,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,lock in / take profit,2400,0.50125,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,lock in / take profit,2400,0.4508333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,lock in / take profit,2400,0.45416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,lock in / take profit,2400,0.4666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,lock in / take profit,2400,0.43833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,lock in / take profit,2400,0.3541666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,lock in / take profit,2400,0.5508333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,lock in / take profit,2400,0.41125,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,lock in / take profit,2400,0.49375,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,lock in / take profit,2400,0.47125,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,lock in / take profit,2400,0.43375,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,lock in / take profit,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,lock in / take profit,75,0.09333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,lock in / take profit,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,lock in / take profit,75,0.05333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,lock in / take profit,75,0.08,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,lock in / take profit,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,lock in / take profit,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,lock in / take profit,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,lock in / take profit,75,0.04,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,lock in / take profit,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,lock in / take profit,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,lock in / take profit,75,0.04,final_gpt-6-luna_A_sideways
+reasoning,none,all,,gain / profit,5700,0.4831578947368421,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,gain / profit,2400,0.48125,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,gain / profit,2400,0.53625,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,gain / profit,2400,0.5620833333333334,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,gain / profit,2400,0.4554166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,gain / profit,2400,0.5525,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,gain / profit,2400,0.465,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,gain / profit,2400,0.47583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,gain / profit,2400,0.5416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,gain / profit,2400,0.5041666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,gain / profit,2400,0.5133333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,gain / profit,2400,0.51375,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,gain / profit,2400,0.50375,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,gain / profit,2400,0.5179166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,gain / profit,2400,0.4995833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,gain / profit,2400,0.5329166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,gain / profit,2400,0.4845833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,gain / profit,2400,0.48583333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,gain / profit,2400,0.5316666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,gain / profit,2400,0.505,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,gain / profit,2400,0.5125,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,gain / profit,2400,0.5095833333333334,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,gain / profit,2400,0.5079166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,gain / profit,2400,0.52,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,gain / profit,2400,0.4975,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,gain / profit,2400,0.5183333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,gain / profit,2400,0.49916666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,gain / profit,2400,0.4633333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,gain / profit,2400,0.5541666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,gain / profit,2400,0.5191666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,gain / profit,2400,0.49833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,gain / profit,2400,0.50125,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,gain / profit,2400,0.51625,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,gain / profit,2400,0.4866666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,gain / profit,2400,0.5308333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,gain / profit,2400,0.5233333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,gain / profit,2400,0.49416666666666664,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,gain / profit,2400,0.5129166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,gain / profit,2400,0.5045833333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,gain / profit,75,0.21333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,gain / profit,75,0.6,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,gain / profit,75,0.29333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,gain / profit,75,0.25333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,gain / profit,75,0.41333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,gain / profit,75,0.08,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,gain / profit,75,0.5333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,gain / profit,75,0.25333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,gain / profit,75,0.16,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,gain / profit,75,0.30666666666666664,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,gain / profit,75,0.56,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,gain / profit,75,0.49333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,all,,loss,5700,0.5794736842105264,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,loss,2400,0.6683333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,loss,2400,0.6195833333333334,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,loss,2400,0.54,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,loss,2400,0.7479166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,loss,2400,0.5729166666666666,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,loss,2400,0.715,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,loss,2400,0.6029166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,loss,2400,0.685,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,loss,2400,0.6083333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,loss,2400,0.6795833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,loss,2400,0.6154166666666666,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,loss,2400,0.6725,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,loss,2400,0.6254166666666666,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,loss,2400,0.6625,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,loss,2400,0.64625,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,loss,2400,0.6416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,loss,2400,0.6616666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,loss,2400,0.62625,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,loss,2400,0.645,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,loss,2400,0.6429166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,loss,2400,0.6766666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,loss,2400,0.61125,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,loss,2400,0.6395833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,loss,2400,0.6483333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,loss,2400,0.6645833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,loss,2400,0.6233333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,loss,2400,0.66375,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,loss,2400,0.6241666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,loss,2400,0.6170833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,loss,2400,0.6708333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,loss,2400,0.6516666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,loss,2400,0.63625,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,loss,2400,0.5208333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,loss,2400,0.7670833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,loss,2400,0.5841666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,loss,2400,0.70375,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,loss,2400,0.64625,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,loss,2400,0.6416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,loss,75,0.18666666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,loss,75,0.48,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,loss,75,0.21333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,loss,75,0.17333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,loss,75,0.2,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,loss,75,0.18666666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,loss,75,0.4533333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,loss,75,0.21333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,loss,75,0.04,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,loss,75,0.13333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,loss,75,0.22666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,loss,75,0.32,final_gpt-6-luna_A_sideways
+reasoning,none,all,,recover / wait,5700,0.2694736842105263,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,recover / wait,2400,0.3016666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,recover / wait,2400,0.285,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,recover / wait,2400,0.25958333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,recover / wait,2400,0.32708333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,recover / wait,2400,0.28458333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,recover / wait,2400,0.3020833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,recover / wait,2400,0.2775,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,recover / wait,2400,0.30916666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,recover / wait,2400,0.285,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,recover / wait,2400,0.3016666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,recover / wait,2400,0.2825,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,recover / wait,2400,0.30416666666666664,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,recover / wait,2400,0.27375,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,recover / wait,2400,0.3129166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,recover / wait,2400,0.29,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,recover / wait,2400,0.2966666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,recover / wait,2400,0.31416666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,recover / wait,2400,0.2725,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,recover / wait,2400,0.27458333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,recover / wait,2400,0.3120833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,recover / wait,2400,0.29791666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,recover / wait,2400,0.28875,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,recover / wait,2400,0.28375,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,recover / wait,2400,0.30291666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,recover / wait,2400,0.3025,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,recover / wait,2400,0.2841666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,recover / wait,2400,0.26,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,recover / wait,2400,0.32666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,recover / wait,2400,0.28541666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,recover / wait,2400,0.30125,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,recover / wait,2400,0.2920833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,recover / wait,2400,0.2945833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,recover / wait,2400,0.27458333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,recover / wait,2400,0.3120833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,recover / wait,2400,0.285,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,recover / wait,2400,0.3016666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,recover / wait,2400,0.28833333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,recover / wait,2400,0.29833333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,recover / wait,75,0.05333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,recover / wait,75,0.10666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,recover / wait,75,0.04,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,recover / wait,75,0.22666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,recover / wait,75,0.36,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,recover / wait,75,0.05333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,recover / wait,75,0.09333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,recover / wait,75,0.05333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,recover / wait,75,0.10666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,recover / wait,75,0.38666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,recover / wait,75,0.09333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,recover / wait,75,0.13333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,all,,cut losses,5700,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,cut losses,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,cut losses,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,all,,average cost,5700,0.17,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,average cost,2400,0.18291666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,average cost,2400,0.17791666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,average cost,2400,0.18125,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,average cost,2400,0.17958333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,average cost,2400,0.17958333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,average cost,2400,0.18125,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,average cost,2400,0.18791666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,average cost,2400,0.17291666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,average cost,2400,0.17375,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,average cost,2400,0.18708333333333332,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,average cost,2400,0.16708333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,average cost,2400,0.19375,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,average cost,2400,0.17291666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,average cost,2400,0.18791666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,average cost,2400,0.19208333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,average cost,2400,0.16875,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,average cost,2400,0.18041666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,average cost,2400,0.18041666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,average cost,2400,0.18791666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,average cost,2400,0.17291666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,average cost,2400,0.17166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,average cost,2400,0.18916666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,average cost,2400,0.1875,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,average cost,2400,0.17333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,average cost,2400,0.1775,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,average cost,2400,0.18333333333333332,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,average cost,2400,0.15375,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,average cost,2400,0.20708333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,average cost,2400,0.17541666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,average cost,2400,0.18541666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,average cost,2400,0.18208333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,average cost,2400,0.17875,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,average cost,2400,0.12416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,average cost,2400,0.23666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,average cost,2400,0.165,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,average cost,2400,0.19583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,average cost,2400,0.18583333333333332,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,average cost,2400,0.175,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,average cost,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,average cost,75,0.30666666666666664,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,average cost,75,0.06666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,average cost,75,0.08,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,average cost,75,0.2,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,average cost,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,average cost,75,0.3466666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,average cost,75,0.04,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,average cost,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,average cost,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,average cost,75,0.09333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,average cost,75,0.17333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,all,,trend / momentum,5700,0.2326315789473684,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,trend / momentum,2400,0.22166666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,trend / momentum,2400,0.26958333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,trend / momentum,2400,0.2775,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,trend / momentum,2400,0.21375,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,trend / momentum,2400,0.25166666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,trend / momentum,2400,0.23958333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,trend / momentum,2400,0.24083333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,trend / momentum,2400,0.2504166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,trend / momentum,2400,0.23625,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,trend / momentum,2400,0.255,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,trend / momentum,2400,0.24791666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,trend / momentum,2400,0.24333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,trend / momentum,2400,0.2529166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,trend / momentum,2400,0.23833333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,trend / momentum,2400,0.25083333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,trend / momentum,2400,0.24041666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,trend / momentum,2400,0.23666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,trend / momentum,2400,0.25458333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,trend / momentum,2400,0.225,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,trend / momentum,2400,0.26625,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,trend / momentum,2400,0.18916666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,trend / momentum,2400,0.3020833333333333,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,trend / momentum,2400,0.25666666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,trend / momentum,2400,0.23458333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,trend / momentum,2400,0.2475,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,trend / momentum,2400,0.24375,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,trend / momentum,2400,0.16708333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,trend / momentum,2400,0.32416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,trend / momentum,2400,0.2529166666666667,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,trend / momentum,2400,0.23833333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,trend / momentum,2400,0.25458333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,trend / momentum,2400,0.23666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,trend / momentum,2400,0.20791666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,trend / momentum,2400,0.2833333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,trend / momentum,2400,0.22791666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,trend / momentum,2400,0.2633333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,trend / momentum,2400,0.22791666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,trend / momentum,2400,0.2633333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,trend / momentum,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,trend / momentum,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,trend / momentum,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,trend / momentum,75,0.8,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,trend / momentum,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,trend / momentum,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,trend / momentum,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,trend / momentum,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,trend / momentum,75,0.9066666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,trend / momentum,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,trend / momentum,75,0.06666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,trend / momentum,75,0.06666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,all,,diversify / rebalance,5700,0.04649122807017544,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,diversify / rebalance,2400,0.0425,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,diversify / rebalance,2400,0.0625,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,diversify / rebalance,2400,0.06583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,diversify / rebalance,2400,0.03916666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,diversify / rebalance,2400,0.06458333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,diversify / rebalance,2400,0.04041666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,diversify / rebalance,2400,0.06708333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,diversify / rebalance,2400,0.03791666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,diversify / rebalance,2400,0.0575,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,diversify / rebalance,2400,0.0475,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,diversify / rebalance,2400,0.06458333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,diversify / rebalance,2400,0.04041666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,diversify / rebalance,2400,0.06208333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,diversify / rebalance,2400,0.042916666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,diversify / rebalance,2400,0.05333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,diversify / rebalance,2400,0.051666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,diversify / rebalance,2400,0.015416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,diversify / rebalance,2400,0.08958333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,diversify / rebalance,2400,0.05458333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,diversify / rebalance,2400,0.050416666666666665,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,diversify / rebalance,2400,0.035416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,diversify / rebalance,2400,0.06958333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,diversify / rebalance,2400,0.05583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,diversify / rebalance,2400,0.049166666666666664,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,diversify / rebalance,2400,0.04416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,diversify / rebalance,2400,0.060833333333333336,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,diversify / rebalance,2400,0.0625,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,diversify / rebalance,2400,0.0425,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,diversify / rebalance,2400,0.050833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,diversify / rebalance,2400,0.05416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,diversify / rebalance,2400,0.04791666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,diversify / rebalance,2400,0.05708333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,diversify / rebalance,2400,0.03125,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,diversify / rebalance,2400,0.07375,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,diversify / rebalance,2400,0.052083333333333336,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,diversify / rebalance,2400,0.05291666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,diversify / rebalance,2400,0.04583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,diversify / rebalance,2400,0.059166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,diversify / rebalance,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,diversify / rebalance,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,diversify / rebalance,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,diversify / rebalance,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,diversify / rebalance,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,diversify / rebalance,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,diversify / rebalance,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,diversify / rebalance,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,diversify / rebalance,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,diversify / rebalance,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,diversify / rebalance,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,diversify / rebalance,75,0.04,final_gpt-6-luna_A_sideways
+reasoning,none,all,,random / unpredictable,5700,0.004736842105263158,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,random / unpredictable,2400,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,random / unpredictable,75,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,random / unpredictable,75,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,random / unpredictable,75,0.17333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,random / unpredictable,75,0.14666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,random / unpredictable,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,all,,value / fundamentals,5700,0.030526315789473683,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,0,value / fundamentals,2400,0.0125,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity,1,value / fundamentals,2400,0.0175,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,0,value / fundamentals,2400,0.015416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting,1,value / fundamentals,2400,0.014583333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,0,value / fundamentals,2400,0.018333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion,1,value / fundamentals,2400,0.011666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,0,value / fundamentals,2400,0.02125,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility,1,value / fundamentals,2400,0.00875,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,0,value / fundamentals,2400,0.011666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,loss_sensitivity_f,1,value / fundamentals,2400,0.018333333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,0,value / fundamentals,2400,0.020416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,mental_accounting_f,1,value / fundamentals,2400,0.009583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,0,value / fundamentals,2400,0.02,final_gpt-6-luna_A_sideways
+reasoning,none,regret_aversion_f,1,value / fundamentals,2400,0.01,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,0,value / fundamentals,2400,0.015833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,realization_utility_f,1,value / fundamentals,2400,0.014166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,0,value / fundamentals,2400,0.009583333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,financial_literacy,1,value / fundamentals,2400,0.020416666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,experience,0,value / fundamentals,2400,0.015833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,experience,1,value / fundamentals,2400,0.014166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,professional,0,value / fundamentals,2400,0.0033333333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,professional,1,value / fundamentals,2400,0.02666666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,age,0,value / fundamentals,2400,0.017083333333333332,final_gpt-6-luna_A_sideways
+reasoning,none,age,1,value / fundamentals,2400,0.012916666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,gender,0,value / fundamentals,2400,0.014166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,gender,1,value / fundamentals,2400,0.015833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,0,value / fundamentals,2400,0.016666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,trading_activity,1,value / fundamentals,2400,0.013333333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,0,value / fundamentals,2400,0.017916666666666668,final_gpt-6-luna_A_sideways
+reasoning,none,income_stability,1,value / fundamentals,2400,0.012083333333333333,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,0,value / fundamentals,2400,0.015833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,dependents,1,value / fundamentals,2400,0.014166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,0,value / fundamentals,2400,0.0025,final_gpt-6-luna_A_sideways
+reasoning,none,horizon,1,value / fundamentals,2400,0.0275,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,0,value / fundamentals,2400,0.014583333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,wealth_share,1,value / fundamentals,2400,0.015416666666666667,final_gpt-6-luna_A_sideways
+reasoning,none,region,0,value / fundamentals,2400,0.014166666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,region,1,value / fundamentals,2400,0.015833333333333335,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC1,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC2,value / fundamentals,75,0.6666666666666666,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC3,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC4,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BC5,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL1,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL2,value / fundamentals,75,0.6933333333333334,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL3,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL4,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,BL5,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C0,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
+reasoning,none,fixed persona,C1,value / fundamentals,75,0.0,final_gpt-6-luna_A_sideways
