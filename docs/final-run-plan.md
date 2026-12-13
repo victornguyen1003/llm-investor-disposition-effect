@@ -1106,11 +1106,12 @@ slides.
 
 ## 12. Checklist
 
-- [ ] Phase 1: package, config, tests, dummy runs of every stage, `analyze-final` recovers the dummy signs
-- [ ] Streamlit app: live, setup, design, prompt explorer, run inspector and dataset pages before the pilot; results pages before Meeting 4
-- [ ] TEJ export in `data/raw/allcompany_20y.csv`, universe: all common stocks, TSE and OTC, listed and delisted (§5.6); `calibrate` (base + regimes, measurability check)
-- [ ] Phase 2: dry run; G1 budget; G2 calibrated regime parameters; pilot 7.0; paths decision
-- [ ] 7.1 Batch A core → dataset to the team, 7.1 outputs frozen
-- [ ] 7.2 replicate · 7.3 Batch B · 7.4 reflection goals · 7.5 regimes · 7.6 Sol
+- [x] Phase 1: package, config, tests, dummy runs of every stage, `analyze-final` recovers the dummy signs
+- [x] Streamlit app: live, setup, design, prompt explorer, run inspector and dataset pages before the pilot; results pages before Meeting 4
+- [x] TEJ export in `data/raw/allcompany_20y.csv`, universe: all common stocks, TSE and OTC, listed and delisted (§5.6); `calibrate` (base + regimes, measurability check)
+- [x] Phase 2: dry run; G1 budget; G2 calibrated regime parameters; pilot 7.0; paths decision
+- [x] 7.1 Batch A core → dataset to the team, 7.1 outputs frozen
+- [x] 7.2 replicate · 7.3 Batch B · 7.4 reflection goals
+- [ ] 7.5 regimes (bull done; bear, sideways, high_vol in the chain) · bare stages (§5.4c) · 7.6 Sol (queued last)
 - [ ] `analyze-final` on everything; `results/final/` complete
 - [ ] Hand-off documents (§10); `AI_USE_LOG.md`; progress note; commits

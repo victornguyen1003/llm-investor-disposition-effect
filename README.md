@@ -41,16 +41,23 @@ generator and the persona builder read only those JSON files.
 | Calibration | `calibrate` | free |
 | Pipeline check | `run-final --stage <stage> --backend dummy`, then `analyze-final --dummy` | free |
 | Projections for gate G1 | `project-stages` (all stages) or `run-final --stage A --dry-run` | free |
-| A paid stage | `run-final --stage pilot` (then `A`, `rep1`, `B`, `goals`, `regimes`, `sol`) | paid |
+| A paid stage | `run-final --stage pilot` (then `A`, `A_paths10_19`, `rep1`, `B`, `goals`, `regimes`, `bare`, `B_bare`, `sol`) | paid |
+| Unattended chain | `scripts/run_chain.sh <stage> ...` with `scripts/auto_update.sh` (analysis, commit, push after each stage) | paid |
+| Extra-paths rule | `paths-rule` (plan §5.4b) | free |
 | Rebuild a dataset | `build-dataset <dataset>` | free |
 | Call statistics of a stage | `stage-stats <dataset>` | free |
-| Analysis | `analyze-final` | free |
+| Analysis | `analyze-final` (also writes `results/final/README.md`, `interpretation.md` and `docs/prompt-design-guide-draft.md`) | free |
+| Hand-off documents only | `handoff-docs` | free |
 | Reply cache | `cache-stats` | free |
 | Publish logs for the app | `publish-logs` (paid stages do it automatically) | free |
 | Documentation app | `final-viewer` (or `streamlit run src/llm_investors/app/streamlit_app.py`) | free |
 
-Stages and their datasets (`final_<model>_<batch>[_<regime>][_rep<k>][_goals][_pilot]`) are in
-`config/final.yaml`. Dummy and dry runs add `_dummy` / `_dryrun` and never mix with real data.
+Stages and their datasets (`final_<model>_<batch>[_<regime>][_rep<k>][_goals][_pilot][_<suffix>]`)
+are in `config/final.yaml`. The fixed personas of the main results are N0 (role sentence only),
+N1 (N0 + the habit sentence) and their belief groups NL1-NL5 / NC1-NC5, run in the `*_bare`
+stages and merged into their stages by `analyze-final`; C0 (= A00), C1, BL1-BL5 and BC1-BC5 are
+a secondary analysis (plan §5.4c). The pilot is never in the results tables. Results:
+`results/final/README.md`. Dummy and dry runs add `_dummy` / `_dryrun` and never mix with real data.
 
 ## Budget and gates
 
