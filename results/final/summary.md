@@ -1,6 +1,6 @@
 # Final run: summary of results
 
-Generated 2026-12-12T16:50:18+00:00 by `analyze-final`. Every number below is read from the file named next to it.
+Generated 2026-12-13T01:26:13+00:00 by `analyze-final`. Every number below is read from the file named next to it.
 
 ## Body-level material
 
@@ -114,6 +114,18 @@ Source: `beliefs.csv`
 | random_walk | C1 | all | -0.049 [-0.160, 0.085] | 0.326 | 0.375 | 0.456 |
 | momentum | C1 | all | 0.079 [-0.023, 0.186] | -0.099 | -0.178 | 0.384 |
 | reversal | C1 | all | 0.298 [0.173, 0.449] | -0.034 | -0.332 | 0.000 |
+
+### RQ3: out-of-sample prediction (Batch A model → Batch B)
+
+Source: `tests.json` → rq3_out_of_sample. Slope 0.84 [0.768, 0.885], R² 0.66 [0.545, 0.669], 64 Batch B personas.
+
+### RQ2: replicate
+
+Source: `replicate_icc.json`. ICC(2,1) 0.96 [0.874, 0.956] (threshold 0.75: pass); Pearson r 0.96.
+
+### RQ2: Batch A vs Batch B (none arm)
+
+Source: `tests.json` → rq2_a_vs_b. Sign agreement 15 of 19; Pearson 0.93; Lin's CCC 0.90; significant in both: loss_sensitivity, mental_accounting, regret_aversion, realization_utility, financial_literacy, professional, region.
 
 ### Regression robustness (summary count)
 

@@ -1,13 +1,13 @@
 method,what,persona,DE
-odean,predicted min,A56,-0.01567387636178033
-odean,predicted max,A07,0.9002174477516666
-odean,observed min,A53,-0.02017040514693097
+odean,predicted min,B20,-0.07829560057607819
+odean,predicted max,B43,0.9628391719659644
+odean,observed min,B44,-0.07501963864886102
 odean,observed max,A25,0.8960282803077563
 odean,C0,C0,0.09417169107091583
 odean,C1,C1,0.0865623447590661
-barber,predicted min,A56,-0.06363579369608173
-barber,predicted max,A07,0.7801893339342367
-barber,observed min,A53,0.009518477043673035
+barber,predicted min,B60,-0.15198486086647028
+barber,predicted max,B03,0.8685384011046252
+barber,observed min,B44,-0.02146341463414636
 barber,observed max,A25,0.9004235099679785
 barber,C0,C0,0.07439109511039271
 barber,C1,C1,0.08216788216788212

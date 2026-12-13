@@ -108,7 +108,7 @@ the end of this note (copied by code from `example_prompts.md`).
   (`results/projections/stages.json`): 7.1 typical $4.93 from an empty cache (the pilot's cells replay).
 - **Paths decision:** minimum detectable ΔDE for one balanced factor (80% power, 5% two-sided),
   Odean: 0.025 at 10 paths, 0.02 at 15, 0.02 at 20 (Barber: 0.02 / 0.015 / 0.015); below 0.10 at
-  10 paths, so 7.1 keeps 10 paths (`results/final/tests.json`, `mde_paths_from_pilot`).
+  10 paths, so 7.1 keeps 10 paths (`results/final_gpt-6-luna_A_pilot/analysis/mde_paths.json`).
   Residual SD of persona-path DE: 0.171 (Odean). No persona-path DE was undefined.
 - Pilot cells (provisional; 3 paths, wide CIs): `results/final/cells.csv`.
 
