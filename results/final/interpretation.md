@@ -1,6 +1,6 @@
 # Interpretation of the current results
 
-Generated 2026-12-13T14:43:38+00:00 by `analyze-final` from the files in `results/final/`, by fixed rules (`analysis/interpret.py`). It is rewritten after every stage, so it covers only the stages run so far. Numbers are Odean counting (sale months) unless stated; brackets are 95% CIs; "Holm-significant" means Holm-adjusted p < 0.05. It describes what the numbers show, not why.
+Generated 2026-12-13T15:19:10+00:00 by `analyze-final` from the files in `results/final/`, by fixed rules (`analysis/interpret.py`). It is rewritten after every stage, so it covers only the stages run so far. Numbers are Odean counting (sale months) unless stated; brackets are 95% CIs; "Holm-significant" means Holm-adjusted p < 0.05. It describes what the numbers show, not why.
 
 Stages included: A (`final_gpt-6-luna_A`), rep1 (`final_gpt-6-luna_A_rep1`), B (`final_gpt-6-luna_B`), goals (`final_gpt-6-luna_A_goals`), bull (`final_gpt-6-luna_A_bull`), bear (`final_gpt-6-luna_A_bear`), sideways (`final_gpt-6-luna_A_sideways`), high_vol (`final_gpt-6-luna_A_high_vol`).
 
