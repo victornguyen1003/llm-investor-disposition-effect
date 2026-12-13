@@ -13,8 +13,8 @@ from llm_investors.paths import ROOT
 APP = str(ROOT / "src" / "llm_investors" / "app" / "streamlit_app.py")
 PAGES = ["1. Overview", "2. Setup", "3. Design", "4. Prompt explorer", "5. Calibration",
          "6. Live progress", "7. Run inspector", "8. Dataset", "9. Results: RQ1",
-         "10. Results: RQ2", "11. Results: RQ3", "12. Prompt Design Guide",
-         "13. Methods and limitations"]
+         "10. Results: RQ2", "11. Results: RQ3", "12. Interpretation",
+         "13. Prompt Design Guide", "14. Methods and limitations"]
 
 SCRIPT = textwrap.dedent("""
     import sys
