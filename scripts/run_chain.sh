@@ -17,8 +17,27 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && echo "$(date -Is) co
 }
 for s in "$@"; do
   echo "$(date -Is) start $s"
-  $B/run-final --stage "$s" --yes > "logs/${s}_run.out" 2>&1
-  code=$?
+  # Watchdog (2026-12-13, after A_paths10_19_bare hung with no reply for 16 min): if the stage
+  # log is silent for HANG_S seconds, kill run-final and rerun the stage (finished runs replay
+  # from the reply cache), at most 2 reruns.
+  for attempt in 1 2 3; do
+    $B/run-final --stage "$s" --yes > "logs/${s}_run.out" 2>&1 &
+    pid=$!
+    hung=0
+    while kill -0 $pid 2>/dev/null; do
+      sleep 60
+      age=$(( $(date +%s) - $(stat -c %Y "logs/${s}_run.out") ))
+      if [ "$age" -gt "${HANG_S:-1500}" ]; then
+        hung=1; kill $pid; sleep 10; kill -9 $pid 2>/dev/null
+        cp "logs/${s}_run.out" "logs/${s}_run.hung${attempt}.out"
+        echo "$(date -Is) $s silent ${age}s: killed (attempt $attempt)"
+        note "Watchdog: $s hung" "No output for ${age}s; restarting the stage (attempt $attempt of 3)."
+        break
+      fi
+    done
+    wait $pid; code=$?
+    [ "$hung" = "0" ] && break
+  done
   echo "exit $code" >> "logs/${s}_run.out"
   echo "$(date -Is) $s exit $code"
   commit "Stage $s: exit $code; results, published logs, reply cache"
