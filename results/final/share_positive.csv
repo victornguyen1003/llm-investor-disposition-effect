@@ -17,3 +17,7 @@ final_gpt-6-luna_A_goals,A,base,gpt-6-luna,10,reflect_persona,odean,64,64,0.9062
 final_gpt-6-luna_A_goals,A,base,gpt-6-luna,10,reflect_persona,barber,64,64,0.90625,0.78125,0.953125
 final_gpt-6-luna_A_goals,A,base,gpt-6-luna,10,all,odean,64,64,0.921875,0.796875,0.953125
 final_gpt-6-luna_A_goals,A,base,gpt-6-luna,10,all,barber,64,64,0.890625,0.78125,0.9375
+final_gpt-6-luna_A_bull,A,bull,gpt-6-luna,5,none,odean,64,64,0.859375,0.765625,0.953125
+final_gpt-6-luna_A_bull,A,bull,gpt-6-luna,5,none,barber,64,64,0.875,0.796875,0.984375
+final_gpt-6-luna_A_bear,A,bear,gpt-6-luna,5,none,odean,64,64,0.8125,0.734375,0.90625
+final_gpt-6-luna_A_bear,A,bear,gpt-6-luna,5,none,barber,64,64,0.8125,0.71875,0.9375

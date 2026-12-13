@@ -1,30 +1,30 @@
-type,term,A_dDE,A_holm_sig,B_same_sign,B_holm_sig,rep1_same_sign,rep1_holm_sig,bull_same_sign,bear_same_sign,sideways_same_sign,high_vol_same_sign,sol_same_sign
-factor,loss_sensitivity,-0.16227396869595384,True,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,mental_accounting,0.2872688958916727,True,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,regret_aversion,0.13871647260897557,True,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,realization_utility,0.14492210718359216,True,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,loss_sensitivity_f,0.007318704782741603,False,True,False,False,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,mental_accounting_f,0.055620661345443634,True,True,False,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,regret_aversion_f,0.025079990782979678,False,True,True,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,realization_utility_f,-0.04407414787800912,False,False,True,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,financial_literacy,-0.08187136194595562,True,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,experience,-0.02688195011024147,False,False,False,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,professional,-0.09986938738409468,True,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,age,-0.01695013184550226,False,False,False,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,gender,-0.07692619385322563,True,True,False,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,trading_activity,0.027339070590974512,False,True,False,False,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,income_stability,0.022195997345983653,False,True,False,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,dependents,-0.0376410447153499,False,True,False,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,horizon,0.196079728313174,False,True,True,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,wealth_share,0.12111464727809179,True,True,False,True,True,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-factor,region,-0.04321344445294295,True,False,True,True,False,not run,not run,not run,not run,n/a (10 personas: factors not estimable)
-belief,efficient_market,-0.09417169107091583,False,n/a (belief group not run in B),,False,False,not run,not run,not run,not run,not run
-belief,mispricing,-0.1370995942079548,False,n/a (belief group not run in B),,False,False,not run,not run,not run,not run,not run
-belief,random_walk,-0.09417169107091583,False,n/a (belief group not run in B),,False,False,not run,not run,not run,not run,not run
-belief,momentum,-0.4608383577375825,False,n/a (belief group not run in B),,True,False,not run,not run,not run,not run,not run
-belief,reversal,0.19355248951040754,True,n/a (belief group not run in B),,True,True,not run,not run,not run,not run,not run
-belief_c1,efficient_market,-0.006562344759066141,False,n/a (belief group not run in B),,True,False,not run,not run,not run,not run,not run
-belief_c1,mispricing,0.1360341034956798,False,n/a (belief group not run in B),,True,False,not run,not run,not run,not run,not run
-belief_c1,random_walk,-0.0634767591734805,False,n/a (belief group not run in B),,True,False,not run,not run,not run,not run,not run
-belief_c1,momentum,-0.021874844759066092,False,n/a (belief group not run in B),,True,False,not run,not run,not run,not run,not run
-belief_c1,reversal,0.3226195138447578,True,n/a (belief group not run in B),,True,True,not run,not run,not run,not run,not run
+type,term,A_dDE,A_holm_sig,B_same_sign,B_holm_sig,rep1_same_sign,rep1_holm_sig,bull_same_sign,bull_holm_sig,bear_same_sign,bear_holm_sig,sideways_same_sign,high_vol_same_sign,sol_same_sign
+factor,loss_sensitivity,-0.16227396869595384,True,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,mental_accounting,0.2872688958916727,True,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,regret_aversion,0.13871647260897557,True,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,realization_utility,0.14492210718359216,True,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,loss_sensitivity_f,0.007318704782741603,False,True,False,False,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,mental_accounting_f,0.055620661345443634,True,True,False,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,regret_aversion_f,0.025079990782979678,False,True,True,True,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,realization_utility_f,-0.04407414787800912,False,False,True,True,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,financial_literacy,-0.08187136194595562,True,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,experience,-0.02688195011024147,False,False,False,True,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,professional,-0.09986938738409468,True,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,age,-0.01695013184550226,False,False,False,True,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,gender,-0.07692619385322563,True,True,False,True,True,True,False,True,True,not run,not run,n/a (10 personas: factors not estimable)
+factor,trading_activity,0.027339070590974512,False,True,False,False,False,False,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,income_stability,0.022195997345983653,False,True,False,True,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,dependents,-0.0376410447153499,False,True,False,True,False,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,horizon,0.196079728313174,False,True,True,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,wealth_share,0.12111464727809179,True,True,False,True,True,True,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+factor,region,-0.04321344445294295,True,False,True,True,False,False,False,True,False,not run,not run,n/a (10 personas: factors not estimable)
+belief,efficient_market,-0.09417169107091583,False,n/a (belief group not run in B),,False,False,False,False,False,False,not run,not run,not run
+belief,mispricing,-0.1370995942079548,False,n/a (belief group not run in B),,False,False,True,False,False,False,not run,not run,not run
+belief,random_walk,-0.09417169107091583,False,n/a (belief group not run in B),,False,False,False,False,False,False,not run,not run,not run
+belief,momentum,-0.4608383577375825,False,n/a (belief group not run in B),,True,False,True,False,True,False,not run,not run,not run
+belief,reversal,0.19355248951040754,True,n/a (belief group not run in B),,True,True,True,False,True,False,not run,not run,not run
+belief_c1,efficient_market,-0.006562344759066141,False,n/a (belief group not run in B),,True,False,True,False,True,False,not run,not run,not run
+belief_c1,mispricing,0.1360341034956798,False,n/a (belief group not run in B),,True,False,True,False,True,False,not run,not run,not run
+belief_c1,random_walk,-0.0634767591734805,False,n/a (belief group not run in B),,True,False,True,False,False,False,not run,not run,not run
+belief_c1,momentum,-0.021874844759066092,False,n/a (belief group not run in B),,True,False,True,False,True,False,not run,not run,not run
+belief_c1,reversal,0.3226195138447578,True,n/a (belief group not run in B),,True,True,True,False,True,False,not run,not run,not run
