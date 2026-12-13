@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-13T15:50:27+00:00",
+  "written": "2026-12-13T15:58:19+00:00",
   "datasets": {
     "A": "final_gpt-6-luna_A",
     "rep1": "final_gpt-6-luna_A_rep1",
@@ -17,6 +17,9 @@
     "rep1": [
       "final_gpt-6-luna_A_rep1_bare"
     ],
+    "B": [
+      "final_gpt-6-luna_B_bare"
+    ],
     "goals": [
       "final_gpt-6-luna_A_goals_bare"
     ],
@@ -28,6 +31,9 @@
     ],
     "sideways": [
       "final_gpt-6-luna_A_sideways_bare"
+    ],
+    "high_vol": [
+      "final_gpt-6-luna_A_high_vol_bare"
     ]
   },
   "benchmark_barber_2007_individuals": {

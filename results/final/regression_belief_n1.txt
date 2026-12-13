@@ -109,3 +109,13 @@ final_gpt-6-luna_A_sideways     A sideways      5       mispricing -0.2003 0.097
 final_gpt-6-luna_A_sideways     A sideways      5      random_walk -0.0118 0.0365 0.7620  0.7043  1.0000     p_wild belief_n1                none barber 1590         5  0.0000    0.2022
 final_gpt-6-luna_A_sideways     A sideways      5         momentum -0.2033 0.0337 0.0038  0.0168  0.0840     p_wild belief_n1                none barber 1590         5  0.0000    0.1870
 final_gpt-6-luna_A_sideways     A sideways      5         reversal -0.0451 0.0421 0.3441  0.2800  0.8401     p_wild belief_n1                none barber 1590         5  0.0000    0.2334
+final_gpt-6-luna_A_high_vol     A high_vol      5 efficient_market  0.1358 0.1031 0.2583  0.3072  1.0000     p_wild belief_n1                none  odean 1187         5  0.1634    0.5719
+final_gpt-6-luna_A_high_vol     A high_vol      5       mispricing  0.1144 0.1126 0.3670  0.3906  1.0000     p_wild belief_n1                none  odean 1187         5  0.1634    0.6242
+final_gpt-6-luna_A_high_vol     A high_vol      5      random_walk  0.0795 0.0499 0.1860  0.2286  1.0000     p_wild belief_n1                none  odean 1187         5  0.1634    0.2764
+final_gpt-6-luna_A_high_vol     A high_vol      5         momentum  0.0038 0.0822 0.9658  0.9578  1.0000     p_wild belief_n1                none  odean 1187         5  0.1634    0.4558
+final_gpt-6-luna_A_high_vol     A high_vol      5         reversal  0.0458 0.0845 0.6167  0.6611  1.0000     p_wild belief_n1                none  odean 1187         5  0.1634    0.4684
+final_gpt-6-luna_A_high_vol     A high_vol      5 efficient_market  0.0741 0.0919 0.4654  0.4507  1.0000     p_wild belief_n1                none barber 1683         5  0.1670    0.5097
+final_gpt-6-luna_A_high_vol     A high_vol      5       mispricing  0.0165 0.1021 0.8796  0.8721  1.0000     p_wild belief_n1                none barber 1683         5  0.1670    0.5661
+final_gpt-6-luna_A_high_vol     A high_vol      5      random_walk  0.0105 0.0519 0.8489  0.9194  1.0000     p_wild belief_n1                none barber 1683         5  0.1670    0.2876
+final_gpt-6-luna_A_high_vol     A high_vol      5         momentum -0.0945 0.0559 0.1663  0.2226  1.0000     p_wild belief_n1                none barber 1683         5  0.1670    0.3101
+final_gpt-6-luna_A_high_vol     A high_vol      5         reversal -0.0480 0.0635 0.4920  0.4381  1.0000     p_wild belief_n1                none barber 1683         5  0.1670    0.3521

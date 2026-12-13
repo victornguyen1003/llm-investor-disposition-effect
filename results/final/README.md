@@ -1,6 +1,6 @@
 # Final run: results
 
-Generated 2026-12-13T15:51:07+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
+Generated 2026-12-13T15:59:00+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
 
 ## Datasets
 
@@ -16,18 +16,18 @@ Generated 2026-12-13T15:51:07+00:00 by `handoff-docs` from the stage records (`l
 | `final_gpt-6-luna_A_bear` | bear | 380 | 380 | 0.82 | 2026-12-13T10:02:47+00:00 |
 | `final_gpt-6-luna_A_sideways` | sideways | 380 | 380 | 0.83 | 2026-12-13T11:08:31+00:00 |
 | `final_gpt-6-luna_A_high_vol` | high_vol | 380 | 380 | 0.83 | 2026-12-13T12:23:04+00:00 |
-| `final_gpt-6.2-sol_X` | sol | not run | | | |
+| `final_gpt-6.2-sol_X` | sol | 110 | 0 | 0.00 | running |
 | `final_gpt-6-luna_A_bare` | A_bare | 360 | 360 | 0.69 | 2026-12-13T13:12:07+00:00 |
 | `final_gpt-6-luna_A_paths10_19_bare` | A_paths10_19_bare | 360 | 360 | 0.40 | 2026-12-13T14:20:48+00:00 |
-| `final_gpt-6-luna_B_bare` | B_bare | not run | | | |
+| `final_gpt-6-luna_B_bare` | B_bare | 20 | 20 | 0.00 | 2026-12-13T15:56:55+00:00 |
 | `final_gpt-6-luna_A_rep1_bare` | rep1_bare | 120 | 120 | 0.24 | 2026-12-13T14:41:12+00:00 |
 | `final_gpt-6-luna_A_goals_bare` | goals_bare | 240 | 240 | 0.43 | 2026-12-13T15:15:59+00:00 |
 | `final_gpt-6-luna_A_bull_bare` | bull_bare | 60 | 60 | 0.12 | 2026-12-13T15:28:23+00:00 |
 | `final_gpt-6-luna_A_bear_bare` | bear_bare | 60 | 60 | 0.12 | 2026-12-13T15:38:24+00:00 |
 | `final_gpt-6-luna_A_sideways_bare` | sideways_bare | 60 | 60 | 0.12 | 2026-12-13T15:47:15+00:00 |
-| `final_gpt-6-luna_A_high_vol_bare` | high_vol_bare | 60 | 0 | 0.00 | running |
+| `final_gpt-6-luna_A_high_vol_bare` | high_vol_bare | 60 | 60 | 0.12 | 2026-12-13T15:56:23+00:00 |
 
-Spend over these stages: $16.69 (cap $50). The pilot (`final_gpt-6-luna_A_pilot`) is excluded from every results table; its only use is the number-of-paths check in its own `analysis/mde_paths.json`.
+Spend over these stages: $16.81 (cap $50). The pilot (`final_gpt-6-luna_A_pilot`) is excluded from every results table; its only use is the number-of-paths check in its own `analysis/mde_paths.json`.
 
 Bare-background datasets (`*_bare`, plan §5.4c) are merged into the stage they extend by `analyze-final`; N0/N1 and their belief groups are the fixed personas of the main results, C0/C1 (persona A00) a secondary analysis.
 
