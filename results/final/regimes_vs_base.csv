@@ -1,9 +1,9 @@
 regime,method,factor_corr_with_base,factor_sign_agreement,belief_C0_sign_agreement,belief_C1_sign_agreement,belief_N0_sign_agreement,belief_N1_sign_agreement
-bull,odean,0.9443934566221208,17,3,5,5.0,3.0
-bull,barber,0.9751188207693368,19,2,4,5.0,3.0
-bear,odean,0.9688667985689035,19,2,4,3.0,4.0
-bear,barber,0.99034491105945,19,3,3,5.0,3.0
-sideways,odean,0.9875188786723011,17,3,5,4.0,3.0
-sideways,barber,0.9913244128845075,18,2,4,5.0,4.0
-high_vol,odean,0.9599761001913445,17,4,5,,
-high_vol,barber,0.9732287115518866,17,4,3,,
+bull,odean,0.9443934566221208,17,3,5,5,3
+bull,barber,0.9751188207693368,19,2,4,5,3
+bear,odean,0.9688667985689035,19,2,4,3,4
+bear,barber,0.99034491105945,19,3,3,5,3
+sideways,odean,0.9875188786723011,17,3,5,4,3
+sideways,barber,0.9913244128845075,18,2,4,5,4
+high_vol,odean,0.9599761001913445,17,4,5,5,3
+high_vol,barber,0.9732287115518866,17,4,3,5,3
