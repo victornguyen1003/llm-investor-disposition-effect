@@ -1,6 +1,6 @@
 # Prompt design guide (draft)
 
-> Generated 2026-12-13T15:41:19+00:00 by `handoff-docs` from `results/final/`. A draft for the team to edit; rerunning `handoff-docs` overwrites it. Every number names its source file.
+> Generated 2026-12-13T15:51:07+00:00 by `handoff-docs` from `results/final/`. A draft for the team to edit; rerunning `handoff-docs` overwrites it. Every number names its source file.
 
 ## How to read the numbers
 
