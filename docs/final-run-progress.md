@@ -191,6 +191,19 @@ Sol taken out of the automatic chain (Victor, 2026-12-13): "there is a problem I
 later". `scripts/overnight_sol.sh` was stopped before Sol started; no Sol call was made. The
 stage and its $10 limit stay in the config for later.
 
+## Bare backgrounds N0/N1 (Victor, 2026-12-13; plan §5.4c)
+
+Victor: C0/C1 are not neutral, so a bare C0 (role sentence only) and C1 (bare + cue) were added
+with their belief groups (N0, N1, NL1-NL5, NC1-NC5). Existing personas are byte-identical (checked
+against the previous code), so all earlier data and the reply cache stay valid; the old fixed
+set is now the full-background set. Bare stages: A_bare and A_paths10_19_bare (20 paths, 3 arms),
+rep1_bare, goals_bare, bull/bear/sideways/high_vol_bare: 1,320 runs, $2.7 typical, $7.1 worst
+case (`results/projections/stages.json`). Remaining worst cases fit every group (spent when set:
+final_A $7.76 of $22, final_regimes $0.85 of $8, final_replicate $1.67 of $4; total about $25 of
+$50 at worst). Dummy check: all four backgrounds analysed; the dummy's cue and belief signs
+recovered on each. The chain was interrupted at bear (8 of 380 runs); it resumes bear, sideways,
+high_vol, then the bare stages (`scripts/run_chain.sh`).
+
 ## Open questions
 
 1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so

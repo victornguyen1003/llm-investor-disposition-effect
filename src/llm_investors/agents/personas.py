@@ -94,9 +94,22 @@ BELIEF_SENTENCE = {b[1]: b[2] for b in BELIEFS}
 # §5.4: intro, factor sentences, belief sentence, C1 cue.
 BELIEF_C1_IDS = [f"BC{i}" for i in range(1, 6)]
 BELIEF_C1_KEY = {f"BC{i}": b[1] for i, b in enumerate(BELIEFS, 1)}
-# persona id -> (belief key, background persona) for both belief groups
-BELIEF_GROUPS = {**{b: (BELIEF_KEY[b], "C0") for b in BELIEF_IDS},
-                 **{b: (BELIEF_C1_KEY[b], "C1") for b in BELIEF_C1_IDS}}
+# Bare backgrounds (plan §5.4c, Victor 2026-12-13): N0 is the role sentence only (INTRO), the
+# neutral "model alone" reference; N1 = N0 + the C1 cue; NL1-NL5 = N0 + one belief; NC1-NC5 =
+# N1 + one belief. C0/C1/BL/BC keep their ids and become the full-background set (C0 = A00).
+BACKGROUNDS = ["C0", "C1", "N0", "N1"]
+BARE = {"N0", "N1"}
+CUE_BACKGROUNDS = {"C1", "N1"}
+BELIEF_KIND = {"C0": "belief", "C1": "belief_c1", "N0": "belief_n0", "N1": "belief_n1"}
+KIND_BACKGROUND = {v: k for k, v in BELIEF_KIND.items()}
+BELIEF_PREFIX = {"C0": "BL", "C1": "BC", "N0": "NL", "N1": "NC"}
+FIXED_KINDS = [*BACKGROUNDS, *BELIEF_KIND.values()]
+CUE_KINDS = {*CUE_BACKGROUNDS, *(BELIEF_KIND[b] for b in CUE_BACKGROUNDS)}
+BACKGROUND_LABEL = {"C0": "C0 (full: A00 text)", "C1": "C1 (full: A00 text + cue)",
+                    "N0": "N0 (bare: role sentence only)", "N1": "N1 (bare + cue)"}
+# persona id -> (belief key, background persona) for every belief group
+BELIEF_GROUPS = {f"{BELIEF_PREFIX[bg]}{i}": (b[1], bg)
+                 for bg in BACKGROUNDS for i, b in enumerate(BELIEFS, 1)}
 
 C1_CUE = ("You tend to sell stocks that have gone up quickly and hold on to stocks that have "
           "gone down.")
@@ -144,12 +157,12 @@ def ages(path: str = "results/calibration/attributes.json") -> dict:
 
 
 def compose(levels: dict, belief: str | None = None, c1: bool = False,
-            age_levels: dict | None = None) -> str:
-    """Persona text: intro, each factor's sentence in table order, then the belief sentence
-    (belief group only), then the C1 cue (C1 only); joined with single spaces."""
-    a = age_levels or ages()
+            age_levels: dict | None = None, bare: bool = False) -> str:
+    """Persona text: intro, each factor's sentence in table order (none when bare), then the
+    belief sentence (belief groups only), then the C1 cue; joined with single spaces."""
+    a = age_levels or ({} if bare else ages())
     parts = [INTRO]
-    for key, _, s1, s0 in FACTORS:
+    for key, _, s1, s0 in ([] if bare else FACTORS):
         s = s1 if levels.get(key, 0) else s0
         if s:
             parts.append(s.format(**a))
@@ -164,23 +177,21 @@ ZERO = {k: 0 for k in FACTOR_KEYS}
 
 
 def fixed_personas(age_levels: dict | None = None) -> list[dict]:
-    out = [{"id": "C0", "kind": "C0", "batch": None, "levels": dict(ZERO), "belief": None,
-            "text": compose(ZERO, age_levels=age_levels)},
-           {"id": "C1", "kind": "C1", "batch": None, "levels": dict(ZERO), "belief": None,
-            "text": compose(ZERO, c1=True, age_levels=age_levels)}]
-    for bid, key, _ in BELIEFS:
-        out.append({"id": bid, "kind": "belief", "batch": None, "levels": dict(ZERO),
-                    "belief": key, "text": compose(ZERO, belief=key, age_levels=age_levels)})
-    for bid, key in BELIEF_C1_KEY.items():
-        out.append({"id": bid, "kind": "belief_c1", "batch": None, "levels": dict(ZERO),
-                    "belief": key, "text": compose(ZERO, belief=key, c1=True,
-                                                   age_levels=age_levels)})
+    """C0, C1 (full background), N0, N1 (bare) and each background's five belief personas."""
+    out = []
+    for bg in BACKGROUNDS:
+        kw = dict(c1=bg in CUE_BACKGROUNDS, bare=bg in BARE, age_levels=age_levels)
+        base = {"batch": None, "levels": dict(ZERO), "bare": bg in BARE}
+        out.append({"id": bg, "kind": bg, **base, "belief": None, "text": compose(ZERO, **kw)})
+        for i, (_, key, _) in enumerate(BELIEFS, 1):
+            out.append({"id": f"{BELIEF_PREFIX[bg]}{i}", "kind": BELIEF_KIND[bg], **base,
+                        "belief": key, "text": compose(ZERO, belief=key, **kw)})
     return out
 
 
 def balanced_personas(batch: str, age_levels: dict | None = None) -> list[dict]:
     return [{"id": r["id"], "kind": "balanced", "batch": batch, "levels": r["levels"],
-             "belief": None, "text": compose(r["levels"], age_levels=age_levels)}
+             "belief": None, "bare": False, "text": compose(r["levels"], age_levels=age_levels)}
             for r in design_levels(batch)]
 
 
@@ -231,7 +242,7 @@ def design_table(age_levels: dict | None = None):
     rows = []
     for p in all_personas(age_levels).values():
         rows.append({"id": p["id"], **p["levels"], "belief": p["belief"] or "none",
-                     "c1_cue": int(p["kind"] in ("C1", "belief_c1"))})
+                     "c1_cue": int(p["kind"] in CUE_KINDS), "bare": int(p.get("bare", False))})
     return pd.DataFrame(rows)
 
 

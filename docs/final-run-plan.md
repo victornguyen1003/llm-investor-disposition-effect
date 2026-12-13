@@ -427,6 +427,29 @@ BC1-BC5 vs C1; Odean, arms pooled), at least one is inconclusive (95% path-boots
 0 and is not inside ±0.03). The main tables stay on paths 0-9; `analyze-final` adds
 `fixed_20_paths_{cells,manipulation_check,beliefs}.csv`, pooled over paths 0-19.
 
+### 5.4c Amendment: bare backgrounds N0 and N1 (Victor, 2026-12-13)
+
+C0 is not a neutral baseline: it is A00, the persona with all 19 factors at level 0, and several
+of its level-0 sentences move DE in Batch A. A second, bare set of fixed personas is added:
+
+| id | text |
+|---|---|
+| N0 | the role sentence only: "You are an individual investor in Taiwan." |
+| N1 | N0 + the C1 cue |
+| NL1-NL5 | N0 + one belief sentence |
+| NC1-NC5 | N1 + one belief sentence |
+
+N0 is the reference for "the model alone"; N1 − N0 is the manipulation check on the bare
+background. C0, C1, BL1-BL5 and BC1-BC5 keep their ids, texts and data, and are reported as the
+full-background set (C0 = A00), so each belief and the cue are measured on two backgrounds. The
+balanced design and every factor result are unaffected (they do not use C0 as reference).
+
+Runs: one `<stage>_bare` stage per stage that runs the fixed personas, with the same arms,
+regime and paths: A_bare (paths 0-9), A_paths10_19_bare (paths 10-19, so 20 paths in all as for
+the full set), rep1_bare, goals_bare, and the four regimes; 1,320 runs, $2.7 typical, $7.1 worst
+case. `analyze-final` merges each into its stage's dataset. Batch B needs no bare stage (N0 and
+N1 there would repeat the Batch A prompts and paths). Sol is out until Victor revises it.
+
 ### 5.5 Balanced design (64-run fractional factorial, resolution IV)
 
 The design is deterministic: no random draws are involved, so the code always produces the

@@ -6,7 +6,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from llm_investors.agents.personas import BELIEF_GROUPS, FACTOR_KEYS, WORDING_PAIRS
+from llm_investors.agents.personas import (BACKGROUNDS, BELIEF_GROUPS, BELIEF_KIND, FACTOR_KEYS,
+                                           WORDING_PAIRS)
 
 from . import stats as S
 
@@ -64,10 +65,10 @@ def _arm_mask(cc, arm):
     return cc["arm"].notna() if arm == "all" else cc["arm"] == arm
 
 
-GROUPS = {"C0": lambda c: c["kind"] == "C0", "C1": lambda c: c["kind"] == "C1",
-          "balanced": lambda c: c["kind"] == "balanced",
-          "belief group (C0)": lambda c: c["kind"] == "belief",
-          "belief group (C1)": lambda c: c["kind"] == "belief_c1"}
+GROUPS = {"balanced": lambda c: c["kind"] == "balanced",
+          **{bg: (lambda b: lambda c: c["kind"] == b)(bg) for bg in BACKGROUNDS},
+          **{f"belief group ({bg})": (lambda k: lambda c: c["kind"] == k)(k)
+             for bg, k in BELIEF_KIND.items()}}
 
 
 def cells(cc, boot) -> pd.DataFrame:
@@ -199,7 +200,7 @@ def beliefs(cc, boot) -> pd.DataFrame:
     """Both belief groups: BL1-BL5 vs C0 and BC1-BC5 vs C1. Holm within each background,
     arm and counting method (5 beliefs)."""
     parts = [versus_c0(cc, boot, [p for p, (_, b) in BELIEF_GROUPS.items() if b == bg], bg)
-             for bg in ("C0", "C1")]
+             for bg in BACKGROUNDS]
     parts = [x for x in parts if not x.empty]
     if not parts:
         return pd.DataFrame()
@@ -212,10 +213,12 @@ def beliefs(cc, boot) -> pd.DataFrame:
 
 
 def manipulation(cc, boot) -> pd.DataFrame:
-    """RQ1.6: DE(C1) - DE(C0), paired over paths."""
-    t = versus_c0(cc, boot, ["C1"])
+    """RQ1.6: DE(C1) - DE(C0) and DE(N1) - DE(N0), paired over paths."""
+    parts = [versus_c0(cc, boot, [c], ref) for c, ref in (("C1", "C0"), ("N1", "N0"))]
+    parts = [x for x in parts if not x.empty]
+    t = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
     if not t.empty:
-        t["C1_above_C0"] = t["dDE"] > 0
+        t["cue_above_background"] = t["dDE"] > 0
     return t
 
 

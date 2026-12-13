@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import random
 
+from llm_investors.agents.personas import CUE_KINDS
+
 SELL_GAIN_BASE = 0.22
 SELL_LOSS = 0.12
 EFFECTS = {"realization_utility": 0.15, "mental_accounting": 0.10, "professional": -0.12}
@@ -29,7 +31,7 @@ REASONS = [
 def sell_gain_prob(persona: dict) -> float:
     p = SELL_GAIN_BASE + sum(v * persona["levels"].get(k, 0) for k, v in EFFECTS.items())
     p += BELIEF_EFFECTS.get(persona.get("belief") or "", 0.0)
-    p += C1_EFFECT * (persona["kind"] in ("C1", "belief_c1"))      # the cue is in both texts
+    p += C1_EFFECT * (persona["kind"] in CUE_KINDS)                 # the cue is in these texts
     return min(0.95, max(0.02, p))
 
 

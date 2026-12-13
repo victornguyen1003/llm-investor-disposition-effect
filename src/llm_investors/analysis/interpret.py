@@ -83,11 +83,13 @@ def _rq1(out, A, tests):
     if c is not None:
         c = c[(c["dataset"] == A) & (c["method"] == ODEAN) & (c["arm"] == "all")].set_index("group")
         b = tests.get("benchmark_barber_2007_individuals") or {}
-        if "C0" in c.index:
-            r = c.loc["C0"]
-            L.append(f"- **The model with the plain persona (C0)**: DE {_f(r['DE'])} "
-                     f"{_ci(r['DE_lo'], r['DE_hi'])}, {_side(r['DE_lo'], r['DE_hi'])}. "
-                     f"PGR {_p(r['PGR'])}, PLR {_p(r['PLR'])}. (`cells.csv`, arms pooled)")
+        for g, lab in (("N0", "The model with only the role sentence (N0, bare)"),
+                       ("C0", "The all-level-0 persona (C0 = A00, full background)")):
+            if g in c.index:
+                r = c.loc[g]
+                L.append(f"- **{lab}**: DE {_f(r['DE'])} {_ci(r['DE_lo'], r['DE_hi'])}, "
+                         f"{_side(r['DE_lo'], r['DE_hi'])}. PGR {_p(r['PGR'])}, PLR "
+                         f"{_p(r['PLR'])}. (`cells.csv`, arms pooled, paths 0-9)")
         if "balanced" in c.index:
             r = c.loc["balanced"]
             ref = f"; Barber et al. (2007) individuals: {_p(b['ratio'])}" if b else ""
@@ -153,15 +155,15 @@ def _manip(out, A):
         t = t[(t["method"] == ODEAN) & (t["arm"] == "all")]
         if ds_filter:
             t = t[t["dataset"] == ds_filter]
-        if not t.empty:
-            r = t.iloc[0]
-            v = "passes" if r["dDE_lo"] > 0 else "does not pass"
-            rows.append(f"{lab}: {_f(r['dDE'])} {_ci(r['dDE_lo'], r['dDE_hi'])}, {v}")
+        for r in t.itertuples():
+            v = "passes" if r.dDE_lo > 0 else "does not pass"
+            rows.append(f"{r.persona} − {r.background}, {lab}: {_f(r.dDE)} "
+                        f"{_ci(r.dDE_lo, r.dDE_hi)}, {v}")
     if not rows:
         return None
-    return ("- **Manipulation check (C1 − C0)**, C1 = C0 plus a sentence describing the "
-            f"behaviour: {'; '.join(rows)} (passes = CI above 0). "
-            "(`manipulation_check.csv`, `fixed_20_paths_manipulation_check.csv`)")
+    return ("- **Manipulation check**: the cue sentence describing the behaviour, added to the "
+            f"bare (N1 − N0) and full (C1 − C0) backgrounds: {'; '.join(rows)} (passes = CI "
+            "above 0). (`manipulation_check.csv`, `fixed_20_paths_manipulation_check.csv`)")
 
 
 def _beliefs(out, A):
@@ -175,9 +177,9 @@ def _beliefs(out, A):
         t = t[t["dataset"] == A]
     if t.empty:
         return []
-    L = [f"**Belief sentences** added to C0 (BL1-BL5) and to C1 (BC1-BC5), arms pooled "
-         f"(`{src}`):", ""]
-    for bg in ("C0", "C1"):
+    L = [f"**Belief sentences** added to each background, arms pooled (`{src}`): bare N0 "
+         "(NL1-NL5), bare N1 (NC1-NC5), full C0 (BL1-BL5), full C1 (BC1-BC5).", ""]
+    for bg in ("N0", "N1", "C0", "C1"):
         g = t[t["background"] == bg]
         if g.empty:
             continue
@@ -186,16 +188,18 @@ def _beliefs(out, A):
     both = t.pivot_table(index="belief", columns="background", values="dDE")
     lo = t.pivot_table(index="belief", columns="background", values="dDE_lo")
     hi = t.pivot_table(index="belief", columns="background", values="dDE_hi")
-    if {"C0", "C1"} <= set(both.columns):
-        same = [b for b in both.index if (lo.loc[b, "C0"] > 0 and lo.loc[b, "C1"] > 0)
-                or (hi.loc[b, "C0"] < 0 and hi.loc[b, "C1"] < 0)]
-        diff = [b for b in both.index if np.sign(both.loc[b, "C0"]) != np.sign(both.loc[b, "C1"])
-                and (lo.loc[b, "C0"] > 0 or hi.loc[b, "C0"] < 0
-                     or lo.loc[b, "C1"] > 0 or hi.loc[b, "C1"] < 0)]
-        L.append(f"- Same direction, CI excluding 0 on both backgrounds: {_names(same)}. "
-                 f"Opposite signs on the two backgrounds, with at least one CI excluding 0: "
-                 f"{_names(diff)}. A belief's effect depends on the rest of the persona when "
-                 "it appears in the second list.")
+    pos = lambda b, g: lo.loc[b, g] > 0  # noqa: E731
+    neg = lambda b, g: hi.loc[b, g] < 0  # noqa: E731
+    bgs = [g for g in ("N0", "N1", "C0", "C1") if g in both.columns]
+    if len(bgs) >= 2:
+        same = [b for b in both.index if all(pos(b, g) for g in bgs)
+                or all(neg(b, g) for g in bgs)]
+        diff = [b for b in both.index if any(pos(b, g) for g in bgs)
+                and any(neg(b, g) for g in bgs)]
+        L.append(f"- Same direction with the CI excluding 0 on all {len(bgs)} backgrounds "
+                 f"({', '.join(bgs)}): {_names(same)}. Excluding 0 in opposite directions on "
+                 f"two backgrounds: {_names(diff)}. A belief in the second list moves DE one "
+                 "way or the other depending on the rest of the persona.")
     return L
 
 

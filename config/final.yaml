@@ -140,12 +140,86 @@ stages:
     model: gpt-6.2-sol
     budget_group: final_sol
 
+  # Bare backgrounds (plan §5.4c, Victor 2026-12-13): N0 = role sentence only, N1 = N0 + cue,
+  # NL1-NL5 / NC1-NC5 = N0 / N1 + one belief. Each `<stage>_bare` has the same arms, regime and
+  # paths as <stage> and is merged into it by analyze-final. `run-final --stage bare` runs all.
+  A_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [0, 9]
+    suffix: bare
+    budget_group: final_A
+  A_paths10_19_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [10, 19]
+    suffix: paths10_19_bare
+    budget_group: final_A
+  rep1_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    replicate: 1
+    suffix: bare
+    budget_group: final_replicate
+  goals_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [reflect_performance, reflect_persona]
+    regime: base
+    paths: [0, 9]
+    goals: true
+    suffix: bare
+    budget_group: final_A
+  bull_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: bull
+    paths: [100, 104]
+    suffix: bare
+    budget_group: final_regimes
+  bear_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: bear
+    paths: [200, 204]
+    suffix: bare
+    budget_group: final_regimes
+  sideways_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: sideways
+    paths: [300, 304]
+    suffix: bare
+    budget_group: final_regimes
+  high_vol_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: high_vol
+    paths: [400, 404]
+    suffix: bare
+    budget_group: final_regimes
+
 # `run-final --stage regimes` runs these four in order.
 stage_groups:
   regimes: [bull, bear, sideways, high_vol]
+  bare: [A_bare, A_paths10_19_bare, rep1_bare, goals_bare, bull_bare, bear_bare, sideways_bare,
+         high_vol_bare]
 
 # Stage order of the plan (§1, §7), for the app's overview.
-stage_order: [pilot, A, A_paths10_19, rep1, B, goals, bull, bear, sideways, high_vol, sol]
+stage_order: [pilot, A, A_paths10_19, rep1, B, goals, bull, bear, sideways, high_vol, sol,
+              A_bare, A_paths10_19_bare, rep1_bare, goals_bare, bull_bare, bear_bare,
+              sideways_bare, high_vol_bare]
 
 calibration:
   tej_path: data/raw/allcompany_20y.csv

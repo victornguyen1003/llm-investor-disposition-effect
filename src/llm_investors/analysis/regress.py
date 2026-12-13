@@ -22,8 +22,11 @@ BELIEF_KEYS = [BELIEF_KEY[b] for b in BELIEF_IDS]
 CONTROLS = ["ret", "holding_period", "drawdown"]
 BASE_ARMS = ["none", "log", "reflect"]
 # persona kinds in each model; the reference persona of a belief model is its background
-MODEL_KINDS = {"factor": ["balanced"], "belief": ["C0", "belief"],
-               "belief_c1": ["C1", "belief_c1"]}
+from llm_investors.agents.personas import BELIEF_KIND
+
+# one belief model per background (C0, C1, N0, N1), named after its belief kind
+MODEL_KINDS = {"factor": ["balanced"],
+               **{kind: [bg, kind] for bg, kind in BELIEF_KIND.items()}}
 
 SPECS = {
     "S1": "Main: LPM, the three 7.1 arms pooled, SEs clustered by path",

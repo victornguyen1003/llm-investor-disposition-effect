@@ -175,11 +175,19 @@ def page_design():
     st.dataframe(pd.DataFrame([{"id": b, "key": k, "sentence": s} for b, k, s in PZ.BELIEFS]),
                  hide_index=True, width="stretch")
     st.markdown(f"**C1 cue:** {PZ.C1_CUE}")
-    st.subheader("Belief group on the C1 background (BC1-BC5, each C1 + one sentence)")
-    st.dataframe(pd.DataFrame([{"id": b, "key": k, "compared with": "C1"}
-                               for b, k in PZ.BELIEF_C1_KEY.items()]),
-                 hide_index=True, width="stretch")
-    st.caption("Text order (plan §5.4): C0's sentences, the belief sentence, then the C1 cue.")
+    st.subheader("Fixed backgrounds and their belief groups")
+    st.dataframe(pd.DataFrame([{"background": bg, "what it is": PZ.BACKGROUND_LABEL[bg],
+                                "belief personas": f"{PZ.BELIEF_PREFIX[bg]}1-"
+                                                   f"{PZ.BELIEF_PREFIX[bg]}5",
+                                "text": PZ.compose(PZ.ZERO, c1=bg in PZ.CUE_BACKGROUNDS,
+                                                   bare=bg in PZ.BARE,
+                                                   age_levels=ages_or_none() or {
+                                                       "younger_age": "{younger_age}",
+                                                       "older_age": "{older_age}"})}
+                               for bg in PZ.BACKGROUNDS]), hide_index=True, width="stretch")
+    st.caption("Text order (plan §5.4): the background's sentences, the belief sentence, then "
+               "the C1 cue. N0 is the neutral reference (role sentence only, plan §5.4c); C0 "
+               "is the all-level-0 persona A00.")
     st.subheader("Memory arms and reflection goals")
     st.dataframe(pd.DataFrame([{"arm": a_, "reflection goal instruction":
                                 PR.GOAL_INSTRUCTIONS.get(a_, "— (no reflection)")}
@@ -526,7 +534,7 @@ def page_rq1():
     st.title("Results: RQ1 Reproducibility")
     results_banner()
     method, arm = method_arm_filter("1")
-    st.subheader("Cells: C0, C1, pooled balanced personas")
+    st.subheader("Cells: N0, N1 (bare), C0, C1 (full), pooled balanced personas, belief groups")
     show_table(RES / "cells.csv", fsel(method, arm))
     show_fig(RES / "figures" / "cells_by_arm.png")
     t = RES / "tests.json"
@@ -543,11 +551,16 @@ def page_rq1():
     st.subheader("Wording test: original vs feelings-only")
     show_table(RES / "wording_test.csv", fsel(method, arm))
     show_fig(RES / "figures" / "wording_pairs.png")
-    st.subheader("Belief groups: BL1-BL5 vs C0 and BC1-BC5 vs C1")
+    st.subheader("Belief groups vs their background (NL vs N0, NC vs N1, BL vs C0, BC vs C1)")
     show_table(RES / "beliefs.csv", fsel(method, arm))
-    show_fig(RES / "figures" / "beliefs_vs_c0.png")
-    show_fig(RES / "figures" / "beliefs_vs_c1.png")
-    st.subheader("Manipulation check: DE(C1) > DE(C0)")
+    for bg in PZ.BACKGROUNDS:
+        show_fig(RES / "figures" / f"beliefs_vs_{bg.lower()}.png")
+    st.subheader("Fixed personas on 20 paths (paths 0-19)")
+    show_table(RES / "fixed_20_paths_beliefs.csv", fsel(method, arm),
+               what="the paths 10-19 extensions")
+    show_table(RES / "fixed_20_paths_manipulation_check.csv", fsel(method, arm),
+               what="the paths 10-19 extensions")
+    st.subheader("Manipulation check: DE(N1) > DE(N0) and DE(C1) > DE(C0)")
     show_table(RES / "manipulation_check.csv", fsel(method, arm))
     with st.expander("Robustness: 13 specifications (appendix)"):
         show_table(RES / "robustness_summary.csv")
@@ -665,8 +678,8 @@ def page_guide():
     st.metric("predicted DE (Batch A main-effects model)", f"{pred:.3f}",
               f"95% CI [{pred - 1.96 * se:.3f}, {pred + 1.96 * se:.3f}]", delta_color="off")
     source(mp)
-    st.caption("Beliefs are not added to the prediction: they were tested only on the C0 and "
-               "C1 backgrounds. Their measured ΔDE vs each background:")
+    st.caption("Beliefs are not added to the prediction: they were tested only on the fixed "
+               "backgrounds (N0, N1, C0, C1). Their measured ΔDE vs each background:")
     show_table(RES / "beliefs.csv", lambda d: d[(d["method"] == method) & (d["arm"] == "none")])
 
 
