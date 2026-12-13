@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-13T14:43:10+00:00",
+  "written": "2026-12-13T15:18:40+00:00",
   "datasets": {
     "A": "final_gpt-6-luna_A",
     "rep1": "final_gpt-6-luna_A_rep1",
@@ -16,6 +16,9 @@
     ],
     "rep1": [
       "final_gpt-6-luna_A_rep1_bare"
+    ],
+    "goals": [
+      "final_gpt-6-luna_A_goals_bare"
     ]
   },
   "benchmark_barber_2007_individuals": {
