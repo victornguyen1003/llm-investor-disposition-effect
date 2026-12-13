@@ -173,6 +173,17 @@ plan order. Each stage runs under its own budget-group limit, the chain commits 
 (no push), stops at the first non-zero exit and notifies the phone. Sol (7.6) is not included:
 its price and tier are still an open question, and the runner refuses a paid model without prices.
 
+## Sol (7.6) price and limit (2026-12-13)
+
+Victor sent the OpenAI pricing page. gpt-6.2-sol on the Standard tier, short context: input $2.00,
+cached input $0.10, output $10.00 per 1M tokens. Sol does not support Flex (Batch/Flex tab of the same page), so it runs
+on the standard tier. Projection: 110 runs, $8.30 typical, $22.16 worst case
+(`results/projections/stages.json`), so the final_sol limit went from $11 to $23 under Victor's
+rule that each limit covers its worst case. Total worst case remains under the $50 cap (about $47.7
+with $9.88 spent when set). `scripts/overnight_sol.sh` runs Sol after the regimes, only if every
+earlier stage ended with exit 0. The same page lists gpt-6-luna's Flex cached input at $0.005; the config keeps the
+conservative $0.05, so recorded Luna spend slightly overstates the true cost.
+
 ## Open questions
 
 1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so

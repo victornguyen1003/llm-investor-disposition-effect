@@ -23,8 +23,9 @@ llm:
   # cached_input is set to the full input price (conservative) until the cached rate is known.
   prices:
     gpt-6-luna: {input: 0.05, cached_input: 0.05, output: 0.25}
-    # gpt-6.2-sol: confirm price and tier before G3 (plan §7.6). Flex was rejected for it in
-    # prototype 2 testing, so it is set to the standard tier.
+    # Standard tier, short context (OpenAI pricing page, screenshot from Victor 2026-12-13).
+    # Sol does not support Flex (same page), so it runs on the standard tier.
+    gpt-6.2-sol: {input: 2.00, cached_input: 0.10, output: 10.00}
   service_tiers:
     gpt-6-luna: flex
     gpt-6.2-sol: default
@@ -39,7 +40,8 @@ budget:
     final_replicate: 4        # worst case 3.89
     final_B: 4                # worst case 3.37
     final_regimes: 8          # worst case 7.81 (four regimes)
-    final_sol: 11             # Sol price not confirmed yet: the remainder of the cap
+    final_sol: 23             # worst case 22.16 with the standard-tier price (2026-12-13); the
+                              # $50 cap still bounds the total (spent ~$12 when set)
 
 market:
   market_seed: 20261211       # path k uses the RNG seed market_seed + k

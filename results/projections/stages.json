@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-12T14:20:26+00:00",
+  "written": "2026-12-13T01:37:37+00:00",
   "est_output_tokens": 375,
   "stage_limits": {
     "pilot": 1,
@@ -7,7 +7,7 @@
     "final_replicate": 4,
     "final_B": 4,
     "final_regimes": 8,
-    "final_sol": 11
+    "final_sol": 23
   },
   "cap_usd": 50.0,
   "stages": {
@@ -225,15 +225,22 @@
       "stage": "sol",
       "model": "gpt-6.2-sol",
       "runs": 110,
-      "calls": 1690,
-      "calls_per_run": 15.363636363636363,
-      "input_tokens": 1001925.0,
-      "mean_input_tokens": 592.8550295857988,
+      "calls": 1680,
+      "calls_per_run": 15.272727272727273,
+      "input_tokens": 1001475.0,
+      "mean_input_tokens": 596.1160714285714,
       "typical_output_tokens": 375,
       "max_output_tokens": 1200,
-      "prices": null,
+      "prices": {
+        "input": 2.0,
+        "cached_input": 0.1,
+        "output": 10.0
+      },
+      "typical_usd": 8.30295,
+      "upper_usd": 22.16295,
+      "per_run_typical_usd": 0.07548136363636362,
       "budget_group": "final_sol",
-      "note": "placeholder personas A00-A09 (the real 10 come from the Batch A model)"
+      "note": null
     }
   },
   "budget_groups": {
@@ -283,12 +290,12 @@
       "limit_usd": 8
     },
     "final_sol": {
-      "typical_usd": 0.0,
-      "upper_usd": 0.0,
+      "typical_usd": 8.30295,
+      "upper_usd": 22.16295,
       "stages": [
         "sol"
       ],
-      "limit_usd": 11
+      "limit_usd": 23
     }
   }
 }
