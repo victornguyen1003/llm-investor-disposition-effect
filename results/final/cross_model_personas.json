@@ -39,5 +39,5 @@
   },
   "rule": "5 highest and 5 lowest predicted DE (Odean, none arm) from the Batch A main-effects model (plan §7.6)",
   "source": "controllability_model.json",
-  "written": "2026-12-13T15:18:41+00:00"
+  "written": "2026-12-13T15:30:25+00:00"
 }
