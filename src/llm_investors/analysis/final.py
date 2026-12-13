@@ -693,9 +693,10 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
                    ignore_index=True) if dss else pd.DataFrame()
     save(kw, out / "keyword_counts.csv")
     write_json_atomic(out / "tests.json", tests)
-    from . import figures, summary
+    from . import figures, interpret, summary
     figures.make_all(out, combined, tests, dss)
     summary.write(out, dummy)
+    interpret.write(out, dummy)
     print(f"-> {out}")
     return tests
 
