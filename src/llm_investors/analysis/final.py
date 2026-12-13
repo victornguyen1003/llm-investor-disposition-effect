@@ -715,6 +715,9 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
     figures.make_all(out, combined, tests, dss)
     summary.write(out, dummy)
     interpret.write(out, dummy)
+    if not dummy:            # Phase 5 documents (plan §10), refreshed with the results
+        from . import handoff
+        handoff.run()
     print(f"-> {out}")
     return tests
 
