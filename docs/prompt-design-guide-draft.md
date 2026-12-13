@@ -1,6 +1,6 @@
 # Prompt design guide (draft)
 
-> Generated 2026-12-13T11:11:55+00:00 by `handoff-docs` from `results/final/`. A draft for the team to edit; rerunning `handoff-docs` overwrites it. Every number names its source file.
+> Generated 2026-12-13T12:25:48+00:00 by `handoff-docs` from `results/final/`. A draft for the team to edit; rerunning `handoff-docs` overwrites it. Every number names its source file.
 
 ## How to read the numbers
 
@@ -80,7 +80,7 @@ Change in DE of the 64 balanced personas when the agent gets each kind of memory
 
 - **Same prompts, new samples** (replicate): per-persona DE agrees with ICC(2,1) 0.96 (threshold 0.75). (`replicate_icc.json`)
 - **New combinations of sentences** (Batch B): 15 of 19 factor effects have the same sign; correlation 0.93. Significant in both batches: `loss_sensitivity`, `mental_accounting`, `regret_aversion`, `realization_utility`, `financial_literacy`, `professional`, `region`. (`tests.json` → rq2_a_vs_b)
-- **Other market conditions**: correlation of the 19 factor effects with the base market: bull 0.94; bear 0.97; sideways 0.99. (`regimes_vs_base.csv`)
+- **Other market conditions**: correlation of the 19 factor effects with the base market: bull 0.94; bear 0.97; sideways 0.99; high_vol 0.96. (`regimes_vs_base.csv`)
 - The full record of each effect in every stage is in `stability_scorecard.csv`.
 
 ## 7. Predicting the DE of a new persona
