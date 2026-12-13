@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-13T14:23:37+00:00",
+  "written": "2026-12-13T14:43:10+00:00",
   "datasets": {
     "A": "final_gpt-6-luna_A",
     "rep1": "final_gpt-6-luna_A_rep1",
@@ -13,6 +13,9 @@
   "merged_bare_datasets": {
     "A": [
       "final_gpt-6-luna_A_bare"
+    ],
+    "rep1": [
+      "final_gpt-6-luna_A_rep1_bare"
     ]
   },
   "benchmark_barber_2007_individuals": {
@@ -450,8 +453,14 @@
       "agree": 5,
       "of": 5
     },
-    "beliefs_N0": null,
-    "beliefs_N1": null
+    "beliefs_N0": {
+      "agree": 4,
+      "of": 4
+    },
+    "beliefs_N1": {
+      "agree": 4,
+      "of": 5
+    }
   },
   "fixed_20_paths": {
     "dataset": "final_gpt-6-luna_A+final_gpt-6-luna_A_paths10_19",

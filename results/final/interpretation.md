@@ -1,6 +1,6 @@
 # Interpretation of the current results
 
-Generated 2026-12-13T14:24:06+00:00 by `analyze-final` from the files in `results/final/`, by fixed rules (`analysis/interpret.py`). It is rewritten after every stage, so it covers only the stages run so far. Numbers are Odean counting (sale months) unless stated; brackets are 95% CIs; "Holm-significant" means Holm-adjusted p < 0.05. It describes what the numbers show, not why.
+Generated 2026-12-13T14:43:38+00:00 by `analyze-final` from the files in `results/final/`, by fixed rules (`analysis/interpret.py`). It is rewritten after every stage, so it covers only the stages run so far. Numbers are Odean counting (sale months) unless stated; brackets are 95% CIs; "Holm-significant" means Holm-adjusted p < 0.05. It describes what the numbers show, not why.
 
 Stages included: A (`final_gpt-6-luna_A`), rep1 (`final_gpt-6-luna_A_rep1`), B (`final_gpt-6-luna_B`), goals (`final_gpt-6-luna_A_goals`), bull (`final_gpt-6-luna_A_bull`), bear (`final_gpt-6-luna_A_bear`), sideways (`final_gpt-6-luna_A_sideways`), high_vol (`final_gpt-6-luna_A_high_vol`).
 
@@ -33,7 +33,7 @@ Stages included: A (`final_gpt-6-luna_A`), rep1 (`final_gpt-6-luna_A_rep1`), B (
 
 ## RQ2: are the effects stable?
 
-- **Replicate** (same prompts and paths, new samples): ICC(2,1) 0.96 [0.87, 0.96] against the 0.75 threshold: passes. Factor signs agree 17 of 19. (`replicate_icc.json`, `tests.json`)
+- **Replicate** (same prompts and paths, new samples): ICC(2,1) 0.97 [0.90, 0.96] against the 0.75 threshold: passes. Factor signs agree 17 of 19. (`replicate_icc.json`, `tests.json`)
 - **Batch A vs Batch B** (64 new factor combinations, none arm): factor ΔDE signs agree 15 of 19; Pearson 0.93, Lin's CCC 0.90. Holm-significant in both batches: `loss_sensitivity`, `mental_accounting`, `regret_aversion`, `realization_utility`, `financial_literacy`, `professional`, `region`. (`tests.json` → rq2_a_vs_b)
 - **Market regimes**, balanced personas, none arm: base +0.41 [+0.37, +0.45]; bull +0.41 [+0.36, +0.48]; bear +0.37 [+0.33, +0.42]; sideways +0.39 [+0.35, +0.43]; high_vol +0.41 [+0.34, +0.45]. (`regimes_cells.csv`)
 - **Memory arms** vs no memory, balanced personas: log +0.07 [+0.04, +0.09]; reflect -0.14 [-0.19, -0.11]; reflect_performance -0.17 [-0.21, -0.14]; reflect_persona -0.14 [-0.18, -0.11]. (`memory_arms.csv`)
