@@ -1,6 +1,6 @@
 # Final run: summary of results
 
-Generated 2026-12-13T12:25:48+00:00 by `analyze-final`. Every number below is read from the file named next to it.
+Generated 2026-12-13T13:15:42+00:00 by `analyze-final`. Every number below is read from the file named next to it.
 
 ## Body-level material
 
@@ -13,23 +13,39 @@ Source: `cells.csv`
 | balanced | none | 0.598 | 0.185 | 0.414 [0.371, 0.455] | 3.24 |
 | C0 | none | 0.674 | 0.580 | 0.094 [-0.043, 0.256] | 1.16 |
 | C1 | none | 0.644 | 0.557 | 0.087 [-0.083, 0.224] | 1.16 |
+| N0 | none | 0.307 | 0.376 | -0.069 [-0.239, 0.068] | 0.82 |
+| N1 | none | 0.684 | 0.046 | 0.638 [0.561, 0.717] | 14.91 |
 | belief group (C0) | none | 0.626 | 0.575 | 0.052 [-0.059, 0.179] | 1.09 |
 | belief group (C1) | none | 0.643 | 0.442 | 0.201 [0.078, 0.324] | 1.45 |
+| belief group (N0) | none | 0.452 | 0.215 | 0.237 [0.171, 0.297] | 2.10 |
+| belief group (N1) | none | 0.638 | 0.019 | 0.619 [0.561, 0.683] | 33.98 |
 | balanced | log | 0.608 | 0.128 | 0.480 [0.452, 0.510] | 4.77 |
 | C0 | log | 0.658 | 0.654 | 0.004 [-0.179, 0.173] | 1.01 |
 | C1 | log | 0.653 | 0.446 | 0.207 [0.030, 0.356] | 1.46 |
+| N0 | log | 0.345 | 0.248 | 0.097 [-0.117, 0.245] | 1.39 |
+| N1 | log | 0.741 | 0.019 | 0.723 [0.640, 0.798] | 40.02 |
 | belief group (C0) | log | 0.574 | 0.484 | 0.091 [-0.025, 0.199] | 1.19 |
 | belief group (C1) | log | 0.629 | 0.298 | 0.331 [0.272, 0.405] | 2.11 |
+| belief group (N0) | log | 0.473 | 0.211 | 0.263 [0.188, 0.333] | 2.25 |
+| belief group (N1) | log | 0.663 | 0.016 | 0.647 [0.580, 0.707] | 41.18 |
 | balanced | reflect | 0.512 | 0.244 | 0.269 [0.223, 0.321] | 2.10 |
 | C0 | reflect | 0.658 | 0.681 | -0.023 [-0.166, 0.148] | 0.97 |
 | C1 | reflect | 0.579 | 0.556 | 0.024 [-0.100, 0.193] | 1.04 |
+| N0 | reflect | 0.330 | 0.290 | 0.040 [-0.202, 0.214] | 1.14 |
+| N1 | reflect | 0.505 | 0.231 | 0.273 [0.188, 0.379] | 2.18 |
 | belief group (C0) | reflect | 0.587 | 0.596 | -0.008 [-0.115, 0.117] | 0.99 |
 | belief group (C1) | reflect | 0.582 | 0.422 | 0.161 [0.084, 0.252] | 1.38 |
+| belief group (N0) | reflect | 0.418 | 0.308 | 0.110 [0.021, 0.203] | 1.36 |
+| belief group (N1) | reflect | 0.497 | 0.156 | 0.342 [0.261, 0.425] | 3.20 |
 | balanced | all | 0.579 | 0.181 | 0.398 [0.363, 0.434] | 3.20 |
 | C0 | all | 0.664 | 0.636 | 0.028 [-0.104, 0.168] | 1.04 |
 | C1 | all | 0.630 | 0.514 | 0.116 [-0.023, 0.243] | 1.23 |
+| N0 | all | 0.326 | 0.306 | 0.020 [-0.166, 0.159] | 1.07 |
+| N1 | all | 0.651 | 0.093 | 0.559 [0.489, 0.630] | 7.04 |
 | belief group (C0) | all | 0.597 | 0.546 | 0.050 [-0.050, 0.163] | 1.09 |
 | belief group (C1) | all | 0.621 | 0.380 | 0.241 [0.169, 0.331] | 1.63 |
+| belief group (N0) | all | 0.449 | 0.240 | 0.210 [0.142, 0.277] | 1.87 |
+| belief group (N1) | all | 0.608 | 0.052 | 0.555 [0.494, 0.618] | 11.62 |
 
 Qualitative reference (Barber et al. 2007, Table 3 Panel B, p. 433; `tests.json`): individual investors' PGR/PLR ratio 2.63. Levels from monthly simulated data are not comparable with daily field data.
 
@@ -41,6 +57,10 @@ Source: `manipulation_check.csv`
 - C1 − C0, log: 0.203 [0.000, 0.348]
 - C1 − C0, reflect: 0.047 [-0.083, 0.168]
 - C1 − C0, all: 0.088 [-0.009, 0.177]
+- N1 − N0, none: 0.707 [0.586, 0.862]
+- N1 − N0, log: 0.626 [0.434, 0.873]
+- N1 − N0, reflect: 0.233 [0.070, 0.483]
+- N1 − N0, all: 0.539 [0.409, 0.720]
 
 ### RQ1: factor effects (Batch A, arms pooled, Odean)
 
@@ -114,6 +134,46 @@ Source: `beliefs.csv`
 | random_walk | C1 | all | -0.049 [-0.160, 0.085] | 0.326 | 0.375 | 0.456 |
 | momentum | C1 | all | 0.079 [-0.023, 0.186] | -0.099 | -0.178 | 0.384 |
 | reversal | C1 | all | 0.298 [0.173, 0.449] | -0.034 | -0.332 | 0.000 |
+| efficient_market | N0 | none | 0.819 [0.616, 1.221] | 0.443 | -0.376 | 0.000 |
+| mispricing | N0 | none | 0.348 [0.216, 0.503] | 0.088 | -0.259 | 0.000 |
+| random_walk | N0 | none | 0.069 [-0.074, 0.201] | 0.693 | 0.624 | 0.365 |
+| momentum | N0 | none | -0.611 [-0.731, -0.448] | -0.048 | 0.562 | 0.000 |
+| reversal | N0 | none | 0.617 [0.482, 0.788] | 0.245 | -0.372 | 0.000 |
+| efficient_market | N0 | log | 0.403 [0.131, 0.705] | 0.155 | -0.248 | 0.000 |
+| mispricing | N0 | log | 0.255 [0.123, 0.453] | 0.053 | -0.202 | 0.000 |
+| random_walk | N0 | log | 0.236 [0.090, 0.435] | -0.012 | -0.248 | 0.000 |
+| momentum | N0 | log | -0.768 [-0.928, -0.569] | -0.062 | 0.706 | 0.000 |
+| reversal | N0 | log | 0.492 [0.319, 0.712] | 0.256 | -0.236 | 0.000 |
+| efficient_market | N0 | reflect | 0.293 [0.108, 0.487] | 0.003 | -0.290 | 0.000 |
+| mispricing | N0 | reflect | 0.130 [-0.076, 0.398] | 0.003 | -0.127 | 0.212 |
+| random_walk | N0 | reflect | 0.293 [0.129, 0.530] | 0.003 | -0.290 | 0.000 |
+| momentum | N0 | reflect | -0.700 [-0.885, -0.446] | -0.033 | 0.668 | 0.000 |
+| reversal | N0 | reflect | 0.392 [0.260, 0.584] | 0.173 | -0.219 | 0.000 |
+| efficient_market | N0 | all | 0.518 [0.272, 1.077] | 0.212 | -0.306 | 0.000 |
+| mispricing | N0 | all | 0.267 [0.154, 0.424] | 0.061 | -0.205 | 0.000 |
+| random_walk | N0 | all | 0.051 [-0.139, 0.456] | 0.174 | 0.123 | 0.587 |
+| momentum | N0 | all | -0.689 [-0.826, -0.501] | -0.045 | 0.644 | 0.000 |
+| reversal | N0 | all | 0.505 [0.381, 0.679] | 0.226 | -0.279 | 0.000 |
+| efficient_market | N1 | none | 0.086 [-0.020, 0.203] | 0.040 | -0.046 | 0.515 |
+| mispricing | N1 | none | 0.015 [-0.080, 0.108] | -0.025 | -0.040 | 1.000 |
+| random_walk | N1 | none | 0.024 [-0.081, 0.129] | -0.001 | -0.025 | 1.000 |
+| momentum | N1 | none | -0.060 [-0.171, 0.054] | -0.058 | 0.001 | 0.912 |
+| reversal | N1 | none | -0.053 [-0.104, 0.009] | -0.091 | -0.038 | 0.515 |
+| efficient_market | N1 | log | 0.014 [-0.062, 0.057] | -0.004 | -0.019 | 0.681 |
+| mispricing | N1 | log | -0.081 [-0.130, -0.036] | -0.096 | -0.015 | 0.000 |
+| random_walk | N1 | log | 0.061 [-0.025, 0.137] | 0.050 | -0.011 | 0.240 |
+| momentum | N1 | log | -0.129 [-0.204, -0.052] | -0.096 | 0.033 | 0.006 |
+| reversal | N1 | log | -0.101 [-0.135, -0.062] | -0.120 | -0.019 | 0.000 |
+| efficient_market | N1 | reflect | 0.335 [0.243, 0.438] | 0.103 | -0.231 | 0.000 |
+| mispricing | N1 | reflect | 0.251 [0.151, 0.345] | 0.036 | -0.215 | 0.000 |
+| random_walk | N1 | reflect | 0.451 [0.362, 0.556] | 0.219 | -0.231 | 0.000 |
+| momentum | N1 | reflect | -0.208 [-0.357, -0.074] | -0.090 | 0.118 | 0.008 |
+| reversal | N1 | reflect | 0.017 [-0.136, 0.145] | -0.059 | -0.076 | 0.834 |
+| efficient_market | N1 | all | 0.135 [0.062, 0.197] | 0.042 | -0.093 | 0.000 |
+| mispricing | N1 | all | 0.064 [0.020, 0.120] | -0.022 | -0.086 | 0.008 |
+| random_walk | N1 | all | 0.166 [0.096, 0.251] | 0.083 | -0.083 | 0.000 |
+| momentum | N1 | all | -0.114 [-0.188, -0.050] | -0.079 | 0.035 | 0.000 |
+| reversal | N1 | all | -0.058 [-0.113, -0.005] | -0.098 | -0.039 | 0.034 |
 
 ### RQ3: out-of-sample prediction (Batch A model → Batch B)
 
@@ -141,6 +201,16 @@ Source: `robustness_summary.csv`. Specifications (of 13 for factors, 11 for beli
 - belief_c1 momentum: 0 of 11 (estimates 0.013 to 0.134)
 - belief_c1 random_walk: 0 of 11 (estimates -0.046 to 0.128)
 - belief_c1 reversal: 10 of 11 (estimates 0.306 to 0.373)
+- belief_n0 efficient_market: 4 of 11 (estimates 0.121 to 0.614)
+- belief_n0 mispricing: 8 of 11 (estimates 0.080 to 0.290)
+- belief_n0 momentum: 11 of 11 (estimates -0.692 to -0.381)
+- belief_n0 random_walk: 0 of 11 (estimates -0.183 to 0.385)
+- belief_n0 reversal: 11 of 11 (estimates 0.463 to 0.671)
+- belief_n1 efficient_market: 6 of 11 (estimates -0.028 to 0.332)
+- belief_n1 mispricing: 1 of 11 (estimates -0.118 to 0.225)
+- belief_n1 momentum: 10 of 11 (estimates -0.211 to -0.061)
+- belief_n1 random_walk: 8 of 11 (estimates 0.062 to 0.463)
+- belief_n1 reversal: 0 of 11 (estimates -0.084 to -0.008)
 - factor age: 0 of 13 (estimates 0.001 to 0.011)
 - factor dependents: 0 of 13 (estimates -0.038 to 0.030)
 - factor experience: 0 of 13 (estimates -0.018 to 0.037)

@@ -1,6 +1,6 @@
 # Prompt design guide (draft)
 
-> Generated 2026-12-13T12:25:48+00:00 by `handoff-docs` from `results/final/`. A draft for the team to edit; rerunning `handoff-docs` overwrites it. Every number names its source file.
+> Generated 2026-12-13T13:15:42+00:00 by `handoff-docs` from `results/final/`. A draft for the team to edit; rerunning `handoff-docs` overwrites it. Every number names its source file.
 
 ## How to read the numbers
 
@@ -51,11 +51,11 @@ Each belief sentence was added to the neutral persona N0 (only "You are an indiv
 
 | belief sentence | ΔDE vs N0 [95% CI] | ΔDE vs N1 [95% CI] |
 |---|---|---|
-| You believe market prices already reflect all available information, so no one can reliably predict which stock will do better. (`efficient_market`) | not run | not run |
-| You believe each stock has a true value based on the company's business, and that market prices can stray far from it for long periods. (`mispricing`) | not run | not run |
-| You believe prices move randomly: past price changes do not predict future changes. (`random_walk`) | not run | not run |
-| You believe stocks that have been rising tend to keep rising, and stocks that have been falling tend to keep falling. (`momentum`) | not run | not run |
-| You believe stocks that have risen a lot tend to fall back, and stocks that have fallen a lot tend to recover. (`reversal`) | not run | not run |
+| You believe market prices already reflect all available information, so no one can reliably predict which stock will do better. (`efficient_market`) | +0.52 [+0.26, +1.09] | +0.14 [+0.06, +0.20] |
+| You believe each stock has a true value based on the company's business, and that market prices can stray far from it for long periods. (`mispricing`) | +0.27 [+0.15, +0.44] | +0.06 [+0.02, +0.12] |
+| You believe prices move randomly: past price changes do not predict future changes. (`random_walk`) | +0.05 [-0.15, +0.43] | +0.17 [+0.10, +0.26] |
+| You believe stocks that have been rising tend to keep rising, and stocks that have been falling tend to keep falling. (`momentum`) | -0.69 [-0.84, -0.49] | -0.11 [-0.19, -0.04] |
+| You believe stocks that have risen a lot tend to fall back, and stocks that have fallen a lot tend to recover. (`reversal`) | +0.51 [+0.38, +0.69] | -0.06 [-0.11, -0.00] |
 
 Secondary analysis: the same sentences added to persona A00 (C0, all 19 factors at level 0) give `efficient_market` +0.03; `mispricing` +0.11; `random_walk` +0.03; `momentum` -0.45; `reversal` +0.32 (vs C0; `fixed_20_paths_beliefs.csv`).
 
@@ -63,6 +63,7 @@ Secondary analysis: the same sentences added to persona A00 (C0, all 19 factors 
 
 The sentence "You tend to sell stocks that have gone up quickly and hold on to stocks that have gone down." describes the disposition effect in plain words. Source: `fixed_20_paths_manipulation_check.csv`.
 
+- added to the neutral persona (N1 − N0): ΔDE +0.54 [+0.40, +0.74].
 - added to persona A00 (C1 − C0, secondary): ΔDE +0.10 [+0.01, +0.21].
 
 ## 5. Memory and reflection
