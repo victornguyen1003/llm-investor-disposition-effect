@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-13T12:25:11+00:00",
+  "written": "2026-12-13T13:15:00+00:00",
   "datasets": {
     "A": "final_gpt-6-luna_A",
     "rep1": "final_gpt-6-luna_A_rep1",
@@ -10,7 +10,11 @@
     "sideways": "final_gpt-6-luna_A_sideways",
     "high_vol": "final_gpt-6-luna_A_high_vol"
   },
-  "merged_bare_datasets": {},
+  "merged_bare_datasets": {
+    "A": [
+      "final_gpt-6-luna_A_bare"
+    ]
+  },
   "benchmark_barber_2007_individuals": {
     "PGR": 0.0439,
     "PLR": 0.0167,

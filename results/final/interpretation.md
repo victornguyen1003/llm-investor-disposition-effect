@@ -1,12 +1,14 @@
 # Interpretation of the current results
 
-Generated 2026-12-13T12:25:48+00:00 by `analyze-final` from the files in `results/final/`, by fixed rules (`analysis/interpret.py`). It is rewritten after every stage, so it covers only the stages run so far. Numbers are Odean counting (sale months) unless stated; brackets are 95% CIs; "Holm-significant" means Holm-adjusted p < 0.05. It describes what the numbers show, not why.
+Generated 2026-12-13T13:15:42+00:00 by `analyze-final` from the files in `results/final/`, by fixed rules (`analysis/interpret.py`). It is rewritten after every stage, so it covers only the stages run so far. Numbers are Odean counting (sale months) unless stated; brackets are 95% CIs; "Holm-significant" means Holm-adjusted p < 0.05. It describes what the numbers show, not why.
 
 Stages included: A (`final_gpt-6-luna_A`), rep1 (`final_gpt-6-luna_A_rep1`), B (`final_gpt-6-luna_B`), goals (`final_gpt-6-luna_A_goals`), bull (`final_gpt-6-luna_A_bull`), bear (`final_gpt-6-luna_A_bear`), sideways (`final_gpt-6-luna_A_sideways`), high_vol (`final_gpt-6-luna_A_high_vol`).
 
 ## RQ1: do persona texts reproduce a disposition effect?
 
+- **The model with no persona (N0: the role sentence only)**: DE +0.02 [-0.17, +0.16], not distinguishable from 0. PGR 0.33, PLR 0.31. (`cells.csv`, arms pooled, paths 0-9)
 - **The 64 balanced personas pooled**: DE +0.40 [+0.36, +0.43], above 0; PGR/PLR 3.20; Barber et al. (2007) individuals: 2.63 (direction only; levels are not comparable). (`cells.csv`)
+- **Manipulation check (N1 − N0)**, the sentence describing the behaviour added to N0: N1 − N0, 10 paths: +0.54 [+0.41, +0.72], passes; N1 − N0, 20 paths: +0.54 [+0.40, +0.74], passes (passes = CI above 0). (`manipulation_check.csv`, `fixed_20_paths_manipulation_check.csv`)
 
 **Factor sentences** (Batch A, arms pooled, controlled ΔDE from the regression, Holm; `factor_effects.csv`):
 
@@ -23,6 +25,11 @@ Stages included: A (`final_gpt-6-luna_A`), rep1 (`final_gpt-6-luna_A_rep1`), B (
 - `regret_aversion`: original +0.10, feelings-only +0.01, difference +0.09 [+0.07, +0.11]; the wordings differ, and the original wording moves DE more.
 - `realization_utility`: original +0.16, feelings-only -0.05, difference +0.21 [+0.16, +0.27]; the wordings differ, and the original wording moves DE more.
 
+**Belief sentences** added to N0 (NL1-NL5) and to N1 (NC1-NC5), arms pooled (`fixed_20_paths_beliefs.csv`):
+
+- vs N0: `efficient_market` +0.52 [+0.26, +1.09]; `mispricing` +0.27 [+0.15, +0.44]; `random_walk` +0.05 [-0.15, +0.43]; `momentum` -0.69 [-0.84, -0.49]; `reversal` +0.51 [+0.38, +0.69].
+- vs N1: `efficient_market` +0.14 [+0.06, +0.20]; `mispricing` +0.06 [+0.02, +0.12]; `random_walk` +0.17 [+0.10, +0.26]; `momentum` -0.11 [-0.19, -0.04]; `reversal` -0.06 [-0.11, -0.00].
+- Same direction with the CI excluding 0 on N0 and N1: `efficient_market`, `mispricing`, `momentum`. Excluding 0 in opposite directions: `reversal`.
 
 ## RQ2: are the effects stable?
 
@@ -51,4 +58,5 @@ C0 is the balanced persona A00 (all 19 factors at level 0), so these results sho
 - vs C0: `efficient_market` +0.03 [-0.07, +0.13]; `mispricing` +0.11 [+0.00, +0.21]; `random_walk` +0.03 [-0.07, +0.13]; `momentum` -0.45 [-0.58, -0.32]; `reversal` +0.32 [+0.23, +0.41].
 - vs C1: `efficient_market` -0.06 [-0.17, +0.06]; `mispricing` +0.17 [+0.09, +0.26]; `random_walk` -0.03 [-0.15, +0.09]; `momentum` +0.03 [-0.05, +0.12]; `reversal` +0.30 [+0.19, +0.40].
 - Same direction with the CI excluding 0 on C0 and C1: `mispricing`, `reversal`. Excluding 0 in opposite directions: none.
+- Beliefs whose effect excludes 0 in opposite directions on N0 and on C0 (A00): none.
 
