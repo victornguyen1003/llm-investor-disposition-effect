@@ -7039,3 +7039,513 @@ reasoning,none,fixed persona,BL4,value / fundamentals,75,0.0,final_gpt-6-luna_A_
 reasoning,none,fixed persona,BL5,value / fundamentals,75,0.0,final_gpt-6-luna_A_high_vol
 reasoning,none,fixed persona,C0,value / fundamentals,75,0.0,final_gpt-6-luna_A_high_vol
 reasoning,none,fixed persona,C1,value / fundamentals,75,0.0,final_gpt-6-luna_A_high_vol
+reasoning,none,all,,lock in / take profit,1650,0.35818181818181816,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,lock in / take profit,375,0.5333333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,lock in / take profit,375,0.6933333333333334,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,lock in / take profit,375,0.4266666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,lock in / take profit,375,0.8,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,lock in / take profit,375,0.4106666666666667,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,lock in / take profit,375,0.816,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,lock in / take profit,375,0.304,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,lock in / take profit,375,0.9226666666666666,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,lock in / take profit,375,0.6746666666666666,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,lock in / take profit,375,0.552,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,lock in / take profit,375,0.6586666666666666,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,lock in / take profit,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,lock in / take profit,375,0.552,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,lock in / take profit,375,0.6746666666666666,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,lock in / take profit,375,0.5466666666666666,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,lock in / take profit,375,0.68,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,lock in / take profit,375,0.776,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,lock in / take profit,375,0.45066666666666666,final_gpt-6.2-sol_X
+reasoning,none,experience,0,lock in / take profit,375,0.6693333333333333,final_gpt-6.2-sol_X
+reasoning,none,experience,1,lock in / take profit,375,0.5573333333333333,final_gpt-6.2-sol_X
+reasoning,none,professional,0,lock in / take profit,375,0.6586666666666666,final_gpt-6.2-sol_X
+reasoning,none,professional,1,lock in / take profit,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,age,0,lock in / take profit,375,0.6746666666666666,final_gpt-6.2-sol_X
+reasoning,none,age,1,lock in / take profit,375,0.552,final_gpt-6.2-sol_X
+reasoning,none,gender,0,lock in / take profit,375,0.7813333333333333,final_gpt-6.2-sol_X
+reasoning,none,gender,1,lock in / take profit,375,0.44533333333333336,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,lock in / take profit,375,0.6986666666666667,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,lock in / take profit,375,0.528,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,lock in / take profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,lock in / take profit,375,0.6346666666666667,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,lock in / take profit,375,0.8213333333333334,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,lock in / take profit,375,0.4053333333333333,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,lock in / take profit,375,0.304,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,lock in / take profit,375,0.9226666666666666,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,lock in / take profit,375,0.4106666666666667,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,lock in / take profit,375,0.816,final_gpt-6.2-sol_X
+reasoning,none,region,0,lock in / take profit,375,0.4266666666666667,final_gpt-6.2-sol_X
+reasoning,none,region,1,lock in / take profit,375,0.8,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,lock in / take profit,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,lock in / take profit,75,0.4666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,lock in / take profit,75,0.04,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,lock in / take profit,75,0.06666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,lock in / take profit,75,0.37333333333333335,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,lock in / take profit,75,0.56,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,lock in / take profit,75,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,lock in / take profit,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,lock in / take profit,75,0.02666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,lock in / take profit,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,lock in / take profit,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,lock in / take profit,75,0.05333333333333334,final_gpt-6.2-sol_X
+reasoning,none,all,,gain / profit,1650,0.5303030303030303,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,gain / profit,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,gain / profit,375,0.6186666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,gain / profit,375,0.5706666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,gain / profit,375,0.616,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,gain / profit,375,0.6186666666666667,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,gain / profit,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,gain / profit,375,0.5733333333333334,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,gain / profit,375,0.6133333333333333,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,experience,0,gain / profit,375,0.5973333333333334,final_gpt-6.2-sol_X
+reasoning,none,experience,1,gain / profit,375,0.5893333333333334,final_gpt-6.2-sol_X
+reasoning,none,professional,0,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,professional,1,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,age,0,gain / profit,375,0.6186666666666667,final_gpt-6.2-sol_X
+reasoning,none,age,1,gain / profit,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,gender,0,gain / profit,375,0.616,final_gpt-6.2-sol_X
+reasoning,none,gender,1,gain / profit,375,0.5706666666666667,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,gain / profit,375,0.5893333333333334,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,gain / profit,375,0.5973333333333334,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,gain / profit,375,0.6133333333333333,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,gain / profit,375,0.5733333333333334,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,gain / profit,375,0.5706666666666667,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,gain / profit,375,0.616,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,gain / profit,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,gain / profit,375,0.6186666666666667,final_gpt-6.2-sol_X
+reasoning,none,region,0,gain / profit,375,0.5946666666666667,final_gpt-6.2-sol_X
+reasoning,none,region,1,gain / profit,375,0.592,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,gain / profit,75,0.18666666666666668,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,gain / profit,75,0.6266666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,gain / profit,75,0.41333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,gain / profit,75,0.4533333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,gain / profit,75,0.6533333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,gain / profit,75,0.7466666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,gain / profit,75,0.5466666666666666,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,gain / profit,75,0.5066666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,gain / profit,75,0.2,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,gain / profit,75,0.64,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,gain / profit,75,0.44,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,gain / profit,75,0.32,final_gpt-6.2-sol_X
+reasoning,none,all,,loss,1650,0.36787878787878786,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,loss,375,0.5093333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,loss,375,0.6373333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,loss,375,0.39466666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,loss,375,0.752,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,loss,375,0.392,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,loss,375,0.7546666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,loss,375,0.2773333333333333,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,loss,375,0.8693333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,loss,375,0.6213333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,loss,375,0.5253333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,loss,375,0.6186666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,loss,375,0.528,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,loss,375,0.504,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,loss,375,0.6426666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,loss,375,0.5146666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,loss,375,0.632,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,loss,375,0.7466666666666667,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,loss,375,0.4,final_gpt-6.2-sol_X
+reasoning,none,experience,0,loss,375,0.632,final_gpt-6.2-sol_X
+reasoning,none,experience,1,loss,375,0.5146666666666667,final_gpt-6.2-sol_X
+reasoning,none,professional,0,loss,375,0.6186666666666667,final_gpt-6.2-sol_X
+reasoning,none,professional,1,loss,375,0.528,final_gpt-6.2-sol_X
+reasoning,none,age,0,loss,375,0.6213333333333333,final_gpt-6.2-sol_X
+reasoning,none,age,1,loss,375,0.5253333333333333,final_gpt-6.2-sol_X
+reasoning,none,gender,0,loss,375,0.736,final_gpt-6.2-sol_X
+reasoning,none,gender,1,loss,375,0.4106666666666667,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,loss,375,0.648,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,loss,375,0.49866666666666665,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,loss,375,0.5333333333333333,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,loss,375,0.6133333333333333,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,loss,375,0.7653333333333333,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,loss,375,0.38133333333333336,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,loss,375,0.2773333333333333,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,loss,375,0.8693333333333333,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,loss,375,0.392,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,loss,375,0.7546666666666667,final_gpt-6.2-sol_X
+reasoning,none,region,0,loss,375,0.39466666666666667,final_gpt-6.2-sol_X
+reasoning,none,region,1,loss,375,0.752,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,loss,75,0.06666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,loss,75,0.18666666666666668,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,loss,75,0.17333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,loss,75,0.12,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,loss,75,0.44,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,loss,75,0.18666666666666668,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,loss,75,0.02666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,loss,75,0.44,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,loss,75,0.05333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,loss,75,0.6133333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,loss,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,loss,75,0.04,final_gpt-6.2-sol_X
+reasoning,none,all,,recover / wait,1650,0.49636363636363634,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,recover / wait,375,0.5333333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,recover / wait,375,0.5253333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,recover / wait,375,0.47733333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,recover / wait,375,0.5813333333333334,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,recover / wait,375,0.49333333333333335,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,recover / wait,375,0.5653333333333334,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,recover / wait,375,0.43733333333333335,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,recover / wait,375,0.6213333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,recover / wait,375,0.5306666666666666,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,recover / wait,375,0.528,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,recover / wait,375,0.5466666666666666,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,recover / wait,375,0.512,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,recover / wait,375,0.49066666666666664,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,recover / wait,375,0.568,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,recover / wait,375,0.5146666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,recover / wait,375,0.544,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,recover / wait,375,0.6106666666666667,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,recover / wait,375,0.448,final_gpt-6.2-sol_X
+reasoning,none,experience,0,recover / wait,375,0.5546666666666666,final_gpt-6.2-sol_X
+reasoning,none,experience,1,recover / wait,375,0.504,final_gpt-6.2-sol_X
+reasoning,none,professional,0,recover / wait,375,0.5466666666666666,final_gpt-6.2-sol_X
+reasoning,none,professional,1,recover / wait,375,0.512,final_gpt-6.2-sol_X
+reasoning,none,age,0,recover / wait,375,0.5306666666666666,final_gpt-6.2-sol_X
+reasoning,none,age,1,recover / wait,375,0.528,final_gpt-6.2-sol_X
+reasoning,none,gender,0,recover / wait,375,0.5866666666666667,final_gpt-6.2-sol_X
+reasoning,none,gender,1,recover / wait,375,0.472,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,recover / wait,375,0.5386666666666666,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,recover / wait,375,0.52,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,recover / wait,375,0.4826666666666667,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,recover / wait,375,0.576,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,recover / wait,375,0.5786666666666667,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,recover / wait,375,0.48,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,recover / wait,375,0.43733333333333335,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,recover / wait,375,0.6213333333333333,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,recover / wait,375,0.49333333333333335,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,recover / wait,375,0.5653333333333334,final_gpt-6.2-sol_X
+reasoning,none,region,0,recover / wait,375,0.47733333333333333,final_gpt-6.2-sol_X
+reasoning,none,region,1,recover / wait,375,0.5813333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,recover / wait,75,0.6133333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,recover / wait,75,0.6666666666666666,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,recover / wait,75,0.22666666666666666,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,recover / wait,75,0.48,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,recover / wait,75,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,recover / wait,75,0.6666666666666666,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,recover / wait,75,0.9333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,recover / wait,75,0.05333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,recover / wait,75,0.41333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,recover / wait,75,0.02666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,recover / wait,75,0.6266666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,recover / wait,75,0.7866666666666666,final_gpt-6.2-sol_X
+reasoning,none,all,,cut losses,1650,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,experience,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,experience,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,professional,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,professional,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,age,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,age,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,gender,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,gender,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,region,0,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,region,1,cut losses,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,cut losses,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,all,,average cost,1650,0.13090909090909092,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,average cost,375,0.176,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,average cost,375,0.22666666666666666,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,average cost,375,0.07733333333333334,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,average cost,375,0.3253333333333333,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,average cost,375,0.184,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,average cost,375,0.21866666666666668,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,average cost,375,0.08533333333333333,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,average cost,375,0.31733333333333336,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,average cost,375,0.184,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,average cost,375,0.21866666666666668,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,average cost,375,0.2906666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,average cost,375,0.112,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,average cost,375,0.192,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,average cost,375,0.21066666666666667,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,average cost,375,0.19733333333333333,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,average cost,375,0.20533333333333334,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,average cost,375,0.288,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,average cost,375,0.11466666666666667,final_gpt-6.2-sol_X
+reasoning,none,experience,0,average cost,375,0.18933333333333333,final_gpt-6.2-sol_X
+reasoning,none,experience,1,average cost,375,0.21333333333333335,final_gpt-6.2-sol_X
+reasoning,none,professional,0,average cost,375,0.2906666666666667,final_gpt-6.2-sol_X
+reasoning,none,professional,1,average cost,375,0.112,final_gpt-6.2-sol_X
+reasoning,none,age,0,average cost,375,0.184,final_gpt-6.2-sol_X
+reasoning,none,age,1,average cost,375,0.21866666666666668,final_gpt-6.2-sol_X
+reasoning,none,gender,0,average cost,375,0.2826666666666667,final_gpt-6.2-sol_X
+reasoning,none,gender,1,average cost,375,0.12,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,average cost,375,0.248,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,average cost,375,0.15466666666666667,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,average cost,375,0.14933333333333335,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,average cost,375,0.25333333333333335,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,average cost,375,0.24,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,average cost,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,average cost,375,0.08533333333333333,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,average cost,375,0.31733333333333336,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,average cost,375,0.184,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,average cost,375,0.21866666666666668,final_gpt-6.2-sol_X
+reasoning,none,region,0,average cost,375,0.07733333333333334,final_gpt-6.2-sol_X
+reasoning,none,region,1,average cost,375,0.3253333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,average cost,75,0.14666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,average cost,75,0.18666666666666668,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,average cost,75,0.06666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,average cost,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,average cost,75,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,average cost,75,0.02666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,average cost,75,0.10666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,average cost,75,0.05333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,average cost,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,average cost,75,0.06666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,average cost,75,0.04,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,average cost,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,all,,trend / momentum,1650,0.17393939393939395,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,trend / momentum,375,0.16,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,trend / momentum,375,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,trend / momentum,375,0.192,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,trend / momentum,375,0.10133333333333333,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,trend / momentum,375,0.16,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,trend / momentum,375,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,trend / momentum,375,0.09866666666666667,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,trend / momentum,375,0.19466666666666665,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,trend / momentum,375,0.16533333333333333,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,trend / momentum,375,0.128,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,experience,0,trend / momentum,375,0.19466666666666665,final_gpt-6.2-sol_X
+reasoning,none,experience,1,trend / momentum,375,0.09866666666666667,final_gpt-6.2-sol_X
+reasoning,none,professional,0,trend / momentum,375,0.09866666666666667,final_gpt-6.2-sol_X
+reasoning,none,professional,1,trend / momentum,375,0.19466666666666665,final_gpt-6.2-sol_X
+reasoning,none,age,0,trend / momentum,375,0.16,final_gpt-6.2-sol_X
+reasoning,none,age,1,trend / momentum,375,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,gender,0,trend / momentum,375,0.128,final_gpt-6.2-sol_X
+reasoning,none,gender,1,trend / momentum,375,0.16533333333333333,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,trend / momentum,375,0.10133333333333333,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,trend / momentum,375,0.192,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,trend / momentum,375,0.13333333333333333,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,trend / momentum,375,0.16,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,trend / momentum,375,0.13066666666666665,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,trend / momentum,375,0.16266666666666665,final_gpt-6.2-sol_X
+reasoning,none,region,0,trend / momentum,375,0.192,final_gpt-6.2-sol_X
+reasoning,none,region,1,trend / momentum,375,0.10133333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,trend / momentum,75,0.5066666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,trend / momentum,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,trend / momentum,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,trend / momentum,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,trend / momentum,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,trend / momentum,75,0.76,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,trend / momentum,75,0.02666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,trend / momentum,75,0.08,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,trend / momentum,75,0.06666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,trend / momentum,75,0.02666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,trend / momentum,75,0.8666666666666667,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,trend / momentum,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,all,,diversify / rebalance,1650,0.03696969696969697,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,experience,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,experience,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,professional,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,professional,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,age,0,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,age,1,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,gender,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,gender,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,diversify / rebalance,375,0.0026666666666666666,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,diversify / rebalance,375,0.008,final_gpt-6.2-sol_X
+reasoning,none,region,0,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,region,1,diversify / rebalance,375,0.005333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,diversify / rebalance,75,0.04,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,diversify / rebalance,75,0.38666666666666666,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,diversify / rebalance,75,0.3333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,diversify / rebalance,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,all,,random / unpredictable,1650,0.004242424242424243,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,experience,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,experience,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,professional,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,professional,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,age,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,age,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,gender,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,gender,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,region,0,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,region,1,random / unpredictable,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,random / unpredictable,75,0.08,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,random / unpredictable,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,random / unpredictable,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,all,,value / fundamentals,1650,0.048484848484848485,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,loss_sensitivity_f,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,mental_accounting_f,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,regret_aversion_f,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,realization_utility_f,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,financial_literacy,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,experience,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,experience,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,professional,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,professional,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,age,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,age,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,gender,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,gender,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,trading_activity,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,income_stability,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,income_stability,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,dependents,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,dependents,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,horizon,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,horizon,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,wealth_share,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,region,0,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,region,1,value / fundamentals,375,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N0,value / fundamentals,75,0.013333333333333334,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,N1,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC1,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC2,value / fundamentals,75,0.52,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC3,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC4,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NC5,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL1,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL2,value / fundamentals,75,0.5333333333333333,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL3,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL4,value / fundamentals,75,0.0,final_gpt-6.2-sol_X
+reasoning,none,fixed persona,NL5,value / fundamentals,75,0.0,final_gpt-6.2-sol_X

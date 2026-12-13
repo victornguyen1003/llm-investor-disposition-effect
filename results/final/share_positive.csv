@@ -25,3 +25,5 @@ final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,none,odean,64,64,0.796875,0.
 final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,none,barber,64,64,0.8125,0.71875,0.875
 final_gpt-6-luna_A_high_vol,A,high_vol,gpt-6-luna,5,none,odean,64,64,0.890625,0.84375,0.921875
 final_gpt-6-luna_A_high_vol,A,high_vol,gpt-6-luna,5,none,barber,64,64,0.890625,0.796875,0.9375
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,none,odean,10,10,1.0,1.0,1.0
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,none,barber,10,10,1.0,1.0,1.0

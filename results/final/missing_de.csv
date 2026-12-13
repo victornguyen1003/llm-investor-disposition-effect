@@ -189,3 +189,13 @@ final_gpt-6-luna_A_high_vol,A,high_vol,gpt-6-luna,5,belief_n0,none,barber,0.0,25
 final_gpt-6-luna_A_high_vol,A,high_vol,gpt-6-luna,5,belief_n0,none,odean,0.0,18
 final_gpt-6-luna_A_high_vol,A,high_vol,gpt-6-luna,5,belief_n1,none,barber,0.0,25
 final_gpt-6-luna_A_high_vol,A,high_vol,gpt-6-luna,5,belief_n1,none,odean,0.0,25
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,N0,none,barber,0.0,5
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,N0,none,odean,0.0,5
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,N1,none,barber,0.0,5
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,N1,none,odean,0.0,5
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,balanced,none,barber,0.0,50
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,balanced,none,odean,0.0,50
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,belief_n0,none,barber,0.0,25
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,belief_n0,none,odean,0.0,25
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,belief_n1,none,barber,0.0,25
+final_gpt-6.2-sol_X,X,base,gpt-6.2-sol,5,belief_n1,none,odean,0.0,25
