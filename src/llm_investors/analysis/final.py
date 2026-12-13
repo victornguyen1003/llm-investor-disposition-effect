@@ -14,8 +14,9 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from llm_investors.agents.personas import (BELIEF_GROUPS, FACTOR_KEYS, all_personas,
-                                           design_levels)
+from llm_investors.agents.personas import (BACKGROUNDS, BELIEF_GROUPS, BELIEF_KIND,
+                                           FACTOR_KEYS, FIXED_KINDS, KIND_BACKGROUND,
+                                           all_personas, design_levels)
 from llm_investors.measure.dataset import load
 from llm_investors.sim.common import RESULTS, dataset_name, load_config, write_json_atomic
 
@@ -29,7 +30,9 @@ ROLE_STAGES = {"A": "A", "rep1": "rep1", "B": "B", "goals": "goals",
 REGIMES = ("bull", "bear", "sideways", "high_vol")
 PILOT_STAGE = "pilot"   # never in the results tables (Victor, 2026-12-13); only its own MDE file
 EXT_STAGE = "A_paths10_19"          # optional: fixed personas on paths 10-19 (plan §5.4b)
-FIXED_KINDS = ("C0", "C1", "belief", "belief_c1")
+# Bare-background stages (plan §5.4c): their datasets have the same paths and arms as the
+# stage they extend, and are merged into it for analysis (`<stage>_bare` -> role of <stage>).
+BARE_SUFFIX = "_bare"
 
 
 def now():
@@ -40,10 +43,17 @@ def now():
 class DS:
     """One dataset: its positions, cell counts and bootstrap."""
 
-    def __init__(self, name: str, acfg: dict, pos: pd.DataFrame | None = None):
+    def __init__(self, name: str, acfg: dict, pos: pd.DataFrame | None = None,
+                 extra: tuple[str, ...] = ()):
         self.name = name
         self.pos = load(name, "positions") if pos is None else pos
         self.runs = load(name, "runs") if pos is None else None
+        self.merged = []
+        for x in extra:              # bare-background datasets of the same stage design
+            px = load(x, "positions")
+            if px is not None and not px.empty and self.pos is not None:
+                self.pos = pd.concat([self.pos, px], ignore_index=True)
+                self.merged.append(x)
         self.ok = self.pos is not None and not self.pos.empty
         if not self.ok:
             return
@@ -118,7 +128,7 @@ def analyze_dataset(ds: DS, acfg: dict) -> dict[str, pd.DataFrame]:
         out["wording_test"] = T.wording(cc, boot)
     if not out["beliefs"].empty and not reg.empty:
         bl = reg[reg["model"] != "factor"].assign(
-            background=lambda d: d["model"].map({"belief": "C0", "belief_c1": "C1"})).rename(columns={
+            background=lambda d: d["model"].map(KIND_BACKGROUND)).rename(columns={
             "term": "belief", "est": "h_controlled", "se": "h_se", "p": "h_p",
             "p_wild": "h_p_wild", "p_holm": "h_p_holm"})
         cols = [c for c in ("belief", "background", "arm", "method", "h_controlled", "h_se",
@@ -296,9 +306,9 @@ def memory_knob(A: DS, goals: DS | None, model_json: dict) -> pd.DataFrame:
     pred = (model_json.get("odean") or {}).get("predicted_A") or {}
     order = sorted(pred, key=pred.get)
     low, high = set(order[:16]), set(order[-16:])
-    groups = {"balanced": cc["kind"] == "balanced", "C0": cc["kind"] == "C0",
-              "belief group (C0)": cc["kind"] == "belief",
-              "belief group (C1)": cc["kind"] == "belief_c1",
+    groups = {"balanced": cc["kind"] == "balanced",
+              **{bg: cc["kind"] == bg for bg in ("C0", "N0")},
+              **{f"belief group ({bg})": cc["kind"] == k for bg, k in BELIEF_KIND.items()},
               "high-DE personas (top 16 predicted)": cc["persona"].isin(high),
               "low-DE personas (bottom 16 predicted)": cc["persona"].isin(low)}
     K = T.Counter(cc, A.boot)
@@ -335,8 +345,7 @@ def factor_by_arm(A: DS, goals: DS | None) -> pd.DataFrame:
             return p1["DE"] - p0["DE"], b1["DE"] - b0["DE"]
         targets = [(k, bal & (cc[f"attr_{k}"] == 1), bal & (cc[f"attr_{k}"] == 0), "factor")
                    for k in FACTOR_KEYS]
-        targets += [(key, cc["persona"] == b, cc["persona"] == bg,
-                     "belief" if bg == "C0" else "belief_c1")
+        targets += [(key, cc["persona"] == b, cc["persona"] == bg, BELIEF_KIND[bg])
                     for b, (key, bg) in BELIEF_GROUPS.items()]
         for name, m1, m0, typ in targets:
             if not m1.any():
@@ -364,8 +373,11 @@ def cross_model(sol: DS, A: DS) -> dict:
         mc = T.manipulation(sol.cc, sol.boot)
         mc = mc[(mc["arm"] == "none") & (mc["method"] == method)]
         tb_s, tb_a = {"beliefs": T.beliefs(sol.cc, sol.boot)}, {"beliefs": T.beliefs(A.cc, A.boot)}
-        bs, ba = none_beliefs(tb_s, method), none_beliefs(tb_a, method)
-        bs1, ba1 = none_beliefs(tb_s, method, "C1"), none_beliefs(tb_a, method, "C1")
+        agree = {}
+        for bg in BACKGROUNDS:
+            bs, ba = none_beliefs(tb_s, method, bg), none_beliefs(tb_a, method, bg)
+            agree[bg] = sign_agreement(bs["dDE"], ba["dDE"]) \
+                if bs is not None and ba is not None else None
         out[method] = {"personas": ids, "spearman": S.spearman(s[ids], a[ids]),
                        "sign_agreement": sa,
                        "luna_paths_used": [int(p) for p in sol.paths],
@@ -373,10 +385,7 @@ def cross_model(sol: DS, A: DS) -> dict:
                        "sol_C1_minus_C0": _f(mc["dDE"].iloc[0]) if len(mc) else None,
                        "sol_C1_minus_C0_ci": [mc["dDE_lo"].iloc[0], mc["dDE_hi"].iloc[0]]
                        if len(mc) else None,
-                       "belief_sign_agreement": sign_agreement(bs["dDE"], ba["dDE"])
-                       if bs is not None and ba is not None else None,
-                       "belief_c1_sign_agreement": sign_agreement(bs1["dDE"], ba1["dDE"])
-                       if bs1 is not None and ba1 is not None else None}
+                       "belief_sign_agreement_by_background": agree}
     return out
 
 
@@ -387,11 +396,11 @@ def scorecard(tabs: dict[str, dict], icc_ok) -> pd.DataFrame:
     if A is None:
         return pd.DataFrame()
     fa = none_factor(A)
-    bgs = {"belief": "C0", "belief_c1": "C1"}
+    bgs = KIND_BACKGROUND
     rows = []
     cols = ["B", "rep1", *REGIMES, "sol"]
-    for typ, base in (("factor", fa), ("belief", none_beliefs(A)),
-                      ("belief_c1", none_beliefs(A, background="C1"))):
+    for typ, base in [("factor", fa)] + [(k, none_beliefs(A, background=bg))
+                                         for bg, k in BELIEF_KIND.items()]:
         if base is None:
             continue
         for term, r in base.iterrows():
@@ -437,17 +446,16 @@ def regimes_table(tabs, A_tabs) -> tuple[pd.DataFrame, pd.DataFrame]:
             continue
         for method in T.METHODS:
             f = none_factor(t, method)
-            b = none_beliefs(t, method)
-            fa_m, ba_m = none_factor(A_tabs, method), none_beliefs(A_tabs, method)
-            b1, ba1 = none_beliefs(t, method, "C1"), none_beliefs(A_tabs, method, "C1")
+            fa_m = none_factor(A_tabs, method)
             r = {"regime": reg, "method": method}
             if f is not None and fa_m is not None:
                 r["factor_corr_with_base"] = S.pearson(f["dDE_raw"], fa_m.loc[f.index, "dDE_raw"])
                 r["factor_sign_agreement"] = sign_agreement(f["dDE_raw"], fa_m["dDE_raw"])["agree"]
-            if b is not None and ba_m is not None:
-                r["belief_sign_agreement"] = sign_agreement(b["dDE"], ba_m["dDE"])["agree"]
-            if b1 is not None and ba1 is not None:
-                r["belief_c1_sign_agreement"] = sign_agreement(b1["dDE"], ba1["dDE"])["agree"]
+            for bg in BACKGROUNDS:
+                b, ba_m = none_beliefs(t, method, bg), none_beliefs(A_tabs, method, bg)
+                if b is not None and ba_m is not None:
+                    r[f"belief_{bg}_sign_agreement"] = sign_agreement(b["dDE"],
+                                                                      ba_m["dDE"])["agree"]
             corr_rows.append(r)
     return (pd.concat(cell_rows, ignore_index=True) if cell_rows else pd.DataFrame(),
             pd.DataFrame(corr_rows))
@@ -504,7 +512,7 @@ def keyword_counts(name: str) -> pd.DataFrame:
                             rows.append({"source": src, "arm": arm, "split": f, "level": lvl,
                                          "keyword": k, "texts": len(sel),
                                          "share": float(h[sel].mean())})
-                fixed = ga[ga["kind"].isin(["C0", "C1", "belief", "belief_c1"])]
+                fixed = ga[ga["kind"].isin(FIXED_KINDS)]
                 for pid, gp in fixed.groupby("persona"):
                     rows.append({"source": src, "arm": arm, "split": "fixed persona",
                                  "level": pid, "keyword": k, "texts": len(gp),
@@ -553,11 +561,12 @@ def mde_paths(pilot: DS, acfg, paths_grid=(10, 15, 20), sims=400) -> dict:
 
 
 # --------------------------------------------------------------------------- fixed, 20 paths
-def fixed_20_paths(A: DS, ext_name: str, acfg: dict) -> dict[str, pd.DataFrame] | None:
-    """C0, C1 and both belief groups on Batch A paths 0-9 plus the extension's paths 10-19,
-    same arms: cells, the manipulation check and the belief contrasts (plan §5.4b). The main
-    tables stay on paths 0-9."""
-    ext = DS(ext_name, acfg)
+def fixed_20_paths(A: DS, ext_name: str, acfg: dict,
+                   bare_ext: tuple[str, ...] = ()) -> dict[str, pd.DataFrame] | None:
+    """The fixed personas (full and bare backgrounds, their belief groups) on Batch A paths 0-9
+    plus the extensions' paths 10-19, same arms: cells, the manipulation checks and the belief
+    contrasts (plan §5.4b, §5.4c). The main tables stay on paths 0-9."""
+    ext = DS(ext_name, acfg, extra=bare_ext)
     if not ext.ok:
         return None
     pos = pd.concat([A.pos[A.pos["kind"].isin(FIXED_KINDS)], ext.pos], ignore_index=True)
@@ -576,6 +585,12 @@ def roles(cfg: dict, dummy: bool) -> dict[str, str]:
             for r, st in ROLE_STAGES.items()}
 
 
+def bare_of(cfg: dict, stage: str, dummy: bool) -> tuple[str, ...]:
+    """The dataset of `<stage>_bare`, if that stage is configured (merged into `stage`)."""
+    b = stage + BARE_SUFFIX
+    return (dataset_name(cfg, b, "dummy" if dummy else "openai"),) if b in cfg["stages"] else ()
+
+
 def save(df: pd.DataFrame, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
@@ -587,9 +602,11 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
     names = roles(cfg, dummy)
     out = RESULTS / ("final_dummy" if dummy else "final")
     out.mkdir(parents=True, exist_ok=True)
-    dss = {r: DS(n, acfg) for r, n in names.items()}
+    dss = {r: DS(n, acfg, extra=bare_of(cfg, ROLE_STAGES[r], dummy)) for r, n in names.items()}
     dss = {r: d for r, d in dss.items() if d.ok}
-    print(f"datasets: {', '.join(f'{r}={d.name}' for r, d in dss.items()) or 'none'}")
+    print(f"datasets: {', '.join(f'{r}={d.name}' + (f' (+{len(d.merged)} bare)' if d.merged
+                                                       else '') for r, d in dss.items())
+                        or 'none'}")
     tabs = {}
     for r, ds in dss.items():
         t = analyze_dataset(ds, acfg)
@@ -611,7 +628,8 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
             save(r, out / f"regression_{model}.csv")
             (out / f"regression_{model}.txt").write_text(
                 r.round(4).to_string(index=False) if not r.empty else "not run\n")
-    tests: dict = {"written": now(), "datasets": {r: d.name for r, d in dss.items()}}
+    tests: dict = {"written": now(), "datasets": {r: d.name for r, d in dss.items()},
+                   "merged_bare_datasets": {r: d.merged for r, d in dss.items() if d.merged}}
     # barber benchmark (qualitative)
     from llm_investors.paths import ROOT
     bm = pd.read_csv(ROOT / "data" / "benchmarks" / "barber_2007_table3_panelB.csv")
@@ -649,11 +667,11 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
             tests["rq2_replicate_sign_agreement"] = {
                 "factors": sign_agreement(none_factor(tabs["A"])["dDE_raw"], fr["dDE_raw"])
                 if fr is not None else None,
-                "beliefs": sign_agreement(none_beliefs(tabs["A"])["dDE"], ba["dDE"])
-                if ba is not None else None,
-                "beliefs_c1": sign_agreement(none_beliefs(tabs["A"], background="C1")["dDE"],
-                                             none_beliefs(tabs["rep1"], background="C1")["dDE"])
-                if none_beliefs(tabs["rep1"], background="C1") is not None else None}
+                **{f"beliefs_{bg}": sign_agreement(none_beliefs(tabs["A"], background=bg)["dDE"],
+                                                   none_beliefs(tabs["rep1"], background=bg)["dDE"])
+                   if none_beliefs(tabs["rep1"], background=bg) is not None
+                   and none_beliefs(tabs["A"], background=bg) is not None else None
+                   for bg in BACKGROUNDS}}
         if "sol" in dss:
             tests["rq2_cross_model"] = cross_model(dss["sol"], A)
         rc, rcorr = regimes_table(tabs, tabs["A"])
@@ -662,7 +680,7 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
         save(scorecard(tabs, None), out / "stability_scorecard.csv")
         save(range_table(model_json, oos, tabs), out / "range.csv")
         f20 = fixed_20_paths(A, dataset_name(cfg, EXT_STAGE, "dummy" if dummy else "openai"),
-                             acfg)
+                             acfg, bare_of(cfg, EXT_STAGE, dummy))
         if f20:
             for k, df in f20.items():
                 save(df, out / f"fixed_20_paths_{k}.csv")
@@ -671,7 +689,7 @@ def run(dummy: bool = False, robustness: bool = True) -> dict:
         if robustness:
             specs = [R.robustness(A.pos, "factor", list(R.SPECS), acfg["wild_draws"],
                                   acfg["bootstrap_seed"]).assign(dataset=A.name)]
-            for bm, kind in (("belief", "belief"), ("belief_c1", "belief_c1")):
+            for bm, kind in ((k, k) for k in BELIEF_KIND.values()):
                 if (A.pos["kind"] == kind).any():
                     specs.append(R.robustness(A.pos, bm, list(R.SPECS), acfg["wild_draws"],
                                               acfg["bootstrap_seed"]).assign(dataset=A.name))
@@ -727,7 +745,7 @@ def range_table(model_json, oos, tabs) -> pd.DataFrame:
                       "DE": min(bal.values())},
                      {"method": method, "what": "observed max", "persona": max(bal, key=bal.get),
                       "DE": max(bal.values())}]
-        for c in ("C0", "C1"):
+        for c in BACKGROUNDS:
             if c in de:
                 rows.append({"method": method, "what": c, "persona": c, "DE": float(de[c])})
     return pd.DataFrame(rows)

@@ -51,10 +51,12 @@ def write(out, dummy: bool):
     mc = _read(out / "manipulation_check.csv")
     if mc is not None and A:
         m = mc[(mc["dataset"] == A) & (mc["method"] == "odean")]
-        L += ["### Manipulation check: DE(C1) − DE(C0), paired over paths", "",
+        L += ["### Manipulation check: DE(C1) − DE(C0) and DE(N1) − DE(N0), paired over paths",
+              "",
               "Source: `manipulation_check.csv`", ""]
         for _, r in m.iterrows():
-            L.append(f"- {r['arm']}: {_r(r['dDE'])} {_ci(r['dDE_lo'], r['dDE_hi'])}")
+            L.append(f"- {r['persona']} − {r['background']}, {r['arm']}: {_r(r['dDE'])} "
+                     f"{_ci(r['dDE_lo'], r['dDE_hi'])}")
         L.append("")
     fe = _read(out / "factor_effects.csv")
     if fe is not None and A:
@@ -75,7 +77,7 @@ def write(out, dummy: bool):
     bl = _read(out / "beliefs.csv")
     if bl is not None and A:
         b = bl[(bl["dataset"] == A) & (bl["method"] == "odean")]
-        L += ["### RQ1: belief groups vs their background (BL1-BL5 vs C0, BC1-BC5 vs C1)", "",
+        L += ["### RQ1: belief groups vs their background (BL vs C0, BC vs C1, NL vs N0, NC vs N1)", "",
               "Source: `beliefs.csv`", "",
               "| belief | background | arm | ΔDE [95% CI] | ΔPGR | ΔPLR | Holm p |",
               "|---|---|---|---|---|---|---|"]

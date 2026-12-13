@@ -57,12 +57,16 @@ def test_design_csv_matches_code():
     saved = pd.read_csv(p)
     assert saved.equals(PZ.design_table(AGES)) or saved.astype(str).equals(
         PZ.design_table(AGES).astype(str))
-    for pre in ("BL", "BC"):
+    for pre in ("BL", "BC", "NL", "NC"):
         assert set(saved[saved["id"].str.startswith(pre)]["belief"]) == \
             set(PZ.BELIEF_KEY.values())
-    assert (saved[~saved["id"].str.match(r"B[LC]\d")]["belief"] == "none").all()
-    assert saved.set_index("id").loc[["C1", "BC1", "BC5"], "c1_cue"].tolist() == [1, 1, 1]
-    assert len(saved) == 140
+    assert (saved[~saved["id"].str.match(r"(B[LC]|N[LC])\d")]["belief"] == "none").all()
+    assert saved.set_index("id").loc[["C1", "BC1", "BC5", "N1", "NC1"], "c1_cue"].tolist() == \
+        [1, 1, 1, 1, 1]
+    assert saved.set_index("id").loc[["N0", "NL1", "C0"], "c1_cue"].tolist() == [0, 0, 0]
+    assert saved.set_index("id").loc[["N0", "N1", "NL3", "NC5", "C0"], "bare"].tolist() == \
+        [1, 1, 1, 1, 0]
+    assert len(saved) == 152
 
 
 def test_no_banned_terms_anywhere():                                    # 5.
@@ -87,6 +91,10 @@ def test_fixed_personas():
         bc = allp[f"BC{i}"]
         assert bc["text"] == c0 + " " + sentence + " " + PZ.C1_CUE    # belief, then the cue
         assert bc["belief"] == key and bc["kind"] == "belief_c1"
+        assert allp[f"NL{i}"]["text"] == PZ.INTRO + " " + sentence           # bare backgrounds
+        assert allp[f"NC{i}"]["text"] == PZ.INTRO + " " + sentence + " " + PZ.C1_CUE
+    assert allp["N0"]["text"] == PZ.INTRO
+    assert allp["N1"]["text"] == PZ.INTRO + " " + PZ.C1_CUE
 
 
 def test_all_ones_text_has_every_level1_sentence():

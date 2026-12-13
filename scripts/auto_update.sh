@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # After every stage commit: analyze-final (tables, figures, summary.md, interpretation.md),
 # commit, push final-run so the deployed viewer shows the new results (Victor, 2026-12-13).
-# Also pushes any other new commit. Checks every 2 minutes; ends after the Sol chain ends.
+# Also pushes any other new commit. Checks every 2 minutes; ends after the stage chain ends.
 # Output: logs/auto_update.out
 set -u
 cd "$(dirname "$0")/.."
@@ -32,6 +32,6 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && echo "$(date -Is) co
     else echo "$(date -Is) push FAILED"; note "Push failed" "git push of final-run failed; results stay local."; fi
   fi
 }
-while pgrep -f "overnight_(stages|sol).sh" > /dev/null; do step; sleep 120; done
+while pgrep -f "scripts/(overnight_(stages|sol)|run_chain).sh" > /dev/null; do step; sleep 120; done
 sleep 10; step
 echo "$(date -Is) done"

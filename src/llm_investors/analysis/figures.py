@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from llm_investors.agents.personas import FACTOR_KEYS
+from llm_investors.agents.personas import BACKGROUNDS, FACTOR_KEYS
 
 from . import style
 
@@ -102,7 +102,7 @@ def make_all(out, combined: dict, tests: dict, dss: dict):
             _save(fig, fd / "wording_pairs.png")
     # 5. beliefs vs C0
     bl = combined.get("beliefs")
-    for bg in ("C0", "C1"):
+    for bg in BACKGROUNDS:
         if bl is None or "A" not in names:
             break
         b = bl[(bl["dataset"] == names["A"]) & (bl["method"] == "odean") & (bl["arm"] != "all")
@@ -148,9 +148,11 @@ def make_all(out, combined: dict, tests: dict, dss: dict):
             fig, axes = plt.subplots(1, 3, figsize=(11, 3.4))
             regs = list(dict.fromkeys(rc["regime"]))
             for ax, m in zip(axes, ("DE", "PGR", "PLR")):
-                for i, g in enumerate(("C0", "C1", "balanced")):
+                for i, g in enumerate(("C0", "C1", "N0", "N1", "balanced")):
                     s = rc[rc["group"] == g].set_index("regime").reindex(regs)
-                    ax.errorbar(np.arange(len(regs)) + (i - 1) * 0.15, s[m],
+                    if s[m].isna().all():
+                        continue
+                    ax.errorbar(np.arange(len(regs)) + (i - 2) * 0.12, s[m],
                                 yerr=[s[m] - s[f"{m}_lo"], s[f"{m}_hi"] - s[m]], fmt="o",
                                 color=style.SERIES[i], label=g, ms=4, lw=1)
                 ax.set_xticks(range(len(regs)), regs, rotation=20)
