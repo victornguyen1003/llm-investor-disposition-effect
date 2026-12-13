@@ -85,3 +85,13 @@ final_gpt-6-luna_A_bear,A,bear,gpt-6-luna,5,belief,none,barber,0.0,25
 final_gpt-6-luna_A_bear,A,bear,gpt-6-luna,5,belief,none,odean,0.0,25
 final_gpt-6-luna_A_bear,A,bear,gpt-6-luna,5,belief_c1,none,barber,0.0,25
 final_gpt-6-luna_A_bear,A,bear,gpt-6-luna,5,belief_c1,none,odean,0.0,25
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,C0,none,barber,0.0,5
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,C0,none,odean,0.0,5
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,C1,none,barber,0.0,5
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,C1,none,odean,0.0,5
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,balanced,none,barber,0.0,320
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,balanced,none,odean,0.0,316
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,belief,none,barber,0.0,25
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,belief,none,odean,0.0,25
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,belief_c1,none,barber,0.0,25
+final_gpt-6-luna_A_sideways,A,sideways,gpt-6-luna,5,belief_c1,none,odean,0.0,25

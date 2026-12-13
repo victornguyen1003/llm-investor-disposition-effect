@@ -1,12 +1,13 @@
 {
-  "written": "2026-12-13T10:05:35+00:00",
+  "written": "2026-12-13T11:11:18+00:00",
   "datasets": {
     "A": "final_gpt-6-luna_A",
     "rep1": "final_gpt-6-luna_A_rep1",
     "B": "final_gpt-6-luna_B",
     "goals": "final_gpt-6-luna_A_goals",
     "bull": "final_gpt-6-luna_A_bull",
-    "bear": "final_gpt-6-luna_A_bear"
+    "bear": "final_gpt-6-luna_A_bear",
+    "sideways": "final_gpt-6-luna_A_sideways"
   },
   "merged_bare_datasets": {},
   "benchmark_barber_2007_individuals": {
