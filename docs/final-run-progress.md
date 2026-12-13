@@ -187,6 +187,10 @@ conservative $0.05, so recorded Luna spend slightly overstates the true cost.
 Every finished stage is pushed to `origin/final-run` (Victor, 2026-12-13), so the deployed
 viewer sees the results.
 
+Sol taken out of the automatic chain (Victor, 2026-12-13): "there is a problem I will revise
+later". `scripts/overnight_sol.sh` was stopped before Sol started; no Sol call was made. The
+stage and its $10 limit stay in the config for later.
+
 ## Open questions
 
 1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so
