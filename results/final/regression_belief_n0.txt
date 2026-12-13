@@ -115,3 +115,13 @@ final_gpt-6-luna_A_high_vol     A high_vol      5       mispricing  0.2325 0.059
 final_gpt-6-luna_A_high_vol     A high_vol      5      random_walk  0.1136 0.1008 0.3231  0.3005  0.5185     p_wild belief_n0                none barber  1928         5  0.0000    0.5591
 final_gpt-6-luna_A_high_vol     A high_vol      5         momentum -0.6351 0.0842 0.0017  0.0164  0.0785     p_wild belief_n0                none barber  1928         5  0.0000    0.4671
 final_gpt-6-luna_A_high_vol     A high_vol      5         reversal  0.6900 0.1257 0.0054  0.0157  0.0785     p_wild belief_n0                none barber  1928         5  0.0000    0.6970
+        final_gpt-6.2-sol_X     X     base      5 efficient_market  0.5648 0.1182 0.0088  0.0227  0.0688     p_wild belief_n0                none  odean  1218         5  0.0018    0.6557
+        final_gpt-6.2-sol_X     X     base      5       mispricing  0.3800 0.0603 0.0032  0.0172  0.0688     p_wild belief_n0                none  odean  1218         5  0.0018    0.3344
+        final_gpt-6.2-sol_X     X     base      5      random_walk  0.5893 0.0989 0.0040  0.0224  0.0688     p_wild belief_n0                none  odean  1218         5  0.0018    0.5485
+        final_gpt-6.2-sol_X     X     base      5         momentum -0.4107 0.1021 0.0158  0.0534  0.0688     p_wild belief_n0                none  odean  1218         5  0.0018    0.5664
+        final_gpt-6.2-sol_X     X     base      5         reversal  0.9523 0.0468 0.0000  0.0026  0.0130     p_wild belief_n0                none  odean  1218         5  0.0018    0.2595
+        final_gpt-6.2-sol_X     X     base      5 efficient_market  0.3666 0.0620 0.0041  0.0210  0.0840     p_wild belief_n0                none barber  1889         5  0.0000    0.3438
+        final_gpt-6.2-sol_X     X     base      5       mispricing  0.3283 0.0546 0.0039  0.0217  0.0840     p_wild belief_n0                none barber  1889         5  0.0000    0.3027
+        final_gpt-6.2-sol_X     X     base      5      random_walk  0.2871 0.0580 0.0077  0.0263  0.0840     p_wild belief_n0                none barber  1889         5  0.0000    0.3215
+        final_gpt-6.2-sol_X     X     base      5         momentum -0.4661 0.0840 0.0052  0.0251  0.0840     p_wild belief_n0                none barber  1889         5  0.0000    0.4656
+        final_gpt-6.2-sol_X     X     base      5         reversal  0.8525 0.0442 0.0000  0.0042  0.0210     p_wild belief_n0                none barber  1889         5  0.0000    0.2451
