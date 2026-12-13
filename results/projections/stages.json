@@ -1,5 +1,5 @@
 {
-  "written": "2026-12-13T08:57:11+00:00",
+  "written": "2026-12-13T09:21:57+00:00",
   "est_output_tokens": 375,
   "stage_limits": {
     "pilot": 1,
@@ -227,8 +227,8 @@
       "runs": 110,
       "calls": 1680,
       "calls_per_run": 15.272727272727273,
-      "input_tokens": 1001475.0,
-      "mean_input_tokens": 596.1160714285714,
+      "input_tokens": 936950.0,
+      "mean_input_tokens": 557.7083333333334,
       "typical_output_tokens": 375,
       "max_output_tokens": 1200,
       "prices": {
@@ -236,9 +236,9 @@
         "cached_input": 0.1,
         "output": 10.0
       },
-      "typical_usd": 8.30295,
-      "upper_usd": 22.16295,
-      "per_run_typical_usd": 0.07548136363636362,
+      "typical_usd": 8.1739,
+      "upper_usd": 22.0339,
+      "per_run_typical_usd": 0.07430818181818181,
       "budget_group": "final_sol",
       "note": null
     },
@@ -282,6 +282,27 @@
       "upper_usd": 1.9311585,
       "per_run_typical_usd": 0.0020528708333333334,
       "budget_group": "final_A",
+      "note": null
+    },
+    "B_bare": {
+      "stage": "B_bare",
+      "model": "gpt-6-luna",
+      "runs": 20,
+      "calls": 320,
+      "calls_per_run": 16.0,
+      "input_tokens": 149532.5,
+      "mean_input_tokens": 467.2890625,
+      "typical_output_tokens": 375,
+      "max_output_tokens": 1200,
+      "prices": {
+        "input": 0.05,
+        "cached_input": 0.05,
+        "output": 0.25
+      },
+      "typical_usd": 0.037476625,
+      "upper_usd": 0.103476625,
+      "per_run_typical_usd": 0.00187383125,
+      "budget_group": "final_B",
       "note": null
     },
     "rep1_bare": {
@@ -443,10 +464,11 @@
       "limit_usd": 4
     },
     "final_B": {
-      "typical_usd": 1.276667125,
-      "upper_usd": 3.372167125,
+      "typical_usd": 1.31414375,
+      "upper_usd": 3.4756437499999997,
       "stages": [
-        "B"
+        "B",
+        "B_bare"
       ],
       "limit_usd": 4
     },
@@ -466,8 +488,8 @@
       "limit_usd": 8
     },
     "final_sol": {
-      "typical_usd": 8.30295,
-      "upper_usd": 22.16295,
+      "typical_usd": 8.1739,
+      "upper_usd": 22.0339,
       "stages": [
         "sol"
       ],
