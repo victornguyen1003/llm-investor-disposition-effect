@@ -78,3 +78,13 @@ final_gpt-6-luna_A_goals     A   base     10       mispricing  0.0061 0.0286 0.8
 final_gpt-6-luna_A_goals     A   base     10      random_walk -0.0378 0.0372 0.3356  0.3334  0.9973     p_wild belief_n0     reflect_persona barber  3913        10     0.0    0.1537
 final_gpt-6-luna_A_goals     A   base     10         momentum -0.7477 0.0407 0.0000  0.0000  0.0000     p_wild belief_n0     reflect_persona barber  3913        10     0.0    0.1681
 final_gpt-6-luna_A_goals     A   base     10         reversal  0.4054 0.0477 0.0000  0.0001  0.0004     p_wild belief_n0     reflect_persona barber  3913        10     0.0    0.1972
+ final_gpt-6-luna_A_bull     A   bull      5 efficient_market  0.6226 0.1714 0.0221  0.3162  0.5446     p_wild belief_n0                none  odean   747         5     0.0    0.9503
+ final_gpt-6-luna_A_bull     A   bull      5       mispricing  0.2523 0.1595 0.1889  0.1815  0.5446     p_wild belief_n0                none  odean   747         5     0.0    0.8844
+ final_gpt-6-luna_A_bull     A   bull      5      random_walk  0.4697 0.1719 0.0523  0.2638  0.5446     p_wild belief_n0                none  odean   747         5     0.0    0.9532
+ final_gpt-6-luna_A_bull     A   bull      5         momentum -0.3686 0.1798 0.1097  0.1331  0.5325     p_wild belief_n0                none  odean   747         5     0.0    0.9971
+ final_gpt-6-luna_A_bull     A   bull      5         reversal  0.8214 0.1830 0.0109  0.0279  0.1395     p_wild belief_n0                none  odean   747         5     0.0    1.0149
+ final_gpt-6-luna_A_bull     A   bull      5 efficient_market  0.0648 0.1188 0.6144  0.6636  1.0000     p_wild belief_n0                none barber  1955         5     0.0    0.6585
+ final_gpt-6-luna_A_bull     A   bull      5       mispricing  0.1382 0.0820 0.1673  0.1547  0.4641     p_wild belief_n0                none barber  1955         5     0.0    0.4547
+ final_gpt-6-luna_A_bull     A   bull      5      random_walk  0.0639 0.1184 0.6179  0.6598  1.0000     p_wild belief_n0                none barber  1955         5     0.0    0.6564
+ final_gpt-6-luna_A_bull     A   bull      5         momentum -0.5865 0.0816 0.0020  0.0132  0.0660     p_wild belief_n0                none barber  1955         5     0.0    0.4526
+ final_gpt-6-luna_A_bull     A   bull      5         reversal  0.6402 0.0922 0.0023  0.0211  0.0844     p_wild belief_n0                none barber  1955         5     0.0    0.5114
