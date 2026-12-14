@@ -1,6 +1,6 @@
 # Final run: summary of results
 
-Generated 2026-12-13T16:15:02+00:00 by `analyze-final`. Every number below is read from the file named next to it.
+Generated 2026-12-14T06:03:48+00:00 by `analyze-final`. Every number below is read from the file named next to it.
 
 ## Body-level material
 

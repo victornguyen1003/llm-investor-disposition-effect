@@ -1,6 +1,6 @@
 # Final run: results
 
-Generated 2026-12-13T16:15:02+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
+Generated 2026-12-14T06:03:48+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
 
 ## Datasets
 

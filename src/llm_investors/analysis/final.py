@@ -382,9 +382,11 @@ def cross_model(sol: DS, A: DS) -> dict:
                        "sign_agreement": sa,
                        "luna_paths_used": [int(p) for p in sol.paths],
                        "sol_DE": {i: _f(s[i]) for i in ids}, "luna_DE": {i: _f(a[i]) for i in ids},
-                       "sol_C1_minus_C0": _f(mc["dDE"].iloc[0]) if len(mc) else None,
-                       "sol_C1_minus_C0_ci": [mc["dDE_lo"].iloc[0], mc["dDE_hi"].iloc[0]]
-                       if len(mc) else None,
+                       # cue contrasts Sol ran, named by their personas (Sol uses N0/N1)
+                       "sol_cue_minus_background": {
+                           f"{r.persona} - {r.background}": {
+                               "dDE": _f(r.dDE), "ci": [_f(r.dDE_lo), _f(r.dDE_hi)]}
+                           for r in mc.itertuples()},
                        "belief_sign_agreement_by_background": agree}
     return out
 
