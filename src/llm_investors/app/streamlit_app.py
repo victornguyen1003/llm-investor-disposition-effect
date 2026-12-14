@@ -171,7 +171,8 @@ def page_design():
             checks["A and B disjoint"] = not (A & {tuple(r) for r in X})
         st.table(pd.DataFrame([{"check": k, "result": "pass" if v else "FAIL"}
                                for k, v in checks.items()]))
-    st.subheader("Belief group (BL1-BL5, each C0 + one sentence)")
+    st.subheader("Belief sentences (added to each fixed background: NL/NC on N0/N1, "
+                 "BL/BC on C0/C1)")
     st.dataframe(pd.DataFrame([{"id": b, "key": k, "sentence": s} for b, k, s in PZ.BELIEFS]),
                  hide_index=True, width="stretch")
     st.markdown(f"**C1 cue:** {PZ.C1_CUE}")
@@ -260,7 +261,9 @@ def page_prompts():
     c1, c2, c3, c4 = st.columns(4)
     pid = c1.selectbox("Persona", ids, index=ids.index("C0"))
     arm = c2.selectbox("Arm", PR.ARMS)
-    k = c3.selectbox("Path", list(range(10)) + [100, 200, 300, 400])
+    k = c3.selectbox("Path", [*range(20), *(r + i for r in (100, 200, 300, 400)
+                                           for i in range(5))],
+                     format_func=lambda k: f"{k} ({_regime_of(k)})")
     t = c4.slider("Period", 1, 15, 1)
     calls = simulate_prompts(pid, arm, k, t)
     dec = [x for x in calls if x["kind"] == "decision" and x["period"] == t and x["attempt"] == 0]
@@ -334,7 +337,8 @@ def page_live():
     if not dataset:
         not_run("any stage")
         return
-    auto = st.toggle("auto-refresh every 5 s", value=True)
+    sj0 = D.stage_json(dataset)
+    auto = st.toggle("auto-refresh every 5 s", value=bool(sj0 and sj0.get("status") == "running"))
 
     @st.fragment(run_every=5 if auto else None)
     def body():
@@ -349,6 +353,11 @@ def page_live():
             not_run(f"stage for {dataset}")
             return
         grid = sj.get("grid_runs", 0)
+        if not stats_:
+            # No live status files (the deployed app has only published/logs/): show the
+            # stage's final summary from stage.json and the run table instead.
+            _stage_summary(dataset, sj, grid)
+            return
         by = pd.Series([s["status"] for s in stats_]).value_counts().to_dict() if stats_ else {}
         done = sum(v for k, v in by.items() if k != "running")
         st.progress(min(1.0, done / max(1, grid)), text=f"{done:,} / {grid:,} runs finished "
@@ -361,7 +370,7 @@ def page_live():
         cols[1].metric("calls", f"{calls:,}")
         periods = sum(s.get("period", 0) for s in stats_)
         cols[2].metric("periods completed", f"{periods:,}")
-        if sj.get("started") and done:
+        if sj.get("status") == "running" and sj.get("started") and done:
             from datetime import datetime, timezone
             el = (datetime.now(timezone.utc) - datetime.fromisoformat(sj["started"])) \
                 .total_seconds()
@@ -386,7 +395,45 @@ def page_live():
     body()
 
 
+def _stage_summary(name: str, sj: dict, grid: int):
+    by = sj.get("status_counts") or {}
+    done = sum(v for k, v in by.items() if k != "running")
+    st.progress(min(1.0, done / max(1, grid)), text=f"{done:,} / {grid:,} runs finished "
+                f"({sj.get('status')})")
+    sp = sj.get("spend") or {}
+    cols = st.columns(4)
+    cols[0].metric("spend (this stage)", f"${sp.get('spent_usd', 0):.4f}",
+                   f"limit ${sj.get('stage_limit_usd')}", delta_color="off")
+    cols[1].metric("API calls", f"{sp.get('api_calls', 0):,}")
+    cols[2].metric("cache hits", f"{sp.get('cache_hits', 0):,}")
+    cols[3].metric("finished", (sj.get("finished") or "-")[:16].replace("T", " "))
+    st.write("Runs by status:", by)
+    runs = D.table(ROOT / "results" / name / "runs.csv")
+    if runs is not None and "calls" in runs:
+        calls = max(1, int(runs["calls"].sum()))
+        st.write({k: f"{runs[c].sum() / calls:.2%}" for k, c in
+                  (("invalid", "invalid_replies"), ("fallbacks", "fallbacks"),
+                   ("incomplete", "incomplete")) if c in runs})
+    st.caption(f"Final summary from `{D.rel(D.log_dir(name) / 'stage.json')}` and "
+               f"`results/{name}/runs.csv`; live status files exist only on the machine that "
+               "runs the stage.")
+    st.subheader("Pooled PGR / PLR / DE (unanalysed counts)")
+    st.dataframe(provisional(name), hide_index=True)
+
+
+def _group_label(kind: str) -> str:
+    bg = PZ.KIND_BACKGROUND.get(kind)
+    return f"belief group ({bg})" if bg and kind not in PZ.BACKGROUNDS else kind
+
+
 def provisional(name: str) -> pd.DataFrame:
+    files = D.run_files(name)
+    stamp = max((f.stat().st_mtime for f in files), default=0)
+    return _provisional(name, len(files), stamp)
+
+
+@st.cache_data(show_spinner="Reading run logs...", max_entries=8)
+def _provisional(name: str, _n: int, _stamp: float) -> pd.DataFrame:
     """Counts only (no statistics): pooled over finished periods in the logs."""
     acc: dict = {}
     for f in D.run_files(name):
@@ -394,7 +441,7 @@ def provisional(name: str) -> pd.DataFrame:
         start = next((e for e in ev if e["type"] == "run_start"), None)
         if not start:
             continue
-        g = start["kind"] if start["kind"] != "belief" else "belief group"
+        g = _group_label(start["kind"])
         for e in ev:
             if e["type"] != "period_end":
                 continue
@@ -516,7 +563,9 @@ def method_arm_filter(key: str):
     method = c1.radio("Counting", ["odean", "barber"], horizontal=True, key=f"m{key}",
                       format_func=lambda m: {"odean": "Odean (sale months)",
                                              "barber": "Barber (all months)"}[m])
-    arm = c2.selectbox("Arm", ["all", "none", "log", "reflect"], key=f"a{key}")
+    arm = c2.selectbox("Arm", ["all", *PR.ARMS], key=f"a{key}",
+                       help="'all' pools the arms of each dataset: Batch A pools none, log and "
+                            "reflect; the goals dataset pools its two reflection-goal arms.")
     return method, arm
 
 
