@@ -5,6 +5,10 @@ than losers), stably and controllably? The full specification is
 [docs/final-run-plan.md](docs/final-run-plan.md); progress, spend and open questions are in
 [docs/final-run-progress.md](docs/final-run-progress.md).
 
+## Streamlit app
+
+View the documentation app at [ceteris-paribus.streamlit.app](https://ceteris-paribus.streamlit.app/).
+
 ## Install
 
 ```bash
