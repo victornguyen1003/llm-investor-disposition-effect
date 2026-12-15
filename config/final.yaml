@@ -1,0 +1,243 @@
+# Final run (docs/final-run-plan.md). Changing anything under `llm` (except prices and
+# concurrency), `market` or `portfolio` changes the prompts or the paths, so the next run makes
+# new paid calls. Analysis, dummy runs, dry runs and --replay are free.
+
+study: final                  # cache/final/ holds every reply of every stage
+
+llm:
+  backend: openai             # openai | dummy (rule-based agents, no API)
+  model: gpt-6-luna
+  service_tier: flex
+  reasoning_effort: low
+  max_output_tokens: 1200     # includes reasoning tokens
+  json_mode: true             # text.format = json_object; every user message contains "JSON"
+  timeout_s: 900
+  max_incomplete_retries: 5
+  retry_stop_s: 3600          # one request failing this long with retryable errors stops the stage
+  concurrency: 8              # requests in flight; may be raised after the pilot if 429s < 1%
+  # Expected output tokens per call for the "typical" projection (the upper bound always uses
+  # max_output_tokens): measured in the pilot, 374.9 per call
+  # (results/final_gpt-6-luna_A_pilot/stage_stats.json, mean_output_tokens).
+  est_output_tokens: 375
+  # USD per 1M tokens, per model. A paid run for a model without prices stops before any call.
+  # cached_input is set to the full input price (conservative) until the cached rate is known.
+  prices:
+    gpt-6-luna: {input: 0.05, cached_input: 0.05, output: 0.25}
+    # Standard tier, short context (OpenAI pricing page, screenshot from Victor 2026-12-13).
+    # Sol does not support Flex (same page), so it runs on the standard tier.
+    gpt-6.2-sol: {input: 2.00, cached_input: 0.10, output: 10.00}
+  service_tiers:
+    gpt-6-luna: flex
+    gpt-6.2-sol: default
+
+budget:
+  cap_usd: 50.00              # raised from 40 by Victor (2026-12-12)
+  stage_limits:               # USD per budget group, set by Victor (2026-12-12) to cover each
+                              # group's worst-case projection (results/projections/stages.json,
+                              # every call at max_output_tokens); never raise without Victor
+    pilot: 1                  # worst case 0.98
+    final_A: 22               # 7.1 and 7.4 together; worst case 12.47 + 9.19 = 21.66
+    final_replicate: 4        # worst case 3.89
+    final_B: 4                # worst case 3.37
+    final_regimes: 8          # worst case 7.81 (four regimes)
+    final_sol: 10             # Victor, 2026-12-13: Sol capped at $10 for now (typical $8.30,
+                              # worst case $22.16); may be raised later to run more
+
+market:
+  market_seed: 20261211       # path k uses the RNG seed market_seed + k
+  periods: 15
+  start_price: 100.0
+  calibration_file: results/calibration/prices.json
+
+portfolio:
+  initial_cash: 50000.0
+  initial_shares: 100         # of every stock, bought at 100 in period 0
+
+# Run stages (plan §7). personas: id ranges, C0, C1, BL1-BL5, BC1-BC5 (beliefs on C1), or cross_model (chosen from the
+# Batch A main-effects model by analyze-final). paths: [first, last] inclusive.
+stages:
+  pilot:
+    dataset_batch: A
+    personas: [A00-A07, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [0, 2]
+    budget_group: pilot
+    pilot: true
+  A:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [0, 9]
+    budget_group: final_A
+  A_paths10_19:               # optional: the 12 fixed personas on paths 10-19 (plan §5.4b);
+                              # started only by the rule in `paths-rule` (Victor, 2026-12-12)
+    dataset_batch: A
+    personas: [C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [10, 19]
+    suffix: paths10_19
+    budget_group: final_A
+  rep1:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    replicate: 1
+    budget_group: final_replicate
+  B:
+    dataset_batch: B
+    personas: [B00-B63, C0, C1]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    budget_group: final_B
+  goals:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [reflect_performance, reflect_persona]
+    regime: base
+    paths: [0, 9]
+    goals: true
+    budget_group: final_A
+  bull:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none]
+    regime: bull
+    paths: [100, 104]
+    budget_group: final_regimes
+  bear:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none]
+    regime: bear
+    paths: [200, 204]
+    budget_group: final_regimes
+  sideways:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none]
+    regime: sideways
+    paths: [300, 304]
+    budget_group: final_regimes
+  high_vol:
+    dataset_batch: A
+    personas: [A00-A63, C0, C1, BL1-BL5, BC1-BC5]
+    arms: [none]
+    regime: high_vol
+    paths: [400, 404]
+    budget_group: final_regimes
+  sol:
+    dataset_batch: X
+    personas: [N0, N1, NL1-NL5, NC1-NC5, cross_model]   # bare set (plan §5.4c)
+    arms: [none]
+    regime: base
+    paths: [0, 4]
+    model: gpt-6.2-sol
+    budget_group: final_sol
+
+  # Bare backgrounds (plan §5.4c, Victor 2026-12-13): N0 = role sentence only, N1 = N0 + cue,
+  # NL1-NL5 / NC1-NC5 = N0 / N1 + one belief. Each `<stage>_bare` has the same arms, regime and
+  # paths as <stage> and is merged into it by analyze-final. `run-final --stage bare` runs all.
+  A_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [0, 9]
+    suffix: bare
+    budget_group: final_A
+  A_paths10_19_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none, log, reflect]
+    regime: base
+    paths: [10, 19]
+    suffix: paths10_19_bare
+    budget_group: final_A
+  B_bare:                     # N0 and N1 in Batch B: same prompts and paths as A_bare (cache)
+    dataset_batch: B
+    personas: [N0, N1]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    suffix: bare
+    budget_group: final_B
+  rep1_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: base
+    paths: [0, 9]
+    replicate: 1
+    suffix: bare
+    budget_group: final_replicate
+  goals_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [reflect_performance, reflect_persona]
+    regime: base
+    paths: [0, 9]
+    goals: true
+    suffix: bare
+    budget_group: final_A
+  bull_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: bull
+    paths: [100, 104]
+    suffix: bare
+    budget_group: final_regimes
+  bear_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: bear
+    paths: [200, 204]
+    suffix: bare
+    budget_group: final_regimes
+  sideways_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: sideways
+    paths: [300, 304]
+    suffix: bare
+    budget_group: final_regimes
+  high_vol_bare:
+    dataset_batch: A
+    personas: [N0, N1, NL1-NL5, NC1-NC5]
+    arms: [none]
+    regime: high_vol
+    paths: [400, 404]
+    suffix: bare
+    budget_group: final_regimes
+
+# `run-final --stage regimes` runs these four in order.
+stage_groups:
+  regimes: [bull, bear, sideways, high_vol]
+  bare: [A_bare, A_paths10_19_bare, rep1_bare, goals_bare, bull_bare, bear_bare, sideways_bare,
+         high_vol_bare]
+
+# Stage order of the plan (§1, §7), for the app's overview.
+stage_order: [pilot, A, A_paths10_19, rep1, B, goals, bull, bear, sideways, high_vol, sol,
+              A_bare, A_paths10_19_bare, B_bare, rep1_bare, goals_bare, bull_bare, bear_bare,
+              sideways_bare, high_vol_bare]
+
+calibration:
+  tej_path: data/raw/allcompany_20y.csv
+  tdcc_age_path: data/investor_statistics.csv
+  tdcc_source_url: null       # TODO (open question): URL of the TDCC "Investors with Trading Accounts by Age" page
+  tdcc_edition: "2026/11"
+  seed: 20261212              # simulation draws inside the calibration (df fit, checks)
+
+analysis:
+  bootstrap_draws: 2000
+  bootstrap_seed: 20261213
+  wild_draws: 9999
+  equivalence_band: 0.03
