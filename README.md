@@ -1,13 +1,61 @@
 # LLM investors and the disposition effect: final run
 
-Can prompts make LLM trading agents show the disposition effect (selling winners more readily
-than losers), stably and controllably? The full specification is
-[docs/final-run-plan.md](docs/final-run-plan.md); progress, spend and open questions are in
-[docs/final-run-progress.md](docs/final-run-progress.md).
+Can prompts make LLM trading agents show the disposition effect (selling winners more readily than losers), stably and controllably?
 
 ## Streamlit app
 
 View the documentation app at [ceteris-paribus.streamlit.app](https://ceteris-paribus.streamlit.app/).
+
+## Replication package
+
+This repository is the replication package for the written report. It is public and can be
+downloaded without an account:
+
+- Repository: [https://github.com/victornguyen1003/llm-investor-disposition-effect](https://github.com/victornguyen1003/llm-investor-disposition-effect)
+- Download (zip): [https://github.com/victornguyen1003/llm-investor-disposition-effect/archive/refs/heads/main.zip](https://github.com/victornguyen1003/llm-investor-disposition-effect/archive/refs/heads/main.zip)
+
+**What it contains**
+
+| Item                                                                | Where                                                   |
+| ------------------------------------------------------------------- | ------------------------------------------------------- |
+| All code (simulation, agents, measurement, analysis, app)           | `src/llm_investors/`                                  |
+| Experiment design: model, prompts, stages, seeds, budget            | `config/final.yaml`, `docs/final-run-plan.md`       |
+| Every LLM reply received (one JSON per request)                     | `cache/final/`                                        |
+| Market calibration derived from the raw data                        | `results/calibration/`                                |
+| Persona table and other non-licensed inputs                         | `data/`                                               |
+| Run-level datasets of every stage (decisions, positions, reasoning) | `results/final_<dataset>/`                            |
+| All tables and figures in the report                                | `results/final/` (index: `results/final/README.md`) |
+| Tests (no API calls)                                                | `tests/`                                              |
+| AI use log (basis of the AI use statement)                          | `AI_USE_LOG.md`                                       |
+
+**What it does not contain.** The TEJ daily price file (`data/raw/allcompany_20y.csv`) is
+licensed and cannot be redistributed. Only the calibration derived from it is included
+(`results/calibration/`), and every later step reads only that. Everything below runs without
+the raw file and without an API key.
+
+**How to reproduce** (after [Install](#install)). Each level is free:
+
+1. **Tables and figures** from the included datasets:
+   ```bash
+   analyze-final
+   ```
+2. **Datasets and logs** from the cached LLM replies, then the tables and figures. `--replay`
+   reads only `cache/final/`, never creates an API client, and stops (exit code 4) instead of
+   paying if a reply is missing:
+   ```bash
+   for s in A A_paths10_19 rep1 B goals regimes sol bare B_bare; do
+     run-final --stage "$s" --replay || break
+   done
+   analyze-final
+   ```
+3. **New LLM calls.** Running a stage without `--replay` needs an `OPENAI_API_KEY` and costs
+   money (see [The API key](#the-api-key) and [Budget and gates](#budget-and-gates)). Model
+   replies are not deterministic, so new calls give new draws; the cache holds the draws behind
+   the report.
+
+Market paths are seeded (`market.market_seed` in `config/final.yaml`; path *k* uses seed
+
++ *k*), so prices, personas and prompts are identical on every run.
 
 ## Install
 
@@ -28,33 +76,33 @@ echo 'OPENAI_API_KEY=sk-...' > .env && chmod 600 .env
 
 ## Data inputs
 
-| File | What | In git |
-| --- | --- | --- |
-| `data/raw/allcompany_20y.csv` | TEJ daily export, 2005-01 to 2026-11 (licensed, about 0.9 GB) | no |
-| `data/investor_statistics.csv` | TDCC "Investors with Trading Accounts by Age", 2026/11 | yes |
-| `data/benchmarks/barber_2007_table3_panelB.csv` | Barber et al. (2007) Table 3 Panel B | yes |
-| `data/design/personas_final.csv` | the 135 personas, written by code | yes |
+| File                                              | What                                                          | In git |
+| ------------------------------------------------- | ------------------------------------------------------------- | ------ |
+| `data/raw/allcompany_20y.csv`                   | TEJ daily export, 2005-01 to 2026-11 (licensed, about 0.9 GB) | no     |
+| `data/investor_statistics.csv`                  | TDCC "Investors with Trading Accounts by Age", 2026/11        | yes    |
+| `data/benchmarks/barber_2007_table3_panelB.csv` | Barber et al. (2007) Table 3 Panel B                          | yes    |
+| `data/design/personas_final.csv`                | the 135 personas, written by code                             | yes    |
 
 `calibrate` reads the raw files once and writes `results/calibration/` (committed); the price
 generator and the persona builder read only those JSON files.
 
 ## Commands, in order
 
-| Step | Command | Cost |
-| --- | --- | --- |
-| Calibration | `calibrate` | free |
-| Pipeline check | `run-final --stage <stage> --backend dummy`, then `analyze-final --dummy` | free |
-| Projections for gate G1 | `project-stages` (all stages) or `run-final --stage A --dry-run` | free |
-| A paid stage | `run-final --stage pilot` (then `A`, `A_paths10_19`, `rep1`, `B`, `goals`, `regimes`, `bare`, `B_bare`, `sol`) | paid |
-| Unattended chain | `scripts/run_chain.sh <stage> ...` with `scripts/auto_update.sh` (analysis, commit, push after each stage) | paid |
-| Extra-paths rule | `paths-rule` (plan §5.4b) | free |
-| Rebuild a dataset | `build-dataset <dataset>` | free |
-| Call statistics of a stage | `stage-stats <dataset>` | free |
-| Analysis | `analyze-final` (also writes `results/final/README.md`, `interpretation.md` and `docs/prompt-design-guide-draft.md`) | free |
-| Hand-off documents only | `handoff-docs` | free |
-| Reply cache | `cache-stats` | free |
-| Publish logs for the app | `publish-logs` (paid stages do it automatically) | free |
-| Documentation app | `final-viewer` (or `streamlit run src/llm_investors/app/streamlit_app.py`) | free |
+| Step                       | Command                                                                                                                            | Cost |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| Calibration                | `calibrate`                                                                                                                      | free |
+| Pipeline check             | `run-final --stage <stage> --backend dummy`, then `analyze-final --dummy`                                                      | free |
+| Projections for gate G1    | `project-stages` (all stages) or `run-final --stage A --dry-run`                                                               | free |
+| A paid stage               | `run-final --stage pilot` (then `A`, `A_paths10_19`, `rep1`, `B`, `goals`, `regimes`, `bare`, `B_bare`, `sol`) | paid |
+| Unattended chain           | `scripts/run_chain.sh <stage> ...` with `scripts/auto_update.sh` (analysis, commit, push after each stage)                     | paid |
+| Extra-paths rule           | `paths-rule` (plan §5.4b)                                                                                                       | free |
+| Rebuild a dataset          | `build-dataset <dataset>`                                                                                                        | free |
+| Call statistics of a stage | `stage-stats <dataset>`                                                                                                          | free |
+| Analysis                   | `analyze-final` (also writes `results/final/README.md`, `interpretation.md` and `docs/prompt-design-guide-draft.md`)       | free |
+| Hand-off documents only    | `handoff-docs`                                                                                                                   | free |
+| Reply cache                | `cache-stats`                                                                                                                    | free |
+| Publish logs for the app   | `publish-logs` (paid stages do it automatically)                                                                                 | free |
+| Documentation app          | `final-viewer` (or `streamlit run src/llm_investors/app/streamlit_app.py`)                                                     | free |
 
 Stages and their datasets (`final_<model>_<batch>[_<regime>][_rep<k>][_goals][_pilot][_<suffix>]`)
 are in `config/final.yaml`. The fixed personas of the main results are N0 (role sentence only),
@@ -76,17 +124,11 @@ Exit codes of `run-final`: 2 fatal API error (`logs/<dataset>/FATAL_ERROR.json`)
 (`RETRY_STOP.json`), 4 replay cache miss, 5 budget stop, 6 more than 1% of runs ended as
 `incomplete_stop`. Re-running after any stop replays completed calls at $0.
 
-## Replay at $0
+## Sharing the reply cache
 
-Every completed reply is cached in `cache/final/` (one JSON per request, committed). Anyone can
-rebuild every log, dataset and result without a key:
-
-```bash
-run-final --stage A --replay && analyze-final
-```
-
-`--replay` never creates an API client; a missing reply stops the replay instead of paying.
-Commit the cache after every paid stage (`cache-stats` shows what is not yet committed). One
+Every completed reply is cached in `cache/final/` (one JSON per request, committed), which is
+what makes the replay in [Replication package](#replication-package) free. Commit the cache
+after every paid stage (`cache-stats` shows what is not yet committed). One
 person runs each paid stage: pull before, commit the cache after.
 
 ## Layout
