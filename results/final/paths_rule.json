@@ -1,0 +1,93 @@
+{
+  "written": "2026-12-12T15:30:40+00:00",
+  "dataset": "final_gpt-6-luna_A",
+  "rule": "Take the 11 fixed-persona contrasts in Batch A: C1 - C0 and the ten belief contrasts (BL1-BL5 vs C0, BC1-BC5 vs C1), Odean counting, arms pooled. A contrast is \"inconclusive\" when its 95% path-bootstrap CI contains 0 and is not inside the equivalence band (analysis.equivalence_band, ±0.03). Extend if at least one contrast is inconclusive.",
+  "equivalence_band": 0.03,
+  "inconclusive": 7,
+  "of": 11,
+  "extend": true,
+  "stage": "A_paths10_19",
+  "contrasts": [
+    {
+      "contrast": "C1 - C0",
+      "dDE": 0.0881080112934649,
+      "dDE_lo": -0.009394258846827536,
+      "dDE_hi": 0.17700048837047533,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BL1 (efficient_market) - C0",
+      "dDE": -0.027536778574122955,
+      "dDE_lo": -0.1681312614429004,
+      "dDE_hi": 0.10394177368598262,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BL2 (mispricing) - C0",
+      "dDE": 0.05126277205980412,
+      "dDE_lo": -0.10931019259053654,
+      "dDE_hi": 0.20465328748323072,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BL3 (random_walk) - C0",
+      "dDE": -0.027536778574122955,
+      "dDE_lo": -0.1681312614429004,
+      "dDE_hi": 0.10394177368598262,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BL4 (momentum) - C0",
+      "dDE": -0.43018432407881135,
+      "dDE_lo": -0.6374150414584191,
+      "dDE_hi": -0.2196698374515563,
+      "class": "CI excludes 0"
+    },
+    {
+      "contrast": "BL5 (reversal) - C0",
+      "dDE": 0.2360386564898782,
+      "dDE_lo": 0.11184774869524622,
+      "dDE_hi": 0.33298582641905144,
+      "class": "CI excludes 0"
+    },
+    {
+      "contrast": "BC1 (efficient_market) - C1",
+      "dDE": -0.09078130665624828,
+      "dDE_lo": -0.21406743019129462,
+      "dDE_hi": 0.038099381672725516,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BC2 (mispricing) - C1",
+      "dDE": 0.15935984452126262,
+      "dDE_lo": 0.10991460316499917,
+      "dDE_hi": 0.22887062172880315,
+      "class": "CI excludes 0"
+    },
+    {
+      "contrast": "BC3 (random_walk) - C1",
+      "dDE": -0.04878146636709613,
+      "dDE_lo": -0.1602932708658212,
+      "dDE_hi": 0.08500634893749613,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BC4 (momentum) - C1",
+      "dDE": 0.07921943681482063,
+      "dDE_lo": -0.02332802547188026,
+      "dDE_hi": 0.1859471822384723,
+      "class": "inconclusive"
+    },
+    {
+      "contrast": "BC5 (reversal) - C1",
+      "dDE": 0.2980653918992422,
+      "dDE_lo": 0.1725766246770312,
+      "dDE_hi": 0.4486975953314307,
+      "class": "CI excludes 0"
+    }
+  ],
+  "sources": [
+    "manipulation_check.csv",
+    "beliefs.csv"
+  ]
+}

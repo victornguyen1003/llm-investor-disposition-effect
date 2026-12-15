@@ -1,0 +1,26 @@
+{
+  "dataset": "final_gpt-6.2-sol_X",
+  "model": "gpt-6.2-sol",
+  "runs": 110,
+  "status_counts": {
+    "complete": 110
+  },
+  "calls": 1650,
+  "calls_per_run": 15.0,
+  "mean_input_tokens": 746.7709090909091,
+  "mean_output_tokens": 223.71030303030304,
+  "mean_reasoning_tokens": 0.0,
+  "usage_priced_usd_total": 6.155564,
+  "cost_per_run_usd": 0.05595967272727273,
+  "cost_per_call_usd": 0.0037306448484848483,
+  "invalid_rate": 0.0,
+  "fallback_rate": 0.0,
+  "incomplete_rate": 0.0,
+  "rejected_orders_per_decision": 0.0,
+  "rate_429": 0.0,
+  "concurrency": 8,
+  "service_tiers": {
+    "default": 1650
+  },
+  "note": "Usage-priced cost counts every call in the logs, cached or not, so it is what the stage costs from an empty cache. Rates are per call attempt."
+}

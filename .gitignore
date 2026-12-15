@@ -1,40 +1,48 @@
-# Secrets
+.venv/
+
+# Secrets: the OpenAI key lives in a local .env (one line: OPENAI_API_KEY=sk-...).
 .env
 .env.*
-!.env.example
-
-# Python
 __pycache__/
-*.py[cod]
+.pytest_cache/
 *.egg-info/
+
+# The reply cache IS committed: it makes `--replay` free for every collaborator (README,
+# "Sharing the cache"). Only machine-local files inside it are ignored.
+cache/*/spend.json
+cache/**/*.tmp
+
+# Logs are regenerated for free from the committed cache with `--replay`. Anchored to the
+# root: published/logs/ (gzipped copies for the deployed viewer, `publish-logs`) is committed.
+/logs/
+
+# Pipeline checks and prompt previews are regenerated for free.
+results/*_dummy/
+results/*_dryrun/
+
+
+# Licensed raw data (TEJ). Never commit it; only the derived results/calibration/ JSON is
+# committed, and the price generator / persona builder read only that.
+/data/raw/**
+!/data/raw/**/
+!/data/raw/**/README.md
+
+# From main: example env file, tooling, editors / OS.
+!.env.example
+*.py[cod]
 build/
 dist/
-.venv/
 venv/
-
-# Tooling caches
-.pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
 .coverage
 htmlcov/
-
-# Simulation outputs
-# Raw per-run JSONL logs are large (hundreds of MB) and regenerable
-logs/
-# LLM response cache
-cache/
-# Dummy-model and dry-run outputs are smoke tests, not results
-results/*_dummy/
-results/*_dryrun/
-
-# Editors / OS
 .vscode/
 .idea/
 *.swp
 .DS_Store
 Thumbs.db
 
-# Papers, proposals and notes stay local (copyrighted PDFs, working drafts).
+# Papers, private notes and exports stay local (copyrighted PDFs, licensed data, working drafts).
 /assets/
