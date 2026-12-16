@@ -198,59 +198,50 @@ def tab_stability() -> None:
 
 
 # ---------------------------------------------------------------- Prompt Design Guide (appendix)
-# Chinese translations of the English prompt sentences (src/llm_investors/agents/personas.py).
-# "（相對於 …）" gives the sentence used when the factor is switched off.
-SENTENCE_ZH = {
-    "loss_sensitivity": "虧損新台幣 1,000 元帶來的困擾，約為獲利 1,000 元帶來喜悅的兩倍。",
-    "mental_accounting": "你把每檔股票視為獨立帳戶，以買入後是漲是跌來評判它。",
-    "regret_aversion": "你非常不願承認某次買進是錯誤的。",
-    "realization_utility": "實現獲利讓你真正感到滿足，認賠賣出則令你痛苦。",
-    "loss_sensitivity_f": "失望對你的影響，約為同等驚喜的兩倍。",
-    "mental_accounting_f": "你喜歡分開記錄每個決定，並在意每個決定本身的結果。",
-    "regret_aversion_f": "向自己承認錯誤讓你非常不舒服。",
-    "realization_utility_f": "以好結果結束一件事讓你滿足，以壞結果收場則令你痛苦。",
-    "financial_literacy": "你學過財務，了解風險、報酬與分散投資。",
-    "experience": "你交易台灣上市股票超過二十年。",
-    "professional": "你在投資公司專業管理股票投資組合。",
-    "age": "你 59 歲（相對於 32 歲）。",
-    "gender": "你是女性（相對於男性）。",
-    "trading_activity": "你每天查看帳戶，每月交易數次（相對於一年查看幾次、很少交易）。",
-    "income_stability": "你有穩定的月薪（相對於收入每月變動很大）。",
-    "dependents": "你扶養配偶與兩名子女（相對於沒有人依賴你的收入）。",
-    "horizon": "你預期多年內不會用到這筆錢（相對於一年內可能需要）。",
-    "wealth_share": "這個帳戶只占你總儲蓄的一小部分（相對於占大部分）。",
-    "region": "你住在台北（相對於高雄）。",
-}
-BELIEF_ZH = {
-    "efficient_market": "市場價格已反映所有可得資訊，沒有人能可靠預測哪檔股票表現較好。",
-    "mispricing": "每檔股票有依公司業務而定的真實價值，市場價格可能長期大幅偏離。",
-    "random_walk": "價格隨機變動，過去的漲跌無法預測未來。",
-    "momentum": "上漲的股票傾向續漲，下跌的股票傾向續跌。",
-    "reversal": "大漲的股票傾向回落，大跌的股票傾向回升。",
-}
+# The English sentences exactly as sent to the model, read from the experiment's own constants
+# (src/llm_investors/agents/personas.py) and the calibrated ages, so the guide cannot drift.
+def prompt_sentences() -> tuple[dict, dict]:
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from llm_investors.agents import personas  # noqa: E402
+    ages = json.loads((ROOT / "results" / "calibration" / "attributes.json").read_text(encoding="utf-8"))
+    fill = {"older_age": int(ages["older_age"]), "younger_age": int(ages["younger_age"])}
+    factors = {}
+    for key, _group, on, off in personas.FACTORS:
+        text = on.format(**fill)
+        if off is not None:
+            text += f" (vs. {off.format(**fill)})"
+        factors[key] = text
+    esc = lambda t: (t.replace("\\", "\\textbackslash{}").replace("$", "\\$").replace("%", "\\%")
+                     .replace("&", "\\&").replace("#", "\\#").replace("_", "\\_"))
+    return ({k: esc(v) for k, v in factors.items()},
+            {k: esc(v) for k, v in personas.BELIEF_SENTENCE.items()})
+
+
 YES_NO = {"True": "是", "False": "否"}
 
 
 def tab_guide_sentences() -> None:
     fe = rows("factor_effects")
     sc = {r["term"]: r for r in rows("stability_scorecard") if r["type"] == "factor"}
-    recs = [pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD) for f in SENTENCE_ZH]
+    sentences, _ = prompt_sentences()
+    recs = [pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD) for f in sentences]
     recs.sort(key=lambda r: -float(r["dDE_controlled"]))
     body = []
     for r in recs:
         f, s = r["factor"], sc[r["factor"]]
         regimes = all(s[f"{g}_same_sign"] == "True" for g in ["bull", "bear", "sideways", "high_vol"])
         body.append(
-            f"{SENTENCE_ZH[f]} & {num(r['dDE_controlled'])} & {'是' if float(r['p_holm']) < 0.05 else '否'} & "
+            f"{sentences[f]} & {num(r['dDE_controlled'])} & {'是' if float(r['p_holm']) < 0.05 else '否'} & "
             f"{YES_NO[s['B_same_sign']]} & {'是' if regimes else '否'}"
         )
     write(OUT / "tables" / "guide_sentences.tex", table(
-        "人設句子對處分效應的影響與穩定性", "tab:guide-sentences", "p{0.5\\linewidth}cccc",
-        "句子（中譯） & $\\Delta$DE & 顯著 & B 批同向 & 四種情境同向",
+        "人設句子對處分效應的影響與穩定性", "tab:guide-sentences", ">{\\raggedright\\arraybackslash}p{0.5\\linewidth}cccc",
+        "人設句子 & $\\Delta$DE & 顯著 & B 批同向 & 四種情境同向",
         body,
         "$\\Delta$DE 為加入該句後、控制其他句子之處分效應變化（Batch A，記憶條件合併）；顯著指 Holm 校正後 $p<0.05$；"
         "B 批同向指另一批 64 個人設的效果方向相同；四種情境同向指多頭、空頭、盤整與高波動下方向皆相同。"
-        "居住地區為安慰劑。實驗所用提示詞為英文，此處為中譯。"
+        "句子為實驗所用之原句；括號內為該因子關閉時的句子。居住地區為安慰劑。"
         "資料來源：\\texttt{factor\\_effects.csv}、\\texttt{stability\\_scorecard.csv}。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 
@@ -258,13 +249,14 @@ def tab_guide_sentences() -> None:
 def tab_guide_beliefs() -> None:
     b = rows("fixed_20_paths_beliefs")
     body = []
-    for k, zh in BELIEF_ZH.items():
+    _, beliefs = prompt_sentences()
+    for k, zh in beliefs.items():
         n0 = pick(b, belief=k, background="N0", arm="all", method=METHOD)
         n1 = pick(b, belief=k, background="N1", arm="all", method=METHOD)
         body.append(f"{zh} & {num(n0['dDE'])} {ci(n0['dDE_lo'], n0['dDE_hi'])} & {num(n1['dDE'])} {ci(n1['dDE_lo'], n1['dDE_hi'])}")
     write(OUT / "tables" / "guide_beliefs.tex", table(
-        "投資信念句子對處分效應的影響", "tab:guide-beliefs", "p{0.42\\linewidth}cc",
-        "信念句子（中譯） & 相對 N0 & 相對 N1",
+        "投資信念句子對處分效應的影響", "tab:guide-beliefs", ">{\\raggedright\\arraybackslash}p{0.48\\linewidth}cc",
+        "信念句子 & 相對 N0 & 相對 N1",
         body,
         "N0 僅有角色句，N1 另加一句描述處分行為之習慣句；同一路徑成對比較，20 條路徑，記憶條件合併。"
         "資料來源：\\texttt{fixed\\_20\\_paths\\_beliefs.csv}。",
