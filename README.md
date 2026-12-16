@@ -137,3 +137,5 @@ person runs each paid stage: pull before, commit the cache after.
 src/llm_investors/  agents/ envs/ calibration/ llm/ measure/ analysis/ sim/ app/
 config/final.yaml   data/   results/   cache/   logs/ (git-ignored)   published/logs/
 ```
+
+The written report for the competition is in `paper/` (see `paper/README.md`); `make` in `paper/` exports it to `report.pdf`.

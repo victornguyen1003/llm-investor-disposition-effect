@@ -1,0 +1,59 @@
+% Preamble: follows the official 書面研究報告格式範本 (Downloads/書面研究報告格式範本 - 正文.docx):
+% US Letter, margins 2.54 cm top/bottom and 3.17 cm left/right, 標楷體, title 16 pt bold,
+% headings 14 pt bold numbered "1. 問題定義", body 12 pt. Compile with xelatex (not pdflatex).
+\usepackage[letterpaper,top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm]{geometry}
+\usepackage{fontspec}
+\usepackage[AutoFakeBold=2.5,AutoFakeSlant=0.2]{xeCJK}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{refs.bib}
+
+% ---------------------------------------------------------------- fonts
+% 標楷體 as in the template. The first font found is used, so the same files compile on
+% Windows (DFKai-SB), a Mac with BiauKai TC installed from Font Book, Overleaf (AR PL UKai TW),
+% and otherwise fall back to a Ming / Hei font. The log line "CJK font:" says which one was used.
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}}
+\newcommand{\usecjk}[1]{\setCJKmainfont{#1}\setCJKsansfont{#1}\setCJKmonofont{#1}\typeout{CJK font: #1}}
+\IfFontExistsTF{DFKai-SB}{\usecjk{DFKai-SB}}{%
+\IfFontExistsTF{BiauKai TC}{\usecjk{BiauKai TC}}{%
+\IfFontExistsTF{BiauKai}{\usecjk{BiauKai}}{%
+\IfFontExistsTF{Kaiti TC}{\usecjk{Kaiti TC}}{%
+\IfFontExistsTF{AR PL UKai TW}{\usecjk{AR PL UKai TW}}{%
+\IfFontExistsTF{Noto Serif CJK TC}{\usecjk{Noto Serif CJK TC}}{%
+\IfFontExistsTF{GenRyuMin2 TW}{\usecjk{GenRyuMin2 TW}}{%
+\usecjk{Heiti TC}}}}}}}}
+
+% ---------------------------------------------------------------- Chinese typesetting
+\xeCJKsetup{PunctStyle=quanjiao}
+\setlength{\parindent}{2em}
+\setstretch{1.25}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\appendixname}{附錄}
+\captionsetup{labelsep=quad,font=small}
+\graphicspath{{generated/figures/}}
+
+% Headings as in the template: "1. 問題定義" 14 pt bold; subsections "1.1" 12 pt bold.
+\titleformat{\section}{\fontsize{14}{20}\selectfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\fontsize{12}{18}\selectfont\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.4em}
+
+% ---------------------------------------------------------------- helpers
+\newcommand{\DE}{\mathrm{DE}}
+\newcommand{\PGR}{\mathrm{PGR}}
+\newcommand{\PLR}{\mathrm{PLR}}
+% \todo{...}: visible red note for teammates. `make check` lists what is left.
+\newcommand{\todo}[1]{\textcolor{red}{【TODO：#1】}}

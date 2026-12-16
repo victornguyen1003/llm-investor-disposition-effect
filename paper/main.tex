@@ -1,0 +1,28 @@
+% 前瞻金融研究競賽：書面研究報告（研究主題：生成式 AI 與行為財務研究）
+% Sections follow the official 書面研究報告格式範本 (封面 + 正文 1–6).
+% Build: `make` in this folder. See README.md.
+\documentclass[12pt]{article}
+\input{preamble}
+\input{generated/numbers}
+
+\begin{document}
+
+\input{sections/00_cover}          % 參賽作品封面 (no page number)
+
+% Body = 摘要 through 4. 結論與具體建議: 8–12 pages (簡章：不含附錄及參考文獻).
+\pagenumbering{arabic}
+\input{sections/00_abstract}       % 作品標題 + 摘要 (300–500 字)
+\input{sections/01_problem}        % 1. 問題定義 (incl. literature review)
+\input{sections/02_method_data}    % 2. 執行方法與資料說明
+\input{sections/03_results}        % 3. 分析結果與實務應用
+\input{sections/04_conclusion}     % 4. 結論與具體建議
+\typeout{BODY-LAST-PAGE=\thepage}
+
+\printbibliography[heading=bibnumbered,title={參考文獻}]   % 5. 參考文獻
+\input{sections/06_replication}    % 6. 分析結果重現資料包連結網址
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\end{document}
