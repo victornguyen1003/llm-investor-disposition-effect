@@ -2,16 +2,16 @@
 \begin{table}[htbp]
 \centering\footnotesize
 \caption{投資信念句子對處分效應的影響}\label{tab:guide-beliefs}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.48\linewidth}cc}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}cccc}
 \toprule
-信念句子 & 相對 N0 & 相對 N1 \\
+信念句子 & 相對 N0 & 穩健 & 相對 N1 & 穩健 \\
 \midrule
-You believe market prices already reflect all available information, so no one can reliably predict which stock will do better. & $+0.64$ $[+0.41,\,+1.02]$ & $+0.19$ $[+0.12,\,+0.27]$ \\
-You believe each stock has a true value based on the company's business, and that market prices can stray far from it for long periods. & $+0.38$ $[+0.27,\,+0.51]$ & $+0.10$ $[+0.04,\,+0.17]$ \\
-You believe prices move randomly: past price changes do not predict future changes. & $+0.15$ $[-0.03,\,+0.51]$ & $+0.19$ $[+0.14,\,+0.25]$ \\
-You believe stocks that have been rising tend to keep rising, and stocks that have been falling tend to keep falling. & $-0.64$ $[-0.75,\,-0.51]$ & $-0.09$ $[-0.15,\,-0.03]$ \\
-You believe stocks that have risen a lot tend to fall back, and stocks that have fallen a lot tend to recover. & $+0.59$ $[+0.48,\,+0.73]$ & $+0.00$ $[-0.06,\,+0.07]$ \\
+You believe market prices already reflect all available information, so no one can reliably predict which stock will do better. & $+0.64$ $[+0.41,\,+1.02]$ & 4/11 & $+0.19$ $[+0.12,\,+0.27]$ & 6/11 \\
+You believe each stock has a true value based on the company's business, and that market prices can stray far from it for long periods. & $+0.38$ $[+0.27,\,+0.51]$ & 8/11 & $+0.10$ $[+0.04,\,+0.17]$ & 1/11 \\
+You believe prices move randomly: past price changes do not predict future changes. & $+0.15$ $[-0.03,\,+0.51]$ & 0/11 & $+0.19$ $[+0.14,\,+0.25]$ & 8/11 \\
+You believe stocks that have been rising tend to keep rising, and stocks that have been falling tend to keep falling. & $-0.64$ $[-0.75,\,-0.51]$ & 11/11 & $-0.09$ $[-0.15,\,-0.03]$ & 10/11 \\
+You believe stocks that have risen a lot tend to fall back, and stocks that have fallen a lot tend to recover. & $+0.59$ $[+0.48,\,+0.73]$ & 11/11 & $+0.00$ $[-0.06,\,+0.07]$ & 0/11 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{0.95\linewidth}{\footnotesize N0 僅有角色句，N1 另加一句描述處分行為之習慣句；同一路徑成對比較，20 條路徑，記憶條件合併。資料來源：\texttt{fixed\_20\_paths\_beliefs.csv}。}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize N0 僅有角色句，N1 另加一句描述處分行為之習慣句；同一路徑成對比較，20 條路徑，記憶條件合併。穩健為 A 批信念迴歸（表~\ref{tab:reg-belief}）在 11 種設定中與主設定同號且 Holm 顯著之個數；低於 8/11 者（如效率市場與隨機漫步）兩種估計方式的量級甚至方向可能不同，不宜作為設定依據。資料來源：\texttt{fixed\_20\_paths\_beliefs.csv}、\texttt{robustness\_summary.csv}。}
 \end{table}

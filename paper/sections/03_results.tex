@@ -6,17 +6,16 @@
 以下除特別說明外，皆為 Odean 算法、A 批、三種記憶條件合併的結果；Barber 算法的結果列於附錄 A，主要結論不變，例外於文中說明。
 
 \subsubsection{RQ1 重現性}
-表~\ref{tab:rq1-cells} 為各人設組的 PGR、PLR 與 DE（各記憶條件分列見附錄表~\ref{tab:rq1-cells-arms}）。只有角色句的 N0 不呈現處分效應：
-DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），PGR 與 PLR 分別為 \NzeroPGR{} 與 \NzeroPLR{}，與 \textcite{yee2026} 發現未經設定的模型幾乎沒有處分效應一致。
+表~\ref{tab:rq1-cells} 為各人設組的 PGR、PLR 與 DE（各記憶條件分列見附錄表~\ref{tab:rq1-cells-arms}）。只有角色句的 N0 在記憶條件合併後 DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），與 \textcite{yee2026} 一致；但無記憶條件下，N0 在 20 條路徑上的 DE 為 \NzeroNoneTwenty{}（\NzeroNoneTwentyCI{}），空頭與盤整情境為 \NzeroBear{} 與 \NzeroSide{}，即未設定人設的模型傾向停損，合併後接近零是因為交易紀錄條件將其拉高。
 加上一句習慣句的 N1 則呈現強烈的處分效應，在 20 條路徑上相對 N0 提高 \ManipEffect{}（\ManipEffectCI{}），
 顯示本研究的衡量方法在模型被明確指示時能偵測到處分效應。64 個均衡人設合併後 DE 為 \DEbalanced{}（\DEbalancedCI{}），
-\SharePos{} 個人設的 DE 為正；PGR/PLR 為 \RatioBalanced{}，與 \textcite{barber2007} 台灣個人投資人的 \RatioBarber{} 同方向。
+\SharePos{} 個人設的 DE 為正；PGR/PLR 為 \RatioBalanced{}，與 \textcite{barber2007} 台灣個人投資人的 \RatioBarber{} 同方向；此合併值取決於每個句子各開一半的設計，只作方向比較。
 
 \input{generated/tables/rq1_cells}
 
-圖~\ref{fig:forest} 為 19 個因子的效果。以式~\eqref{eq:lpm} 控制其他因子後，心理帳戶（\EffMA{}）、實現效用（\EffRU{}）
-與後悔趨避（\EffRA{}）的原句提高處分效應，方向與文獻的解釋一致；金融素養（\EffFL{}）與專業投資人（\EffPro{}）降低處分效應，
-與成熟投資人處分效應較弱的實證結果 \parencite{dhar2006,feng2005} 方向相同，投資經驗則沒有可偵測的效果。
+圖~\ref{fig:forest} 為無記憶條件下 19 個因子的原始效果。三種記憶條件合併時，心理帳戶（原始差 \RawMA{}，控制後 \EffMA{}）、實現效用（\RawRU{}，\EffRU{}）
+與後悔趨避（\RawRA{}，\EffRA{}）的原句提高處分效應，方向與文獻的解釋一致；金融素養（\RawFL{}，\EffFL{}）與專業投資人（\RawPro{}，\EffPro{}）降低處分效應，
+與成熟投資人處分效應較弱的實證結果 \parencite{dhar2006,feng2005} 方向相同。投資經驗在 A 批的原始差為 \RawExp{}（\RawExpCI{}），但控制後與 A、B 兩批合併（\PooledExp{}）皆接近零，故不視為穩定效果。
 損失敏感度使處分效應降低 \EffLS{}：這類人設賣出利得部位的比例減少 \EffLSdPGR{}，賣出損失部位的比例增加 \EffLSdPLR{}，
 與損失趨避本身未必產生處分效應的理論結果 \parencite{barberis2009} 並不衝突。人口與財務特徵中，投資期限長（\EffHorizon{}）
 與帳戶占財富比重小（\EffWealth{}）的效果主要來自較少賣出損失部位（$\Delta$PLR 分別為 \EffHorizondPLR{} 與 \EffWealthdPLR{}），
@@ -25,16 +24,15 @@ DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），PGR 與 PLR 分別為 \NzeroPGR{} 
 \begin{figure}[htbp]
 \centering
 \input{generated/figures/forest}
-\caption{19 個人設因子對處分效應的影響（無記憶條件，Odean 算法）。點為因子開啟與關閉兩組人設之 DE 差，
-橫線為路徑 bootstrap 95\% 信賴區間，實心表示 Holm 校正後 $p<0.05$，灰色區域為 $\pm0.03$ 的等同於零區間。
+\caption{19 個人設因子對處分效應的影響（無記憶條件，Odean 算法）。點為因子開啟與關閉兩組人設之原始 DE 差，
+橫線為路徑 bootstrap 95\% 信賴區間；實心表示式~\eqref{eq:lpm} 之 $d_k$ 經 Holm 校正後 $p<0.05$，灰色區域為 $\pm0.03$ 的等同於零區間。正文所引為三種記憶條件合併之數值，與本圖略有不同。
 資料來源：\texttt{results/final/factor\_effects.csv}。}\label{fig:forest}
 \end{figure}
 
-無記憶條件下，安慰劑因子的控制後效果在 A 批為 \RegionA{}、在 B 批為 \RegionB{}，兩批都顯著但方向相反；
-其餘在兩批都顯著的 \BothSameSig{} 個因子方向一致。因此本研究將量級約 0.05 以下、且未在 B 批重現的效果視為不可靠。
+無記憶條件下，安慰劑因子的控制後效果在 A 批為 \RegionA{}、在 B 批為 \RegionB{}，兩批都顯著但方向相反；其餘在兩批都顯著的 \BothSameSig{} 個因子方向一致。兩批反號正是三因子交互作用混淆的特徵：合併兩批 128 個人設後，安慰劑的效果為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內，兩批方向不一致的另三個因子合併後也都接近零（附錄表~\ref{tab:foldover}）。即無關句子本身沒有效果，但會與其他句子交互作用 \parencite{sclar2024}，因此本研究以兩批合併的估計判斷句子效果。
 偏好的寫法也有決定性影響：四種偏好的僅感受句與原句之效果差異絕對值介於 \WordDiffMin{} 與 \WordDiffMax{}，信賴區間皆不含零，
-僅感受句中只有心理帳戶仍顯著（\EffMAf{}）（附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。
-投資信念的效果可能大於偏好句，例如在 N0 上相信動能會大幅降低處分效應，相信反轉則大幅提高（附錄表~\ref{tab:guide-beliefs}）。
+僅感受句中只有心理帳戶仍顯著（\EffMAf{}）（附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。決策理由的關鍵字亦同：開啟實現效用原句時，提到鎖住獲利的理由比例由 \KwRUoff{} 升至 \KwRUon{}，僅感受版本則幾乎不變（\KwRUfoff{} 對 \KwRUfon{}）。
+投資信念的效果可能大於偏好句：在 N0 上相信動能大幅降低處分效應、相信反轉大幅提高，兩者在各種估計下都穩健，效率市場與隨機漫步則依估計方法改變量級甚至方向（附錄表~\ref{tab:guide-beliefs}）。習慣句的效果也依背景而定：加在 N0 上（無記憶）提高 \ManipNone{}，加在原計畫基準 A00（C0）上只提高 \CueCzeroNone{}（\CueCzeroNoneCI{}），原預先登記的這項檢定在 10 條路徑下未通過（附錄表~\ref{tab:c0c1}）。
 在 13 種穩健性設定中，損失敏感度、心理帳戶與實現效用在全部設定下同號且顯著，共 \RobTwelve{} 個因子在至少 12 種設定下成立，
 另有 \RobZero{} 個因子在任何設定下都不顯著（附錄表~\ref{tab:robustness}）。
 兩種算法的主要差異在交易頻率與投資期限：Barber 算法下交易頻率的效果為 \TradingBarber{}，明顯大於 Odean 算法，
@@ -43,7 +41,7 @@ DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），PGR 與 PLR 分別為 \NzeroPGR{} 
 \subsubsection{RQ2 穩定性}
 表~\ref{tab:rq2} 彙整各項穩定性檢驗。以相同提示詞重新抽樣時，\ICCpersonas{} 個人設的 DE 之 ICC(2,1) 為 \ICCrep{}，
 路徑 bootstrap 區間下界 \ICCrepLo{} 仍高於事前設定的 0.75 門檻，19 個因子中 \RepSignAgree{} 方向不變，
-表示模型抽樣的隨機性遠小於人設之間的差異（圖~\ref{fig:scatter}a）。
+表示模型抽樣的隨機性遠小於人設之間的差異（圖~\ref{fig:scatter}a）；以 F 分配計算的 95\% 信賴區間 \parencite{mcgraw1996} 為 \ICCfCI{}。
 換成 64 個新組合的 B 批後，合併 DE 幾乎不變，19 個因子效果與 A 批的相關係數為 \ABpearson{}、一致性相關係數為 \ABccc{}，
 方向不一致的 \ABDisagreeN{} 個因子為\ABDisagree{}，其中只有安慰劑在 A 批顯著。四種市場情境下，均衡人設的 DE 介於 \RegimeMin{} 與 \RegimeMax{}，
 因子效果與基準情境的相關係數介於 \RegCorrMin{} 與 \RegCorrMax{}；相對地，N0 的 DE 隨情境在 \NzeroRegMin{} 至 \NzeroRegMax{} 之間變動
@@ -60,9 +58,9 @@ DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），PGR 與 PLR 分別為 \NzeroPGR{} 
 
 \subsubsection{RQ3 可控制性}
 若處分效應可以事前控制，以一批人設估計的效果應能預測新人設。本研究以 A 批無記憶條件估計 19 個因子的主效果模型，
-預測 B 批 \OOSpersonas{} 個新人設的 DE：觀察值對預測值的斜率為 \OOSslope{}（\OOSslopeCI{}），$R^2$ 為 \OOSrsq{}（\OOSrsqCI{}）
+預測 B 批 \OOSpersonas{} 個新人設的 DE：觀察值對預測值的斜率為 \OOSslope{}（\OOSslopeCI{}），$R^2$ 為 \OOSrsq{}（以人設重抽之 95\% 信賴區間 \OOSrsqPersonaCI{}）
 （圖~\ref{fig:scatter}b）。預測方向正確，但斜率小於 1，表示新人設之間的實際差異比預測略小，使用時宜將預測差距乘以約 0.84。
-透過選擇句子，均衡人設的觀察 DE 介於 \RangeMin{} 與 \RangeMax{}，加上 N0 與 N1，可設定的範圍涵蓋無處分效應到強烈處分效應。
+透過選擇句子，均衡人設的觀察 DE 介於 \RangeMin{} 與 \RangeMax{}，加上 N0 與 N1，可設定的範圍涵蓋反處分效應到強烈處分效應。單一人設的預測誤差均方根為 \OOSrmse{}，故宜以多個人設組成客群：自 B 批選出預測最接近目標的 5 個人設，目標 0.10、0.40、0.70 的觀察 DE 分別為 \TargetLowObs{}、\TargetMidObs{} 與 \TargetHighObs{}（附錄表~\ref{tab:rq3-targets}），最高者略低於目標，與斜率小於 1 一致。
 
 控制必須依效果大小加權。若只計算人設中提高與降低處分效應的句子數，DE 並不隨分數單調上升（附錄表~\ref{tab:dose}），
 因為等權計數把無效果的句子與效果最大的句子視為相同；附錄 B 的提示詞設計指南因此以表~\ref{tab:guide-sentences} 的估計值選擇句子。
@@ -83,4 +81,4 @@ DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），PGR 與 PLR 分別為 \NzeroPGR{} 
 本研究的基準偏誤、重複執行、市場情境與模型更換檢驗可作為其中一項，且不需客戶資料。
 第二是合成客戶沙盒：銀行以證券端交易紀錄計算各客群的 PGR 與 PLR，依 RQ3 選擇提示詞設定並在新路徑上驗證，
 再於模擬客群上篩選推播或介面設計，只對篩選後的版本進行真實測試，以降低真實實驗的成本與過度打擾客戶的風險。
-由於與投資無關的安慰劑句子也使處分效應改變 \PlaceboEffect{}，任何新的人設設定都應逐項測試。
+由於無關句子在單一批次中也會因交互作用改變處分效應，新的人設設定應以兩組互補的句子組合測試。此外，性別句在兩批合併後仍使處分效應改變 \PooledGender{}（\PooledGenderCI{}），即模型會依性別描述改變投資行為；以合成客戶測試推播或介面時，應檢查人口特徵造成的差異是否來自模型的刻板印象，以符合公平待客的要求。

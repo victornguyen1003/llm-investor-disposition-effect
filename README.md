@@ -38,6 +38,8 @@ the raw file and without an API key.
 1. **Tables and figures** from the included datasets:
    ```bash
    analyze-final
+   review-extras            # fold-over (A+B) estimates, ICC F-based CI, RQ3 targeting example
+   cd paper && make assets  # report tables and number macros
    ```
 2. **Datasets and logs** from the cached LLM replies, then the tables and figures. `--replay`
    reads only `cache/final/`, never creates an API client, and stops (exit code 4) instead of
@@ -99,6 +101,7 @@ generator and the persona builder read only those JSON files.
 | Rebuild a dataset          | `build-dataset <dataset>`                                                                                                        | free |
 | Call statistics of a stage | `stage-stats <dataset>`                                                                                                          | free |
 | Analysis                   | `analyze-final` (also writes `results/final/README.md`, `interpretation.md` and `docs/prompt-design-guide-draft.md`)       | free |
+| Review extras              | `review-extras` (writes `results/final/foldover.csv`, `rq3_targets.csv`, `review_extras.json`; run after `analyze-final`)  | free |
 | Hand-off documents only    | `handoff-docs`                                                                                                                   | free |
 | Reply cache                | `cache-stats`                                                                                                                    | free |
 | Publish logs for the app   | `publish-logs` (paid stages do it automatically)                                                                                 | free |

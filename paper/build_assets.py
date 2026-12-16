@@ -154,16 +154,18 @@ def tab_factor_effects() -> None:
         body.append(
             f"{FACTOR_LABELS[f]} & {num(r['dDE_raw'], 3)} {ci(r['dDE_lo'], r['dDE_hi'], 3)} & "
             f"{num(r['dPGR_raw'], 3)} & {num(r['dPLR_raw'], 3)} & "
-            f"{num(r['dDE_controlled'], 3)} & {pval(r['p_holm'])} & {CLASS_LABELS[r['classification']]}"
+            f"{num(r['dDE_controlled'], 3)} & {pval(r['p_holm'])} & ${float(r['mde_holm']):.3f}$ & "
+            f"{CLASS_LABELS[r['classification']]}"
         )
     write(OUT / "tables" / "factor_effects.tex", table(
-        "人設因子對處分效應之影響（A 批，記憶條件合併，Odean 算法）", "tab:factor-effects", "lcccccl",
-        "因子 & 原始 $\\Delta$DE [95\\% CI] & $\\Delta$PGR & $\\Delta$PLR & 控制後 $\\Delta$DE & Holm $p$ & 判定",
+        "人設因子對處分效應之影響（A 批，記憶條件合併，Odean 算法）", "tab:factor-effects", "lccccccl",
+        "因子 & 原始 $\\Delta$DE [95\\% CI] & $\\Delta$PGR & $\\Delta$PLR & 控制後 $\\Delta$DE & Holm $p$ & Holm MDE & 判定",
         body,
         "原始效果為因子開啟與關閉之人設合併 DE 差，信賴區間為路徑群集 bootstrap；控制後效果為式~\\eqref{eq:lpm} 之 $d_k$；"
-        "$p$ 值為 wild cluster bootstrap 並經 Holm 校正。「等同於零」表示信賴區間落在 $\\pm 0.03$ 之內。"
+        "$p$ 值為 wild cluster bootstrap 並經 Holm 校正；Holm MDE 為經 Holm 校正後檢定力 80\\% 之最小可偵測效果，"
+        "判定為「未定」的因子應解讀為檢定力不足，而非沒有效果。「等同於零」表示信賴區間落在 $\\pm 0.03$ 之內。"
         "資料來源：\\texttt{results/final/factor\\_effects.csv}。",
-    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}"))
+    ).replace("\\centering\\small", "\\centering\\scriptsize\\setlength{\\tabcolsep}{2.5pt}"))
 
 
 def tab_manipulation() -> None:
@@ -232,40 +234,53 @@ def tab_guide_sentences() -> None:
     sc = {r["term"]: r for r in rows("stability_scorecard") if r["type"] == "factor"}
     sentences, _ = prompt_sentences()
     recs = [pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD) for f in sentences]
+    fo = {r["factor"]: r for r in rows("foldover") if r["method"] == METHOD}
     recs.sort(key=lambda r: -float(r["dDE_controlled"]))
     body = []
     for r in recs:
         f, s = r["factor"], sc[r["factor"]]
         regimes = all(s[f"{g}_same_sign"] == "True" for g in ["bull", "bear", "sideways", "high_vol"])
+        pooled = fo[f]
+        star = "$^{*}$" if float(pooled["pooled_p_holm"]) < 0.05 else ""
         body.append(
             f"{sentences[f]} & {num(r['dDE_controlled'])} & {'是' if float(r['p_holm']) < 0.05 else '否'} & "
-            f"{YES_NO[s['B_same_sign']]} & {'是' if regimes else '否'}"
+            f"{num(pooled['pooled'])}{star} & {YES_NO[s['B_same_sign']]} & {'是' if regimes else '否'}"
         )
     write(OUT / "tables" / "guide_sentences.tex", table(
-        "人設句子對處分效應的影響與穩定性", "tab:guide-sentences", ">{\\raggedright\\arraybackslash}p{0.5\\linewidth}cccc",
-        "人設句子 & $\\Delta$DE & 顯著 & B 批同向 & 四種情境同向",
+        "人設句子對處分效應的影響與穩定性", "tab:guide-sentences", ">{\\raggedright\\arraybackslash}p{0.44\\linewidth}ccccc",
+        "人設句子 & $\\Delta$DE & 顯著 & A+B 合併 & B 批同向 & 四種情境同向",
         body,
         "$\\Delta$DE 為加入該句後、控制其他句子之處分效應變化（A 批，記憶條件合併）；顯著指 Holm 校正後 $p<0.05$；"
+        "A+B 合併為 A、B 兩批 128 個人設於無記憶條件之原始 $\\Delta$DE（表~\\ref{tab:foldover}），$^{*}$ 表示 Holm 校正後 $p<0.05$；"
         "B 批同向指另一批 64 個人設的效果方向相同；四種情境同向指多頭、空頭、盤整與高波動下方向皆相同。"
         "句子為實驗所用之原句；括號內為該因子關閉時的句子。居住地區為安慰劑。"
-        "資料來源：\\texttt{factor\\_effects.csv}、\\texttt{stability\\_scorecard.csv}。",
-    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+        "資料來源：\\texttt{factor\\_effects.csv}、\\texttt{foldover.csv}、\\texttt{stability\\_scorecard.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}"))
 
 
 def tab_guide_beliefs() -> None:
     b = rows("fixed_20_paths_beliefs")
+    rs = [r for r in rows("robustness_summary") if r["dataset"] == DATASET_A]
     body = []
     _, beliefs = prompt_sentences()
     for k, zh in beliefs.items():
         n0 = pick(b, belief=k, background="N0", arm="all", method=METHOD)
         n1 = pick(b, belief=k, background="N1", arm="all", method=METHOD)
-        body.append(f"{zh} & {num(n0['dDE'])} {ci(n0['dDE_lo'], n0['dDE_hi'])} & {num(n1['dDE'])} {ci(n1['dDE_lo'], n1['dDE_hi'])}")
+        r0 = pick(rs, model="belief_n0", term=k)
+        r1 = pick(rs, model="belief_n1", term=k)
+        body.append(f"{zh} & {num(n0['dDE'])} {ci(n0['dDE_lo'], n0['dDE_hi'])} & "
+                    f"{r0['specs_same_sign_and_holm_sig']}/{r0['specs_estimable']} & "
+                    f"{num(n1['dDE'])} {ci(n1['dDE_lo'], n1['dDE_hi'])} & "
+                    f"{r1['specs_same_sign_and_holm_sig']}/{r1['specs_estimable']}")
     write(OUT / "tables" / "guide_beliefs.tex", table(
-        "投資信念句子對處分效應的影響", "tab:guide-beliefs", ">{\\raggedright\\arraybackslash}p{0.48\\linewidth}cc",
-        "信念句子 & 相對 N0 & 相對 N1",
+        "投資信念句子對處分效應的影響", "tab:guide-beliefs",
+        ">{\\raggedright\\arraybackslash}p{0.34\\linewidth}cccc",
+        "信念句子 & 相對 N0 & 穩健 & 相對 N1 & 穩健",
         body,
         "N0 僅有角色句，N1 另加一句描述處分行為之習慣句；同一路徑成對比較，20 條路徑，記憶條件合併。"
-        "資料來源：\\texttt{fixed\\_20\\_paths\\_beliefs.csv}。",
+        "穩健為 A 批信念迴歸（表~\\ref{tab:reg-belief}）在 11 種設定中與主設定同號且 Holm 顯著之個數；"
+        "低於 8/11 者（如效率市場與隨機漫步）兩種估計方式的量級甚至方向可能不同，不宜作為設定依據。"
+        "資料來源：\\texttt{fixed\\_20\\_paths\\_beliefs.csv}、\\texttt{robustness\\_summary.csv}。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 
 
@@ -497,7 +512,7 @@ def tab_reg_belief() -> None:
         "背景 & 信念 & $h_j$（Odean） & SE & Holm $p$ & $h_j$（Barber） & Holm $p$",
         body,
         f"A 批路徑 0--9，三種記憶條件合併；Odean 樣本 N0 模型 {notes['n0']:,} 筆、N1 模型 {notes['n1']:,} 筆。"
-        "參照組為該背景人設本身；Holm 校正於 5 個 $h_j$ 之內進行。附錄 B 表 B.3 為 20 條路徑之配對差，數值略有不同。"
+        "參照組為該背景人設本身；Holm 校正於 5 個 $h_j$ 之內進行。附錄 B 表~\\ref{tab:guide-beliefs} 為 20 條路徑之配對差；兩者對動能與反轉一致，但效率市場（N0）的量級與隨機漫步（N0）的方向不同，因為信念人設僅 1 個、賣出月份少，估計對路徑與控制變數敏感。"
         "資料來源：\\texttt{regression\\_belief\\_n0.csv}、\\texttt{regression\\_belief\\_n1.csv}。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 
@@ -782,6 +797,152 @@ def numbers_extra(st: dict, cal: dict, rq2: dict, regmeta: dict, rob: dict, mem:
     return [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in m.items()]
 
 
+# ---------------------------------------------------------------- added after the internal review
+# Inputs written by src/llm_investors/analysis/review_extras.py (foldover.csv, rq3_targets.csv,
+# review_extras.json); C0/C1 rows come from the existing cells / manipulation-check files.
+def tab_foldover() -> None:
+    fo = [r for r in rows("foldover") if r["method"] == METHOD]
+    cls = {"significant": "顯著", "inconclusive": "未定", "equivalent to zero": "等同於零"}
+    body = []
+    for r in fo:
+        body.append(
+            f"{FACTOR_LABELS[r['factor']]} & {num(r['A'], 3)} & {num(r['B'], 3)} & "
+            f"{num(r['pooled'], 3)} {ci(r['pooled_lo'], r['pooled_hi'], 3)} & {pval(r['pooled_p_holm'])} & "
+            f"{num(r['half_diff'], 3)} & {cls[r['class']]}"
+        )
+    write(OUT / "tables" / "foldover.tex", table(
+        "A、B 兩批合併之因子效果（無記憶條件，Odean 算法）", "tab:foldover", "lcccccl",
+        "因子 & A 批 & B 批 & A+B 合併 [95\\% CI] & Holm $p$ & $(A-B)/2$ & 判定",
+        body,
+        "各欄為因子開啟與關閉之人設合併 DE 差（原始效果，不含控制變數）。B 批為 A 批衍生欄位全部反號之另一半部分因子設計"
+        "（fold-over），兩批合併後，與主效果混淆、且在兩批間反號的三因子交互作用相互抵銷；$(A-B)/2$ 估計該部分交互作用。"
+        "信賴區間為 2,000 次路徑 bootstrap，Holm 校正於 19 個因子之內。"
+        "資料來源：\\texttt{results/final/foldover.csv}（\\texttt{review\\_extras.py}）。",
+    ).replace("\\centering\\small", "\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}"))
+
+
+def tab_c0c1() -> None:
+    cells = rows("cells")
+    mc10 = rows("manipulation_check")
+    mc20 = rows("fixed_20_paths_manipulation_check")
+    labels = {"C0": "C0：A00 全文", "C1": "C1：C0 ＋ 習慣句",
+              "belief group (C0)": "信念組（以 C0 為底）", "belief group (C1)": "信念組（以 C1 為底）"}
+    body = []
+    for g, zh in labels.items():
+        r = pick(cells, dataset=DATASET_A, group=g, arm="all", method=METHOD)
+        body.append(f"{zh} & {num(r['PGR'], 3, False)} & {num(r['PLR'], 3, False)} & "
+                    f"{num(r['DE'])} {ci(r['DE_lo'], r['DE_hi'])}")
+    for arm in ["none", "all"]:
+        a = [r for r in mc10 if r["persona"] == "C1" and r["arm"] == arm and r["method"] == METHOD
+             and r["dataset"] == DATASET_A]
+        b = pick(mc20, persona="C1", arm=arm, method=METHOD)
+        n1 = pick(mc20, persona="N1", arm=arm, method=METHOD)
+        ten = f"{num(a[0]['dDE'])} {ci(a[0]['dDE_lo'], a[0]['dDE_hi'])}" if a else "--"
+        if arm == "none":
+            body.append("\\midrule\n操弄檢定 & 10 條路徑 & 20 條路徑 & 對照：N1 $-$ N0（20 條）")
+        body.append(f"C1 $-$ C0（{ARM_LABELS[arm]}） & {ten} & "
+                    f"{num(b['dDE'])} {ci(b['dDE_lo'], b['dDE_hi'])} & {num(n1['dDE'])} {ci(n1['dDE_lo'], n1['dDE_hi'])}")
+    write(OUT / "tables" / "c0c1.tex", table(
+        "次要分析：以 A00 全文為底的固定人設（A 批，記憶條件合併）", "tab:c0c1", "lccc",
+        "人設組 & PGR & PLR & DE [95\\% CI]",
+        body,
+        "上半為各組水準；下半為加入習慣句之配對差 $\\Delta$DE [95\\% CI]。C0 即均衡人設 A00（19 個因子皆為關閉句），C1 為 C0 加上與 N1 相同的習慣句；信念組為五種信念句分別加於 C0 或 C1。"
+        "原預先登記之操弄檢定為 C1 $-$ C0，10 條路徑下未通過，追加至 20 條路徑後合併記憶條件勉強通過、無記憶條件仍不顯著。"
+        "資料來源：\\texttt{cells.csv}、\\texttt{manipulation\\_check.csv}、\\texttt{fixed\\_20\\_paths\\_manipulation\\_check.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+
+
+def tab_rq3_targets() -> None:
+    t = rows("rq3_targets")
+    body = [f"{num(r['target'], 2, False)} & {r['personas'].replace(' ', '、')} & {num(r['predicted_mean'])} & "
+            f"{num(r['observed'])} {ci(r['lo'], r['hi'])}" for r in t]
+    write(OUT / "tables" / "rq3_targets.tex", table(
+        "以 A 批模型設定目標處分效應之示範（B 批，無記憶）", "tab:rq3-targets", "clcc",
+        "目標 DE & 選出之 5 個 B 批人設 & 平均預測 DE & 觀察 DE [95\\% CI]",
+        body,
+        "依 A 批主效果模型之預測，自 B 批選出預測值最接近目標之 5 個人設組成模擬客群，觀察 DE 以客群合併計數計算，"
+        "信賴區間為路徑 bootstrap。B 批人設未用於估計模型，故為樣本外示範。"
+        "資料來源：\\texttt{results/final/rq3\\_targets.csv}（\\texttt{review\\_extras.py}）。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+
+
+def numbers_review() -> list[str]:
+    fo = {r["factor"]: r for r in rows("foldover") if r["method"] == METHOD}
+    fe = rows("factor_effects")
+    ex = json.loads((RES / "review_extras.json").read_text(encoding="utf-8"))
+    f20 = rows("fixed_20_paths_cells")
+    rc = rows("regimes_cells")
+    mc20 = rows("fixed_20_paths_manipulation_check")
+    mc10 = rows("manipulation_check")
+    kw = rows("keyword_counts")
+    cal = json.loads((ROOT / "results" / "calibration" / "prices.json").read_text(encoding="utf-8"))
+    tg = {round(float(r["target"]), 2): r for r in rows("rq3_targets")}
+
+    n0n = pick(f20, group="N0", arm="none", method=METHOD)
+    def reg_n0(g):
+        return pick(rc, regime=g, group="N0", arm="none", method=METHOD)
+    c1n = pick(mc20, persona="C1", arm="none", method=METHOD)
+    c1a = pick(mc20, persona="C1", arm="all", method=METHOD)
+    n1n = pick(mc20, persona="N1", arm="none", method=METHOD)
+    c10 = pick(mc10, dataset=DATASET_A, persona="C1", arm="all", method=METHOD)
+    def kws(split, level, key="lock in / take profit"):
+        return pick(kw, source="reasoning", arm="none", split=split, level=str(level), keyword=key,
+                    dataset=DATASET_A)["share"]
+    unc = [f for f in FACTOR_LABELS if pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD)
+           ["classification"] == "inconclusive"]
+    mdes = [float(pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD)["mde_holm"]) for f in unc]
+    mde_all = [float(pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD)["mde_holm"]) for f in FACTOR_LABELS]
+    nu = float(cal["student_t"]["df"])
+    pool_sig = [f for f in FACTOR_LABELS if float(fo[f]["pooled_p_holm"]) < 0.05]
+    m = {
+        "NzeroNoneTwenty": num(n0n["DE"]), "NzeroNoneTwentyCI": ci(n0n["DE_lo"], n0n["DE_hi"]),
+        "NzeroBear": num(reg_n0("bear")["DE"]), "NzeroBearCI": ci(reg_n0("bear")["DE_lo"], reg_n0("bear")["DE_hi"]),
+        "NzeroSide": num(reg_n0("sideways")["DE"]),
+        "NzeroSideCI": ci(reg_n0("sideways")["DE_lo"], reg_n0("sideways")["DE_hi"]),
+        "ManipNone": num(n1n["dDE"]), "ManipNoneCI": ci(n1n["dDE_lo"], n1n["dDE_hi"]),
+        "CueCzeroTen": num(c10["dDE"]), "CueCzeroTenCI": ci(c10["dDE_lo"], c10["dDE_hi"]),
+        "CueCzeroNone": num(c1n["dDE"]), "CueCzeroNoneCI": ci(c1n["dDE_lo"], c1n["dDE_hi"]),
+        "CueCzeroAll": num(c1a["dDE"]), "CueCzeroAllCI": ci(c1a["dDE_lo"], c1a["dDE_hi"]),
+        "CzeroPGR": num(pick(rows("cells"), dataset=DATASET_A, group="C0", arm="all", method=METHOD)["PGR"], 2, False),
+        "CzeroPLR": num(pick(rows("cells"), dataset=DATASET_A, group="C0", arm="all", method=METHOD)["PLR"], 2, False),
+        "PlaceboPooled": num(fo["region"]["pooled"], 3),
+        "PlaceboPooledCI": ci(fo["region"]["pooled_lo"], fo["region"]["pooled_hi"], 3),
+        "PlaceboHalf": num(fo["region"]["half_diff"], 3),
+        "PooledSigN": str(len(pool_sig)),
+        "PooledMA": num(fo["mental_accounting"]["pooled"]), "PooledRU": num(fo["realization_utility"]["pooled"]),
+        "PooledGender": num(fo["gender"]["pooled"]),
+        "PooledGenderCI": ci(fo["gender"]["pooled_lo"], fo["gender"]["pooled_hi"]),
+        "RawMA": num(pick(fe, dataset=DATASET_A, factor="mental_accounting", arm="all", method=METHOD)["dDE_raw"]),
+        "RawRU": num(pick(fe, dataset=DATASET_A, factor="realization_utility", arm="all", method=METHOD)["dDE_raw"]),
+        "RawRA": num(pick(fe, dataset=DATASET_A, factor="regret_aversion", arm="all", method=METHOD)["dDE_raw"]),
+        "RawLS": num(pick(fe, dataset=DATASET_A, factor="loss_sensitivity", arm="all", method=METHOD)["dDE_raw"]),
+        "RawFL": num(pick(fe, dataset=DATASET_A, factor="financial_literacy", arm="all", method=METHOD)["dDE_raw"]),
+        "RawPro": num(pick(fe, dataset=DATASET_A, factor="professional", arm="all", method=METHOD)["dDE_raw"]),
+        "RawExp": num(pick(fe, dataset=DATASET_A, factor="experience", arm="all", method=METHOD)["dDE_raw"]),
+        "RawExpCI": ci(pick(fe, dataset=DATASET_A, factor="experience", arm="all", method=METHOD)["dDE_lo"],
+                       pick(fe, dataset=DATASET_A, factor="experience", arm="all", method=METHOD)["dDE_hi"], 3),
+        "PooledExp": num(fo["experience"]["pooled"], 3),
+        "MDEholmMin": f"${min(mde_all):.2f}$", "MDEholmMax": f"${max(mde_all):.2f}$",
+        "MDEuncMin": f"${min(mdes):.2f}$", "MDEuncMax": f"${max(mdes):.2f}$", "MDEuncN": str(len(unc)),
+        "KurtTheory": f"${6 / (nu - 4):.0f}$",
+        "ICCf": num(ex["icc21_f"]["icc"], 2, False),
+        "ICCfCI": f"$[{ex['icc21_f']['lo']:.2f},\\,{ex['icc21_f']['hi']:.2f}]$",
+        "OOSrsqPersonaCI": f"$[{ex['oos_r2_persona_boot']['lo']:.2f},\\,{ex['oos_r2_persona_boot']['hi']:.2f}]$",
+        "OOSrmse": f"${ex['oos_single_persona_error']['rmse']:.2f}$",
+        "TargetLowObs": num(tg[0.1]["observed"]), "TargetLowCI": ci(tg[0.1]["lo"], tg[0.1]["hi"]),
+        "TargetMidObs": num(tg[0.4]["observed"]), "TargetMidCI": ci(tg[0.4]["lo"], tg[0.4]["hi"]),
+        "TargetHighObs": num(tg[0.7]["observed"]), "TargetHighCI": ci(tg[0.7]["lo"], tg[0.7]["hi"]),
+        "KwRUoff": f"${float(kws('realization_utility', 0)):.2f}$",
+        "KwRUon": f"${float(kws('realization_utility', 1)):.2f}$",
+        "KwMAoff": f"${float(kws('mental_accounting', 0)):.2f}$",
+        "KwMAon": f"${float(kws('mental_accounting', 1)):.2f}$",
+        "KwRUfoff": f"${float(kws('realization_utility_f', 0)):.2f}$",
+        "KwRUfon": f"${float(kws('realization_utility_f', 1)):.2f}$",
+        "MarketACOne": num(cal["random_walk_check"]["lag1_autocorrelation_monthly"]["market_series"], 2, False),
+    }
+    return [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in m.items()]
+
+
 # ---------------------------------------------------------------- numbers for the text
 def numbers(extra: list[str] | None = None) -> None:
     cells = rows("cells")
@@ -863,4 +1024,7 @@ if __name__ == "__main__":
     tab_dose()
     fig_forest()
     fig_scatter()
-    numbers(numbers_extra(st, cal, rq2, regmeta, rob, mem))
+    tab_foldover()
+    tab_c0c1()
+    tab_rq3_targets()
+    numbers(numbers_extra(st, cal, rq2, regmeta, rob, mem) + numbers_review())

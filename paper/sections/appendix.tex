@@ -18,9 +18,8 @@
 \begin{equation*}
 \mathrm{ICC}(2,1)=\frac{MS_R-MS_E}{MS_R+(k-1)MS_E+k(MS_C-MS_E)/n},
 \end{equation*}
-其中 $MS_R$、$MS_C$、$MS_E$ 分別為人設、執行與殘差均方。ICC 的點估計 \ICCrep{} 略高於其 bootstrap 區間上界：
-重抽路徑時部分路徑重複出現，使每個人設實際使用的獨立抽樣減少、DE 的抽樣雜訊增加，bootstrap 分配因而系統性偏低。
-本研究因此只以區間下界 \ICCrepLo{} 對照門檻 0.75，此偏誤使檢驗更為保守。A 批與 B 批的因子效果另以
+其中 $MS_R$、$MS_C$、$MS_E$ 分別為人設、執行與殘差均方。ICC 的點估計 \ICCrep{} 略高於其路徑 bootstrap 區間上界：
+重抽路徑時部分路徑重複出現，使每個人設實際使用的獨立抽樣減少、DE 的抽樣雜訊增加，bootstrap 分配因而系統性偏低。因此本研究另以 \textcite{mcgraw1996} 的 F 分配法計算信賴區間，得 \ICCfCI{}，涵蓋點估計且下界遠高於門檻 0.75。樣本外 $R^2$ 的路徑 bootstrap 區間有相同問題，改以 B 批人設重抽 2,000 次，得 \OOSrsqPersonaCI{}（\texttt{review\_extras.json}）。A 批與 B 批的因子效果另以
 Lin 一致性相關係數 $\rho_c=2s_{xy}/(s_x^2+s_y^2+(\bar x-\bar y)^2)$ 衡量，同時反映相關與水準差異。
 
 \paragraph{等同於零與缺漏值。}未達顯著且信賴區間落在 $\pm0.03$ 內的效果判定為等同於零，其餘未達顯著者判定為未定。
@@ -33,6 +32,16 @@ PGR 或 PLR 分母為零的人設路徑組合，其 DE 視為缺漏；均衡人�
 \input{generated/tables/factor_effects}
 \input{generated/tables/reg_factor}
 \input{generated/tables/reg_belief}
+
+\subsection{A、B 兩批合併估計}
+A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將衍生欄位全部反號，兩批合併後在兩批間反號的部分相互抵銷，剩下 10 至 19 個。表~\ref{tab:foldover} 比較兩批分別與合併後的原始效果。A、B 方向不一致的 4 個因子合併後都接近零，安慰劑為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內；但安慰劑的 $(A-B)/2$ 為 \PlaceboHalf{} 且顯著，表示居住地區句會與其他句子交互作用。合併後共 \PooledSigN{} 個因子達到 Holm 顯著。B 批只執行無記憶條件，故本表不含記憶條件。
+
+\input{generated/tables/foldover}
+
+\subsection{以 A00 為底的固定人設}
+原計畫以 A00（所有因子皆為關閉句）為底的 C0、C1 作為基準與操弄檢定。表~\ref{tab:c0c1} 顯示，C0 的 PGR 與 PLR 都很高（\CzeroPGR{} 與 \CzeroPLR{}），可能是 A00 的關閉句包含「一年內可能需要這筆錢」與「這個帳戶是大部分儲蓄」，使代理人傾向同時出清利得與損失部位；在此背景下，習慣句的效果在 10 條路徑下為 \CueCzeroTen{}（\CueCzeroTenCI{}），未通過預先登記的檢定，追加至 20 條路徑後為 \CueCzeroAll{}（\CueCzeroAllCI{}）。同一句習慣句在 N0 上的效果則為 \ManipEffect{}，顯示句子效果依人設背景而定。本研究因此改以 N0、N1 作為主結果的固定人設，C0、C1 列為次要分析。以 C0 為底時，效率市場與隨機漫步信念組的 PGR 與 PLR 皆為 1（每逢賣出即賣出全部部位），DE 在機制上為零，解讀時應注意（\texttt{fixed\_20\_paths\_beliefs.csv}）。
+
+\input{generated/tables/c0c1}
 
 \subsection{13 種穩健性設定}
 穩健性設定在主實驗前即已固定，每種設定只改變主設定 S1 的一項（表~\ref{tab:specs}）。表~\ref{tab:robustness} 列出每個效果在幾種設定下與 S1 同號且 Holm 顯著。
@@ -91,7 +100,7 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 表~\ref{tab:guide-sentences} 列出 19 個人設句子的效果。提高處分效應最明顯的是心理帳戶、實現效用與後悔趨避等偏好描述，
 以及投資期限較長、帳戶占財富比重較小的情境描述；損失敏感度、專業身分、金融素養與女性設定則降低處分效應。
 設定模擬客群時，宜優先使用顯著且在另一批人設與四種市場情境下方向一致的句子。
-居住地區為安慰劑句子，其效果亦達顯著（\PlaceboEffect{}），因此效果不大於此量級的句子不宜作為調整依據。
+居住地區為安慰劑句子，在 A 批中達到顯著（\PlaceboEffect{}），但兩批合併後等同於零（\PlaceboPooled{}）；因此宜以表中「A+B 合併」欄判斷句子效果，只在單一批次顯著、合併後不顯著的句子不宜作為調整依據。性別句在合併後仍顯著，使用時應注意模型可能依性別刻板印象行事。
 
 \input{generated/tables/guide_sentences}
 
@@ -103,13 +112,13 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 
 \subsection{投資信念}
 對價格如何變動的信念會大幅改變處分效應（表~\ref{tab:guide-beliefs}）。在只有角色句的 N0 上，相信動能使處分效應大幅下降，
-相信效率市場或反轉則使其上升；在已描述處分習慣的 N1 上，各信念的影響較小。
+相信反轉則使其上升，這兩者在 11 種迴歸設定中都穩健；價值偏離在 8/11 種設定中成立；效率市場與隨機漫步在配對比較中看似提高處分效應，但迴歸估計的量級或方向不同，屬不穩健的結果。在已描述處分習慣的 N1 上，各信念的影響較小。
 由於信念句的效果可能大於偏好句，設定模擬客群時應明確寫出或刻意省略信念，不宜讓模型自行假設。
 
 \input{generated/tables/guide_beliefs}
 
 \subsection{直接描述交易習慣}
-在 N0 上加入一句直接描述處分行為的習慣句，處分效應提高 \ManipEffect{}（\ManipEffectCI{}）。
+在 N0 上加入一句直接描述處分行為的習慣句，處分效應提高 \ManipEffect{}，95\% 信賴區間為 \ManipEffectCI{}。
 需要強烈且穩定的處分效應時，這是最直接的做法，但其結果只代表模型依指示行事。
 
 \subsection{記憶與反思}
@@ -119,7 +128,7 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 因此加入記憶或反思時，應重新檢驗處分效應。
 
 \subsection{穩定性}
-同一設定重新執行時，各人設處分效應的 ICC 為 \ICCrep{}；另一批人設的因子效果與原批相關係數為 \ABpearson{}，方向一致 \ABsignAgree{}；
+同一設定重新執行時，各人設處分效應的 ICC 為 \ICCrep{}（\ICCfCI{}）；另一批人設的因子效果與原批相關係數為 \ABpearson{}，方向一致 \ABsignAgree{}；
 四種市場情境下均衡人設的處分效應介於 \RegimeMin{} 與 \RegimeMax{}；第二個模型與主模型的人設排序相關為 \SolSpearman{}。
 更換模型、記憶設定或市場情境時，仍應依下節流程重新驗證。
 
@@ -128,12 +137,14 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 金融機構可依下列步驟，以自有交易資料校準模擬客群：
 \begin{enumerate}
   \item 以客群的實際交易紀錄，用相同方式計算 PGR、PLR 與 DE。
-  \item 依表~\ref{tab:guide-sentences} 選擇預測 DE 與客群相近的句子組合，優先使用穩定且大於安慰劑效果的句子。
+  \item 依表~\ref{tab:guide-sentences} 選擇預測 DE 與客群相近的句子組合，優先使用兩批合併後仍顯著的句子；由於單一人設的預測誤差均方根約 \OOSrmse{}，宜以多個預測值相近的人設組成客群（表~\ref{tab:rq3-targets}）。
   \item 在未用於選擇設定的新價格路徑上執行，確認 PGR、PLR 與 DE 落在客群的範圍內。
   \item 更換模型、記憶設定或市場情境後，重新執行第 3 步。
 \end{enumerate}
 
+\input{generated/tables/rq3_targets}
+
 \subsection{使用限制}
-本指南只估計各句子的主效果，句子之間的交互作用未估計；部分句子組合在現實中不常同時出現，例如很少交易的專業經理人。
+本指南只估計各句子的主效果，句子之間的交互作用未逐一估計，但兩批的差異與 C0、C1 的結果顯示交互作用確實存在；部分句子組合在現實中不常同時出現，例如很少交易的專業經理人。
 模型依設定的偏好行事，代表其遵循指示，而非具有與人類相同的心理機制。價格參數來自單一期間的台灣股市資料，
 主要結果來自單一模型家族，用於其他期間或模型前須重新驗證。

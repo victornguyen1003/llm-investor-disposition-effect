@@ -1,0 +1,21 @@
+{
+  "icc21_f": {
+    "icc": 0.9651263106687258,
+    "lo": 0.947151372138541,
+    "hi": 0.9770645784177053,
+    "personas": 87,
+    "method": "McGraw & Wong (1996) F-based CI for ICC(2,1)"
+  },
+  "oos_r2_persona_boot": {
+    "r2": 0.6598806584971832,
+    "lo": 0.5174129367425107,
+    "hi": 0.7829119085030598,
+    "draws": 2000,
+    "method": "resample Batch B personas with replacement"
+  },
+  "oos_single_persona_error": {
+    "rmse": 0.16264279224104206,
+    "mae": 0.12429386625045252,
+    "personas": 64
+  }
+}
