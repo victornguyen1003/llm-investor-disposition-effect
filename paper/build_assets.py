@@ -296,6 +296,7 @@ def numbers() -> None:
                for g in ["base", "bull", "bear", "sideways", "high_vol"]]
     mem = {r["arm"]: r for r in rows("memory_arms") if r["group"] == "balanced" and r["method"] == METHOD}
     placebo = pick(rows("factor_effects"), dataset=DATASET_A, factor="region", arm="all", method=METHOD)
+    cal = json.loads((ROOT / "results" / "calibration" / "prices.json").read_text(encoding="utf-8"))
 
     macros = {
         "RangeMin": num(rng["observed min"]),
@@ -307,6 +308,8 @@ def numbers() -> None:
         "ReflectEffect": num(mem["reflect"]["dDE_vs_none"]),
         "ReflectEffectCI": ci(mem["reflect"]["lo"], mem["reflect"]["hi"]),
         "PlaceboEffect": num(placebo["dDE_controlled"], 3),
+        "CalStocks": f"{cal['sample']['stocks_used_in_sigma_pool']:,}",
+        "CalDelisted": f"{cal['sample']['stocks_used_delisted']:,}",
         "ReflectPerfEffect": num(mem["reflect_performance"]["dDE_vs_none"]),
         "ReflectPersonaEffect": num(mem["reflect_persona"]["dDE_vs_none"]),
         "DEnoPersona": num(n0["DE"]),
