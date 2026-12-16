@@ -2,7 +2,80 @@
 \section{分析結果與實務應用}
 
 \subsection{實證結果}
-\todo{RQ1 重現性、RQ2 穩定性、RQ3 可控制性，圖表}
+% 3.1 實證結果. Every number is a macro from generated/numbers.tex or a generated table.
+以下除特別說明外，皆為 Odean 算法、A 批、三種記憶條件合併的結果；Barber 算法的結果列於附錄 A，主要結論不變，例外於文中說明。
+
+\subsubsection{RQ1 重現性}
+表~\ref{tab:rq1-cells} 為各人設組的 PGR、PLR 與 DE（各記憶條件分列見附錄表~\ref{tab:rq1-cells-arms}）。只有角色句的 N0 不呈現處分效應：
+DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），PGR 與 PLR 分別為 \NzeroPGR{} 與 \NzeroPLR{}，與 \textcite{yee2026} 發現未經設定的模型幾乎沒有處分效應一致。
+加上一句習慣句的 N1 則呈現強烈的處分效應，在 20 條路徑上相對 N0 提高 \ManipEffect{}（\ManipEffectCI{}），
+顯示本研究的衡量方法在模型被明確指示時能偵測到處分效應。64 個均衡人設合併後 DE 為 \DEbalanced{}（\DEbalancedCI{}），
+\SharePos{} 個人設的 DE 為正；PGR/PLR 為 \RatioBalanced{}，與 \textcite{barber2007} 台灣個人投資人的 \RatioBarber{} 同方向。
+
+\input{generated/tables/rq1_cells}
+
+圖~\ref{fig:forest} 為 19 個因子的效果。以式~\eqref{eq:lpm} 控制其他因子後，心理帳戶（\EffMA{}）、實現效用（\EffRU{}）
+與後悔趨避（\EffRA{}）的原句提高處分效應，方向與文獻的解釋一致；金融素養（\EffFL{}）與專業投資人（\EffPro{}）降低處分效應，
+與成熟投資人處分效應較弱的實證結果 \parencite{dhar2006,feng2005} 方向相同，投資經驗則沒有可偵測的效果。
+損失敏感度使處分效應降低 \EffLS{}：這類人設賣出利得部位的比例減少 \EffLSdPGR{}，賣出損失部位的比例增加 \EffLSdPLR{}，
+與損失趨避本身未必產生處分效應的理論結果 \parencite{barberis2009} 並不衝突。人口與財務特徵中，投資期限長（\EffHorizon{}）
+與帳戶占財富比重小（\EffWealth{}）的效果主要來自較少賣出損失部位（$\Delta$PLR 分別為 \EffHorizondPLR{} 與 \EffWealthdPLR{}），
+而非較多賣出利得部位；女性設定使處分效應降低 \EffGender{}。各因子之 $\Delta$PGR、$\Delta$PLR 與控制後估計見附錄表~\ref{tab:factor-effects} 與表~\ref{tab:reg-factor}。
+
+\begin{figure}[htbp]
+\centering
+\input{generated/figures/forest}
+\caption{19 個人設因子對處分效應的影響（無記憶條件，Odean 算法）。點為因子開啟與關閉兩組人設之 DE 差，
+橫線為路徑 bootstrap 95\% 信賴區間，實心表示 Holm 校正後 $p<0.05$，灰色區域為 $\pm0.03$ 的等同於零區間。
+資料來源：\texttt{results/final/factor\_effects.csv}。}\label{fig:forest}
+\end{figure}
+
+無記憶條件下，安慰劑因子的控制後效果在 A 批為 \RegionA{}、在 B 批為 \RegionB{}，兩批都顯著但方向相反；
+其餘在兩批都顯著的 \BothSameSig{} 個因子方向一致。因此本研究將量級約 0.05 以下、且未在 B 批重現的效果視為不可靠。
+偏好的寫法也有決定性影響：四種偏好的僅感受句與原句之效果差異絕對值介於 \WordDiffMin{} 與 \WordDiffMax{}，信賴區間皆不含零，
+僅感受句中只有心理帳戶仍顯著（\EffMAf{}）（附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。
+投資信念的效果可能大於偏好句，例如在 N0 上相信動能會大幅降低處分效應，相信反轉則大幅提高（附錄表~\ref{tab:guide-beliefs}）。
+在 13 種穩健性設定中，損失敏感度、心理帳戶與實現效用在全部設定下同號且顯著，共 \RobTwelve{} 個因子在至少 12 種設定下成立，
+另有 \RobZero{} 個因子在任何設定下都不顯著（附錄表~\ref{tab:robustness}）。
+兩種算法的主要差異在交易頻率與投資期限：Barber 算法下交易頻率的效果為 \TradingBarber{}，明顯大於 Odean 算法，
+投資期限則降為 \HorizonBarber{}（Holm $p$ 為 \HorizonBarberP{}），因為 Barber 算法的分母也包含沒有交易的月份，反映了要不要交易的決定。
+
+\subsubsection{RQ2 穩定性}
+表~\ref{tab:rq2} 彙整各項穩定性檢驗。以相同提示詞重新抽樣時，\ICCpersonas{} 個人設的 DE 之 ICC(2,1) 為 \ICCrep{}，
+路徑 bootstrap 區間下界 \ICCrepLo{} 仍高於事前設定的 0.75 門檻，19 個因子中 \RepSignAgree{} 方向不變，
+表示模型抽樣的隨機性遠小於人設之間的差異（圖~\ref{fig:scatter}a）。
+換成 64 個新組合的 B 批後，合併 DE 幾乎不變，19 個因子效果與 A 批的相關係數為 \ABpearson{}、一致性相關係數為 \ABccc{}，
+方向不一致的 \ABDisagreeN{} 個因子為\ABDisagree{}，其中只有安慰劑在 A 批顯著。四種市場情境下，均衡人設的 DE 介於 \RegimeMin{} 與 \RegimeMax{}，
+因子效果與基準情境的相關係數介於 \RegCorrMin{} 與 \RegCorrMax{}；相對地，N0 的 DE 隨情境在 \NzeroRegMin{} 至 \NzeroRegMax{} 之間變動
+（附錄表~\ref{tab:regimes-detail}）。換言之，模型本身的買賣傾向會隨行情改變，而人設帶來的處分效應較為穩定。
+
+記憶設定則會改變結果（附錄表~\ref{tab:memory-detail}）。相對於無記憶，交易紀錄使均衡人設的處分效應提高 \LogEffect{}（\LogEffectCI{}），
+反思則降低 \ReflectEffect{}（\ReflectEffectCI{}），三種反思目標的效果相近。反思的影響集中在處分效應高的人設：
+預測 DE 最高的 16 個人設降低 \MemReflHigh{}，最低的 16 個只降低 \MemReflLow{}；N1 的 DE 也由無記憶的 \NoneDEnone{} 降至反思下的 \NoneDEreflect{}。
+即使要求依人設反思，反思仍使行為向模型本身的傾向靠攏。最後，第二模型 GPT-6.2 Sol 與主模型在 21 個人設的 DE 等級相關為 \SolSpearman{}，
+\SolSign{} 個人設同號，Sol 上的操弄效果為 \SolCue{}（\SolCueCI{}），信念句在 N0 上的方向 \SolBeliefNzero{} 一致；
+但此檢驗只有 5 條路徑與一個替代模型，結論僅限於同一模型家族。
+
+\input{generated/tables/rq2_summary}
+
+\subsubsection{RQ3 可控制性}
+若處分效應可以事前控制，以一批人設估計的效果應能預測新人設。本研究以 A 批無記憶條件估計 19 個因子的主效果模型，
+預測 B 批 \OOSpersonas{} 個新人設的 DE：觀察值對預測值的斜率為 \OOSslope{}（\OOSslopeCI{}），$R^2$ 為 \OOSrsq{}（\OOSrsqCI{}）
+（圖~\ref{fig:scatter}b）。預測方向正確，但斜率小於 1，表示新人設之間的實際差異比預測略小，使用時宜將預測差距乘以約 0.84。
+透過選擇句子，均衡人設的觀察 DE 介於 \RangeMin{} 與 \RangeMax{}，加上 N0 與 N1，可設定的範圍涵蓋無處分效應到強烈處分效應。
+
+控制必須依效果大小加權。若只計算人設中提高與降低處分效應的句子數，DE 並不隨分數單調上升（附錄表~\ref{tab:dose}），
+因為等權計數把無效果的句子與效果最大的句子視為相同；附錄 B 的提示詞設計指南因此以表~\ref{tab:guide-sentences} 的估計值選擇句子。
+記憶也是控制變數之一：交易紀錄使低處分效應人設提高 \MemLogLow{}、高處分效應人設只提高 \MemLogHigh{}，
+反思則主要降低高處分效應人設，兩者都會壓縮人設之間的差距，因此記憶設定應在校準前固定。
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.34\linewidth}\centering\input{generated/figures/scatter_rep}\caption{重複執行（RQ2）}\end{subfigure}\hspace{2em}
+\begin{subfigure}[b]{0.34\linewidth}\centering\input{generated/figures/scatter_oos}\caption{樣本外預測（RQ3）}\end{subfigure}
+\caption{人設層級 DE 的重現與預測（無記憶條件）。虛線為 45 度線。(a) 每點為一個人設在原執行與重複執行之 DE；
+(b) 每點為一個 B 批人設，橫軸為 A 批主效果模型之預測。資料來源：\texttt{replicate\_icc.json}、\texttt{tests.json}。}\label{fig:scatter}
+\end{figure}
 
 \subsection{實務應用}
 本研究的定位是可校準、可壓力測試的 AI 投資人模擬方法，而非預測客戶行為的工具，可應用於兩個場景。

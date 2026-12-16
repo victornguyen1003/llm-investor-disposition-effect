@@ -1,8 +1,136 @@
 % 2. 執行方法與資料說明
+% Every number below is a macro from generated/numbers.tex or a table in generated/tables/,
+% written by build_assets.py from results/. 
 \section{執行方法與資料說明}
 
 \subsection{研究方法}
-\todo{價格路徑、agent 設定、persona 與文獻對應、記憶與反思、識別策略}
+本研究以受控實驗估計提示詞對 LLM 代理人處分效應的影響。所有代理人在同一組模擬價格路徑上交易，
+研究者只改變系統提示詞中的人設句子與記憶設定，因此代理人之間處分效應的差異可歸因於提示詞，而非市場走勢。
+
+\subsubsection{模擬市場與價格路徑}
+每次模擬為一個代理人在一條價格路徑上交易 15 期，一期代表一個月。市場有 5 檔股票（Stock A 至 E），起始價格皆為 100；
+帳戶起始持有現金 50,000 元及每檔 100 股（平均成本 100），因此第一期即有部位可賣出。股價依下式產生：
+\begin{equation}
+\ln P_{i,t+1}=\ln P_{i,t}+\mu_r+\sigma_i\,\varepsilon_{i,t},\qquad
+\varepsilon_{i,t}\sim\sqrt{(\nu-2)/\nu}\;t_{\nu},
+\label{eq:price}
+\end{equation}
+其中 $\sigma_i$ 自 TEJ 個股月波動度的經驗分配抽取，$\nu$ 與情境漂移 $\mu_r$ 由第 2.2 節的校準決定，各股獨立。
+基準情境 $\mu_r=0$，使部位處於利得與損失的機率相近，PGR 與 PLR 都有足夠觀察值；
+另設多頭、空頭、盤整與高波動四種情境，前兩者只改變漂移，後兩者只改變波動度。
+第 $k$ 條路徑使用固定亂數種子，同一階段的所有人設面對完全相同的價格。
+
+每期代理人看到現金、各股持股、平均成本、當期價格、相對平均成本的漲跌幅、帳戶價值與第 0 期以來的價格，
+並對每檔股票回覆買進、賣出或持有及股數。交易以當期價格成交，先賣後買，無手續費與稅，不得融資或放空。
+參考點為平均買進成本，這也是 \textcite{odean1998} 判定利得與損失的方式；代理人在每期畫面中都看得到它。
+
+\subsubsection{代理人設定}
+主模型為 GPT-6 Luna（推理強度設為低，輸出上限 1,200 個 token，回覆限定為 JSON 格式），第二模型為 GPT-6.2 Sol。
+系統提示詞依序為環境規則、人設與回覆格式；使用者提示詞為記憶區塊（若有）與當期帳戶狀態。
+回覆須為每檔股票各一筆指令並附 3 至 5 句決策理由；格式錯誤時給予一次更正機會，再錯則該期全部持有並記錄。
+所有提示詞都經程式檢查，不含 disposition、loss aversion、bias、regret、prospect theory 等字詞，
+因此代理人不會由提示詞得知被檢驗的現象名稱。每一筆模型回覆都存於快取，以相同設定重新執行時可零成本重播。
+
+\subsubsection{人設設計與文獻對應}
+人設由角色句 You are an individual investor in Taiwan. 加上 19 個二元因子的句子組成（原句見附錄 B 表~\ref{tab:guide-sentences}）。
+表~\ref{tab:persona-map} 列出因子與文獻的對應。偏好因子各有兩種寫法：原句描述交易情境中的感受，
+僅感受句描述相同感受但不提股票、買賣、獲利或成本。若模型只是依句中的交易字眼行事，僅感受句應幾乎沒有效果，
+這是檢驗模型只是照指示做的主要設計。居住地區（台北或高雄）與投資行為無關，作為安慰劑，其效果應為零。
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{人設因子與文獻對應}\label{tab:persona-map}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}c}
+\toprule
+類別 & 因子 & 對應文獻 & 預期方向 \\
+\midrule
+偏好（原句） & 心理帳戶、後悔趨避、實現效用 & \textcite{thaler1985}；\textcite{shefrin1985}；\textcite{barberis2012} & $+$ \\
+ & 損失敏感度 & \textcite{kahneman1979}；\textcite{barberis2009} & 不確定 \\
+偏好（僅感受） & 上述四項之僅感受版本 & 同上 & 同號但較弱 \\
+知識與經驗 & 金融素養、投資經驗、專業投資人 & \textcite{dhar2006}；\textcite{feng2005}；\textcite{barber2007} & $-$ \\
+人口與財務特徵 & 年齡、性別、交易頻率、收入穩定性、扶養家屬、投資期限、投資占財富比重 & 無明確理論預測（探索性） & 不設定 \\
+安慰劑 & 居住地區 & -- & $0$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize 損失趨避本身未必產生處分效應 \parencite{barberis2009}，故不設定方向。
+人口與財務特徵及安慰劑因子關閉時改用對照句（如 You are a man. 對 You are a woman.），故每個人設都有完整的人口描述；年齡水準取自集保結算所開戶統計（第 2.2 節）。}
+\end{table}
+
+19 個因子以 64 組的部分因子設計（$2^{19-13}$，解析度 IV）排列，稱為 A 批：每個因子在 32 個人設中開啟，因子欄位兩兩正交，
+且主效果不與任何二因子交互作用混淆。將所有衍生欄位的正負號反轉，可得另一組互不重疊的 64 個人設（B 批），用於樣本外驗證。
+此外設有固定人設：N0 只有角色句，代表模型本身的行為；N1 為 N0 加上一句直接描述處分行為的習慣句
+（You tend to sell stocks that have gone up quickly and hold on to stocks that have gone down.），作為操弄檢定。
+五種投資信念（效率市場、價值偏離、隨機漫步、動能、反轉）分別加在 N0 與 N1 上形成信念組，
+而不放入均衡設計，因為動能與反轉本身即隱含交易方向。
+
+\subsubsection{記憶與反思}
+記憶設定有三種：無記憶；交易紀錄，即每期提示詞附上代理人自己過去各期的帳戶變化與成交明細（含相對平均成本的漲跌）；
+反思，即在交易紀錄之外，於第 5 與第 10 期後要求代理人寫下三條心得，之後各期一併提供，此設計沿用 \textcite{park2023} 的記憶與反思架構。
+反思另分三種目標：自由反思、以提高報酬為目標、以符合人設為目標。交易紀錄與反思條件在前 5 期的提示詞完全相同，
+因此兩者的差異只來自反思內容。
+
+\subsubsection{處分效應衡量}
+每一期開始時持有的每個部位構成一筆觀察值：當期價格高於平均成本為利得，低於為損失，相等者不計。
+將賣出與未賣出的利得及損失部位分別計數為 RG、PG、RL、PL，則
+\begin{equation}
+\PGR=\frac{RG}{RG+PG},\qquad \PLR=\frac{RL}{RL+PL},\qquad \DE=\PGR-\PLR .
+\label{eq:de}
+\end{equation}
+主要結果採 \textcite{odean1998} 的算法，只計代理人有賣出任何股票的月份，衡量在決定賣出時偏好賣出利得或損失部位；
+穩健性另採計入所有持有部位月份的算法（以下稱 Barber 算法），其中也包含要不要交易的決定。
+各組數值先加總所有模擬的計數再相除；某組 PGR 或 PLR 分母為零時 DE 視為缺漏而非零。
+
+\subsubsection{識別策略與統計推論}
+提示詞效果的識別來自設計本身，而非事後控制。第一，人設由研究者指定，代理人無從自我選擇；
+第二，同一階段的所有人設在相同價格路徑上交易，路徑層級的衝擊在人設之間的比較中相互抵銷；
+第三，正交設計使某因子開啟與關閉兩組人設的其他 18 個因子分布完全相同，兩組的簡單差異即可估計該因子的主效果。
+本研究另以四項設計檢驗識別假設：N0 衡量模型自身的基準；N1 確認衡量方法在明確指示下能偵測處分效應；
+安慰劑因子估計偽陽性的量級；B 批檢驗估計值是否只適用於 A 批的特定組合。
+需要說明的是，本研究識別的是句子文字對模型的效果，並不代表模型具有該句描述的心理特質。
+
+為控制部位的報酬、持有期間與帳戶回撤，並估計各因子的獨立效果，本研究以部位觀察值估計線性機率模型：
+\begin{equation}
+\text{sold}_{jt}=a+b\,g_{jt}+\sum_{k=1}^{19}\bigl(c_k x_{k}+d_k\,g_{jt}x_{k}\bigr)
++\sum_{m}\bigl(e_m M_{m}+f_m\,g_{jt}M_{m}\bigr)+\boldsymbol{\gamma}'\mathbf{z}_{jt}+\varepsilon_{jt},
+\label{eq:lpm}
+\end{equation}
+其中 $g_{jt}$ 為利得指標，$x_k$ 為因子水準，$M_m$ 為記憶條件，$\mathbf{z}_{jt}$ 為部位報酬、持有期間與帳戶回撤。
+$d_k$ 衡量因子 $k$ 使利得與損失部位賣出機率差距改變多少，即控制後的 $\Delta$DE。
+由於基準情境只有 10 條路徑，本研究以路徑為群集計算標準誤，$p$ 值採 Webb 權重的 wild cluster bootstrap（9,999 次），
+並在 19 個因子內進行 Holm 校正；DE 與 $\Delta$DE 的信賴區間以路徑重抽 2,000 次的 bootstrap 計算。
+試行階段的檢定力分析顯示，10 條路徑下單一因子未經多重比較校正的最小可偵測效果約為 \MDEten{}（檢定力 80\%），故主實驗維持 10 條路徑。
+信賴區間落在 $\pm0.03$ 內的效果視為等同於零。迴歸設定、13 種穩健性設定、ICC 門檻 0.75 與追加路徑的規則，
+都在主實驗結果產生前寫入實驗計畫。
 
 \subsection{資料說明}
-\todo{TEJ 校準、年齡統計、runs 結構、Odean／Barber 兩種算法}
+\subsubsection{TEJ 價格校準}
+價格參數取自 TEJ 台灣上市櫃普通股日資料（\CalFirstDate{} 至 \CalLastDate{}），共 \CalUniverse{} 檔，含已下市公司；
+篩選時不以目前市場別過濾，以免排除已下市股票。日報酬取 $\ln(1+\text{ROI\_D\%}/100)$ 並加總為月對數報酬，
+保留交易日至少 10 日的月份與個股月份，共 \CalMonths{} 個月、\CalStockMonths{} 個個股月。
+所有參數都以月報酬估計，不以日報酬放大。至少有 24 個月資料的 \CalStocks{} 檔股票（其中 \CalDelisted{} 檔已下市）構成波動度分配，
+月波動中位數為 \CalSigmaMed{}（四分位 \CalSigmaPtf{} 至 \CalSigmaPsf{}）。
+標準化月報酬的超額峰態為 \CalKurtData{}，Student-$t$ 自由度的搜尋觸及下界 \CalDf{}（對應超額峰態 \CalKurtSim{}），
+模擬的尾部因此略薄於實際資料，屬保守方向。個股月報酬一階自我相關的中位數為 \CalACmed{}，與隨機漫步假設一致。
+
+市場情境依固定規則分類：以等權市場月報酬計算全部 \CalWindows{} 個滾動 15 個月視窗的累積報酬與波動度，
+累積報酬前四分之一為多頭、後四分之一為空頭，中間一半且波動度低於中位數為盤整，波動度前四分之一為高波動；
+多頭與空頭的漂移取該類視窗的中位數，盤整與高波動的波動度分配取該類視窗所含月份重新估計（表~\ref{tab:calibration}）。
+等權市場序列與加權股價指數的月相關為 \CalTaiexCorr{}，僅作為情境日期的交叉檢查。
+
+\input{generated/tables/calibration}
+
+\subsubsection{人設年齡與實證基準}
+年齡句的兩個水準取自集保結算所 2026 年 11 月依年齡別之開戶人數，排除 0 至 19 歲（未成年人帳戶）與法人：
+20 至 40 歲開戶者的內插中位數為 \AgeYoungExact{} 歲，41 歲以上為 \AgeOldExact{} 歲，分別取整為 \AgeYoung{} 與 \AgeOld{} 歲。
+實證基準取 \textcite{barber2007} 表 3 Panel B，台灣個人投資人 PGR 為 \BarberPGR{}、PLR 為 \BarberPLR{}，PGR/PLR 為 \RatioBarber{}。
+該研究使用日資料，本研究以月為一期，因此只比較方向與比值，不比較水準。
+
+\subsubsection{實驗資料結構}
+表~\ref{tab:runs} 為各實驗階段的設計。正式實驗共 \TotalRuns{} 次模擬（不含試行的 \PilotRuns{} 次）、\TotalCalls{} 次模型呼叫，
+其中 \CacheHits{} 次因提示詞完全相同而由快取重播。全部模擬皆完整結束，格式錯誤回覆 \InvalidReplies{} 筆，
+因超出持股或現金而被裁減的指令 \RejectedOrders{} 筆。主模型每次模擬的成本約 \CostPerRun{} 美元。
+每次模擬產生四張資料表：模擬層級的 PGR、PLR 與 DE（兩種算法）、每期每檔部位的觀察值、每期每檔的交易指令，
+以及每期的決策理由與反思心得。A 批均衡人設的迴歸樣本在 Odean 算法下有 \RegNodean{} 筆部位觀察值，Barber 算法下有 \RegNbarber{} 筆。
+原計畫以 A00（所有因子關閉）為底的 C0、C1 作為基準與操弄檢定；A 批結果顯示 A00 的對照句本身會改變處分效應，並非中性基準，因此增設只有角色句的 N0 與 N1 作為主結果的固定人設，C0、C1 等改列次要分析；其餘計畫修訂皆在主實驗結果產生前決定。
+
+\input{generated/tables/runs}

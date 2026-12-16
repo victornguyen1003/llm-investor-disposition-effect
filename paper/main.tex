@@ -16,7 +16,7 @@
 \input{sections/02_method_data}    % 2. 執行方法與資料說明
 \input{sections/03_results}        % 3. 分析結果與實務應用
 \input{sections/04_conclusion}     % 4. 結論與具體建議
-\typeout{BODY-LAST-PAGE=\thepage}
+\write-1{BODY-LAST-PAGE=\thepage}  % written at shipout, so it is the page the body really ends on
 
 \printbibliography[heading=bibnumbered,title={參考文獻}]   % 5. 參考文獻
 \input{sections/06_replication}    % 6. 分析結果重現資料包連結網址

@@ -49,7 +49,7 @@ CLASS_LABELS = {
 GROUP_LABELS = {
     "N0": "N0：僅角色句",
     "N1": "N1：N0 ＋ 習慣句",
-    "balanced": "64 個平衡人設",
+    "balanced": "64 個均衡人設",
     "belief group (N0)": "信念組（以 N0 為底）",
     "belief group (N1)": "信念組（以 N1 為底）",
 }
@@ -122,22 +122,26 @@ def copy_figures() -> None:
 
 
 # ---------------------------------------------------------------- tables
-def tab_rq1_cells() -> None:
+def tab_rq1_cells(method: str = METHOD, arms=("all",), name: str = "rq1_cells", label: str = "tab:rq1-cells") -> None:
     cells = rows("cells")
     body = []
     for g in ["N0", "N1", "balanced", "belief group (N0)", "belief group (N1)"]:
-        for arm in ["none", "all"]:
-            r = pick(cells, dataset=DATASET_A, group=g, arm=arm, method=METHOD)
+        for arm in arms:
+            r = pick(cells, dataset=DATASET_A, group=g, arm=arm, method=method)
             body.append(
                 f"{GROUP_LABELS[g]} & {ARM_LABELS[arm]} & {num(r['PGR'], 3, False)} & "
                 f"{num(r['PLR'], 3, False)} & {num(r['DE'])} {ci(r['DE_lo'], r['DE_hi'])} & "
                 f"{num(r['Ratio'], 2, False)}"
             )
-    write(OUT / "tables" / "rq1_cells.tex", table(
-        "各人設組之 PGR、PLR 與處分效應（Batch A）", "tab:rq1-cells", "llcccc",
+    odean = method == "odean"
+    write(OUT / "tables" / f"{name}.tex", table(
+        f"各人設組之 PGR、PLR 與處分效應（A 批，{'Odean' if odean else 'Barber'} 算法）",
+        label, "llcccc",
         "人設組 & 記憶 & PGR & PLR & DE [95\\% CI] & PGR/PLR",
         body,
-        "DE = PGR $-$ PLR，Odean (1998) 計算法（僅計賣出月份）；信賴區間為以市場路徑為群集之 bootstrap。"
+        ("DE = PGR $-$ PLR，Odean (1998) 計算法（僅計賣出月份）" if odean else
+         "DE = PGR $-$ PLR，Barber 計算法（計入所有持有部位之月份）")
+        + "；合併為三種記憶條件合併；信賴區間為以市場路徑為群集之 bootstrap。"
         "資料來源：\\texttt{results/final/cells.csv}。",
     ))
 
@@ -149,15 +153,17 @@ def tab_factor_effects() -> None:
         r = pick(fe, dataset=DATASET_A, factor=f, arm="all", method=METHOD)
         body.append(
             f"{FACTOR_LABELS[f]} & {num(r['dDE_raw'], 3)} {ci(r['dDE_lo'], r['dDE_hi'], 3)} & "
+            f"{num(r['dPGR_raw'], 3)} & {num(r['dPLR_raw'], 3)} & "
             f"{num(r['dDE_controlled'], 3)} & {pval(r['p_holm'])} & {CLASS_LABELS[r['classification']]}"
         )
     write(OUT / "tables" / "factor_effects.tex", table(
-        "人設因子對處分效應之影響（Batch A，記憶條件合併）", "tab:factor-effects", "lcccl",
-        "因子 & 原始 $\\Delta$DE [95\\% CI] & 控制後 $\\Delta$DE & Holm $p$ & 判定",
+        "人設因子對處分效應之影響（A 批，記憶條件合併，Odean 算法）", "tab:factor-effects", "lcccccl",
+        "因子 & 原始 $\\Delta$DE [95\\% CI] & $\\Delta$PGR & $\\Delta$PLR & 控制後 $\\Delta$DE & Holm $p$ & 判定",
         body,
-        "控制後效果為主效果迴歸之係數；$p$ 值為 wild cluster bootstrap 並經 Holm 校正。"
-        "「等同於零」表示信賴區間落在 $\\pm 0.03$ 之內。資料來源：\\texttt{results/final/factor\\_effects.csv}。",
-    ))
+        "原始效果為因子開啟與關閉之人設合併 DE 差，信賴區間為路徑群集 bootstrap；控制後效果為式~\\eqref{eq:lpm} 之 $d_k$；"
+        "$p$ 值為 wild cluster bootstrap 並經 Holm 校正。「等同於零」表示信賴區間落在 $\\pm 0.03$ 之內。"
+        "資料來源：\\texttt{results/final/factor\\_effects.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}"))
 
 
 def tab_manipulation() -> None:
@@ -189,7 +195,7 @@ def tab_stability() -> None:
         r = pick(ma, group="balanced", arm=arm, method=METHOD)
         body.append(f"記憶（相對無記憶） & {ARM_LABELS[arm]} & {num(r['dDE_vs_none'])} {ci(r['lo'], r['hi'])}")
     write(OUT / "tables" / "stability.tex", table(
-        "穩定性：市場情境與記憶機制（64 個平衡人設）", "tab:stability", "llc",
+        "穩定性：市場情境與記憶機制（64 個均衡人設）", "tab:stability", "llc",
         "檢驗 & 條件 & DE 或 $\\Delta$DE [95\\% CI]",
         body,
         "市場情境列為各情境之 DE 水準（無記憶）；記憶列為相對於無記憶之差異。"
@@ -239,7 +245,7 @@ def tab_guide_sentences() -> None:
         "人設句子對處分效應的影響與穩定性", "tab:guide-sentences", ">{\\raggedright\\arraybackslash}p{0.5\\linewidth}cccc",
         "人設句子 & $\\Delta$DE & 顯著 & B 批同向 & 四種情境同向",
         body,
-        "$\\Delta$DE 為加入該句後、控制其他句子之處分效應變化（Batch A，記憶條件合併）；顯著指 Holm 校正後 $p<0.05$；"
+        "$\\Delta$DE 為加入該句後、控制其他句子之處分效應變化（A 批，記憶條件合併）；顯著指 Holm 校正後 $p<0.05$；"
         "B 批同向指另一批 64 個人設的效果方向相同；四種情境同向指多頭、空頭、盤整與高波動下方向皆相同。"
         "句子為實驗所用之原句；括號內為該因子關閉時的句子。居住地區為安慰劑。"
         "資料來源：\\texttt{factor\\_effects.csv}、\\texttt{stability\\_scorecard.csv}。",
@@ -280,8 +286,504 @@ def tab_guide_wording() -> None:
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 
 
+# ---------------------------------------------------------------- 2.2 data, RQ2 summary, appendix A
+# Added for sections 2 (Victor) and 3.1 / appendix A (Jim). Same rule as above: every number in
+# these tables and macros is read from results/, nothing is typed in.
+FIXED_IDS = {"N0", "N1"} | {f"NL{i}" for i in range(1, 6)} | {f"NC{i}" for i in range(1, 6)}
+STAGE_ORDER = ["A", "rep1", "B", "goals", "regimes", "sol"]
+STAGE_LABELS = {
+    "A": ("A 批主實驗", "RQ1、RQ3"),
+    "rep1": ("重複執行", "RQ2"),
+    "B": ("B 批新人設", "RQ2、RQ3"),
+    "goals": ("反思目標", "RQ2"),
+    "regimes": ("四種市場情境", "RQ2"),
+    "sol": ("第二模型", "RQ2"),
+}
+
+
+def stage_key(dataset: str) -> str:
+    name = dataset.removeprefix("final_")
+    if "sol" in name:
+        return "sol"
+    if "pilot" in name:
+        return "pilot"
+    if "goals" in name:
+        return "goals"
+    if "rep1" in name:
+        return "rep1"
+    if any(f"_{g}" in name for g in ("bull", "bear", "sideways", "high_vol")):
+        return "regimes"
+    if "luna_B" in name:
+        return "B"
+    return "A"
+
+
+def run_stats() -> dict:
+    """Per-stage counts from every results/final_*/runs.csv (pilot excluded: it replays in A)."""
+    st: dict = {}
+    for f in sorted((ROOT / "results").glob("final_*/runs.csv")):
+        ds = f.parent.name
+        if ds.endswith(("_dummy", "_dryrun")):
+            continue
+        k = stage_key(ds)
+        with open(f, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                s = st.setdefault(k, {"runs": 0, "bal": set(), "fixed": set(), "other": set(),
+                                      "arms": set(), "paths_bal": set(), "paths_fix": set(),
+                                      "regimes": set(), "calls": 0, "cache_hits": 0,
+                                      "invalid": 0, "fallbacks": 0, "incomplete": 0,
+                                      "rejected": 0, "cost": 0.0, "models": set(),
+                                      "complete": 0})
+                s["runs"] += 1
+                s["complete"] += r["status"] == "complete"
+                per = r["persona"]
+                if r["kind"] == "balanced":
+                    s["bal"].add(per)
+                    s["paths_bal"].add(int(r["path"]))
+                else:
+                    (s["fixed"] if per in FIXED_IDS else s["other"]).add(per)
+                    s["paths_fix"].add(int(r["path"]))
+                s["arms"].add(r["arm"])
+                s["regimes"].add(r["regime"])
+                s["models"].add(r["model"])
+                for key, col in [("calls", "calls"), ("cache_hits", "cache_hits"),
+                                 ("invalid", "invalid_replies"), ("fallbacks", "fallbacks"),
+                                 ("incomplete", "incomplete"), ("rejected", "orders_rejected")]:
+                    s[key] += int(float(r[col] or 0))
+                s["cost"] += float(r["cost_usd"] or 0)
+    return st
+
+
+def _span(paths: set) -> str:
+    return f"{min(paths)}--{max(paths)}" if paths else "--"
+
+
+def tab_runs(st: dict) -> dict:
+    short = {"none": "無", "log": "紀錄", "reflect": "反思", "reflect_performance": "反思（績效）",
+             "reflect_persona": "反思（人設）"}
+    body = []
+    tot = 0
+    for k in STAGE_ORDER:
+        s = st[k]
+        tot += s["runs"]
+        name, use = STAGE_LABELS[k]
+        per = "＋".join(str(n) for n in (len(s["bal"]), len(s["fixed"]), len(s["other"])))
+        arms = "、".join(short[a] for a in short if a in s["arms"])
+        if {"reflect_performance", "reflect_persona"} <= s["arms"]:
+            arms = "反思（績效、人設）"
+        if k == "regimes":
+            paths = f"每種 {len(s['paths_bal']) // 4} 條"
+        elif s["paths_fix"] and s["paths_bal"] and s["paths_fix"] != s["paths_bal"]:
+            paths = f"{_span(s['paths_bal'])}（固定 {_span(s['paths_fix'])}）"
+        else:
+            paths = _span(s["paths_bal"] | s["paths_fix"])
+        body.append(f"{name} & {use} & {per} & {arms} & {paths} & {s['runs']:,}")
+    body.append(f"合計 & & & & & {tot:,}")
+    write(OUT / "tables" / "runs.tex", table(
+        "實驗階段與模擬次數", "tab:runs", "llllll",
+        "階段 & 用途 & 人設數 & 記憶條件 & 價格路徑 & 模擬次數",
+        body,
+        "人設數依序為均衡、固定與次要人設。固定人設為 N0、N1 及其信念組（NL1--NL5、NC1--NC5）；"
+        "次要人設為以 A00 為底之 C0、C1 及其信念組，僅列於附錄。第二模型之 10 個均衡人設為 A 批主效果模型預測 DE "
+        "最高與最低各 5 個。試行階段之呼叫於 A 批重播，不另計入。資料來源：\\texttt{results/final\\_*/runs.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}"))
+    return {"tot": tot}
+
+
+def tab_calibration() -> dict:
+    cal = json.loads((ROOT / "results" / "calibration" / "prices.json").read_text(encoding="utf-8"))
+    cls = cal["regimes"]["classes"]
+    body = []
+    for g in ["base", "bull", "bear", "sideways", "high_vol"]:
+        c = cls[g]
+        sp = c["sigma_pool_summary"]
+        win = "全樣本" if g == "base" else f"{c['n_windows']} / {c['n_episodes']}"
+        mu = "$0$" if float(c["mu"]) == 0 else num(c["mu"], 4)
+        body.append(f"{REGIME_LABELS[g]} & {mu} & {num(sp['median'], 3, False)} "
+                    f"$[{sp['p25']:.3f},\\,{sp['p75']:.3f}]$ & {sp['n']:,} & {win} & "
+                    f"{num(c['measurability_gain_share'], 2, False)}")
+    write(OUT / "tables" / "calibration.tex", table(
+        "價格路徑參數（以 TEJ 月報酬校準）", "tab:calibration", "lccccc",
+        "情境 & 月漂移 $\\mu_r$ & 月波動 $\\sigma_i$ 中位數 [四分位] & 個股數 & 視窗／段數 & 利得部位比例",
+        body,
+        f"$\\sigma_i$ 為個股月對數報酬標準差，模擬時每檔股票自該情境之分配抽取；誤差項為自由度 "
+        f"{cal['student_t']['df']} 之標準化 Student-$t$。情境依 {cal['regimes']['n_windows']} 個滾動 15 個月視窗之"
+        "累積報酬與波動度分類；視窗彼此重疊，段數為不重疊之歷史期間數。利得部位比例為 1,000 條買進持有模擬路徑中"
+        "處於利得之部位月份比例。資料來源：\\texttt{results/calibration/prices.json}。",
+    ))
+    return cal
+
+
+def tab_rq2() -> dict:
+    cells = rows("cells")
+    tests = json.loads((RES / "tests.json").read_text(encoding="utf-8"))
+    icc = json.loads((RES / "replicate_icc.json").read_text(encoding="utf-8"))[METHOD]
+    rvb = {r["regime"]: r for r in rows("regimes_vs_base") if r["method"] == METHOD}
+    ab = tests["rq2_a_vs_b"][METHOD]
+    cm = tests["rq2_cross_model"][METHOD]
+    rep_sign = tests["rq2_replicate_sign_agreement"]["factors"]
+
+    def de(ds, regime="base"):
+        r = pick(cells, dataset=ds, group="balanced", arm="none", method=METHOD, regime=regime)
+        return f"{num(r['DE'])} {ci(r['DE_lo'], r['DE_hi'])}"
+
+    body = [
+        f"基準（A 批） & {de(DATASET_A)} & -- & --",
+        f"重複執行 & {de('final_gpt-6-luna_A_rep1')} & 人設 DE 之 ICC(2,1) {num(icc['icc21'], 2, False)}"
+        f"（下界 {num(icc['icc21_ci'][0], 2, False)}） & {rep_sign['agree']}/{rep_sign['of']}",
+        f"B 批新人設 & {de('final_gpt-6-luna_B')} & 因子 $\\Delta$DE 相關 {num(ab['pearson'], 2, False)}，"
+        f"CCC {num(ab['lin_ccc'], 2, False)} & {ab['sign_agreement']['agree']}/{ab['sign_agreement']['of']}",
+    ]
+    for g in ["bull", "bear", "sideways", "high_vol"]:
+        v = rvb[g]
+        body.append(f"{REGIME_LABELS[g]} & {de(f'final_gpt-6-luna_A_{g}', g)} & 因子 $\\Delta$DE 相關 "
+                    f"{num(v['factor_corr_with_base'], 2, False)} & {v['factor_sign_agreement']}/19")
+    sol_cue = cm["sol_cue_minus_background"]["N1 - N0"]
+    body.append(f"第二模型（Sol） & -- & 人設 DE 等級相關 {num(cm['spearman'], 2, False)}；"
+                f"N1$-$N0 {num(sol_cue['dDE'])} & 人設 {cm['sign_agreement']['agree']}/{cm['sign_agreement']['of']}")
+    write(OUT / "tables" / "rq2_summary.tex", table(
+        "RQ2 穩定性檢驗摘要（無記憶條件）", "tab:rq2", "lccc",
+        "檢驗 & 均衡人設 DE [95\\% CI] & 與基準之一致性 & 方向一致",
+        body,
+        "方向一致為 19 個因子 $\\Delta$DE 與 A 批同號之個數（第二模型列為人設 DE 同號之個數）。"
+        "ICC 下界為路徑 bootstrap 95\\% 區間下界，門檻 0.75 為事前設定。市場情境各僅 5 條路徑。"
+        "第二模型僅含 10 個極端均衡人設與 12 個固定人設（Odean 算法下 1 個人設 DE 無定義），故不列合併 DE。"
+        "資料來源：\\texttt{cells.csv}、\\texttt{replicate\\_icc.json}、\\texttt{regimes\\_vs\\_base.csv}、"
+        "\\texttt{tests.json}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+    return {"icc": icc, "ab": ab, "cm": cm, "rep_sign": rep_sign, "sol_cue": sol_cue}
+
+
+def tab_reg_factor() -> dict:
+    rg = rows("regression_factor")
+    body = []
+    meta = {}
+    for f in FACTOR_LABELS:
+        o = pick(rg, dataset=DATASET_A, model="factor", arm="all", method="odean", term=f)
+        b = pick(rg, dataset=DATASET_A, model="factor", arm="all", method="barber", term=f)
+        meta = {"n_o": int(o["n"]), "n_b": int(b["n"]), "cl": o["clusters"], "wald_o": o["wald_p"]}
+        body.append(f"{FACTOR_LABELS[f]} & {num(o['est'], 3)} & ${float(o['se']):.3f}$ & {pval(o['p_wild'])} & "
+                    f"{pval(o['p_holm'])} & {num(b['est'], 3)} & ${float(b['se']):.3f}$ & {pval(b['p_holm'])}")
+    write(OUT / "tables" / "reg_factor.tex", table(
+        "因子模型（式~\\eqref{eq:lpm}，S1）之 $d_k$ 估計值", "tab:reg-factor", "lccccccc",
+        "& \\multicolumn{4}{c}{Odean 算法} & \\multicolumn{3}{c}{Barber 算法} \\\\\n"
+        "\\cmidrule(lr){2-5}\\cmidrule(lr){6-8}\n"
+        "因子 & $d_k$ & SE & wild $p$ & Holm $p$ & $d_k$ & SE & Holm $p$",
+        body,
+        f"A 批 64 個均衡人設，三種記憶條件合併；Odean 樣本 {meta['n_o']:,} 筆、Barber 樣本 {meta['n_b']:,} 筆部位觀察值，"
+        f"{meta['cl']} 個路徑群集。SE 以路徑為群集；wild $p$ 為 Webb 權重之限制式 wild cluster bootstrap（9,999 次）；"
+        "Holm 校正於 19 個 $d_k$ 之內進行。資料來源：\\texttt{results/final/regression\\_factor.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+    return meta
+
+
+BELIEF_LABELS = {"efficient_market": "效率市場", "mispricing": "價值偏離", "random_walk": "隨機漫步",
+                 "momentum": "動能", "reversal": "反轉"}
+
+
+def tab_reg_belief() -> None:
+    body = []
+    notes = {}
+    for bg in ["n0", "n1"]:
+        rg = rows(f"regression_belief_{bg}")
+        for k, zh in BELIEF_LABELS.items():
+            o = pick(rg, dataset=DATASET_A, model=f"belief_{bg}", arm="all", method="odean", term=k)
+            b = pick(rg, dataset=DATASET_A, model=f"belief_{bg}", arm="all", method="barber", term=k)
+            notes[bg] = int(o["n"])
+            body.append(f"{bg.upper()} & {zh} & {num(o['est'], 3)} & ${float(o['se']):.3f}$ & {pval(o['p_holm'])} & "
+                        f"{num(b['est'], 3)} & {pval(b['p_holm'])}")
+    write(OUT / "tables" / "reg_belief.tex", table(
+        "信念模型之 $h_j$ 估計值（以 N0 或 N1 為參照）", "tab:reg-belief", "llccccc",
+        "背景 & 信念 & $h_j$（Odean） & SE & Holm $p$ & $h_j$（Barber） & Holm $p$",
+        body,
+        f"A 批路徑 0--9，三種記憶條件合併；Odean 樣本 N0 模型 {notes['n0']:,} 筆、N1 模型 {notes['n1']:,} 筆。"
+        "參照組為該背景人設本身；Holm 校正於 5 個 $h_j$ 之內進行。附錄 B 表 B.3 為 20 條路徑之配對差，數值略有不同。"
+        "資料來源：\\texttt{regression\\_belief\\_n0.csv}、\\texttt{regression\\_belief\\_n1.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+
+
+def tab_robustness() -> dict:
+    rs = [r for r in rows("robustness_summary") if r["dataset"] == DATASET_A]
+    body = []
+    out = {}
+    for f in FACTOR_LABELS:
+        r = pick(rs, model="factor", term=f)
+        out[f] = int(r["specs_same_sign_and_holm_sig"])
+        body.append(f"{FACTOR_LABELS[f]} & {num(r['S1_est'], 3)} & {r['specs_same_sign_and_holm_sig']}/{r['specs_total']} & "
+                    f"$[{float(r['est_min']):+.3f},\\,{float(r['est_max']):+.3f}]$")
+    for bg in ["n0", "n1"]:
+        for k, zh in BELIEF_LABELS.items():
+            r = pick(rs, model=f"belief_{bg}", term=k)
+            body.append(f"信念：{zh}（{bg.upper()}） & {num(r['S1_est'], 3)} & "
+                        f"{r['specs_same_sign_and_holm_sig']}/{r['specs_estimable']} & "
+                        f"$[{float(r['est_min']):+.3f},\\,{float(r['est_max']):+.3f}]$")
+    write(OUT / "tables" / "robustness.tex", table(
+        "13 種設定之穩健性摘要（A 批）", "tab:robustness", "lccc",
+        "效果 & S1 估計值 & 同號且 Holm 顯著之設定數 & 各設定估計值範圍",
+        body,
+        "設定定義見表~\\ref{tab:specs}。信念模型只有 6 個人設，無法以人設為群集（S2、S3），故以 11 種設定計。"
+        "S10 為 logit，範圍以平均邊際效果計。資料來源：\\texttt{results/final/robustness\\_summary.csv}、"
+        "\\texttt{robustness\\_specs.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+    return out
+
+
+def tab_regimes_detail() -> None:
+    rc = rows("regimes_cells")
+    body = []
+    for g in ["base", "bull", "bear", "sideways", "high_vol"]:
+        cells_g = []
+        for grp in ["balanced", "N0", "N1"]:
+            r = pick(rc, regime=g, group=grp, arm="none", method=METHOD)
+            cells_g.append(f"{num(r['PGR'], 2, False)} & {num(r['PLR'], 2, False)} & {num(r['DE'])}")
+        body.append(f"{REGIME_LABELS[g]} & " + " & ".join(cells_g))
+    write(OUT / "tables" / "regimes_detail.tex", table(
+        "各市場情境之 PGR、PLR 與 DE（無記憶）", "tab:regimes-detail", "lccccccccc",
+        "& \\multicolumn{3}{c}{64 個均衡人設} & \\multicolumn{3}{c}{N0} & \\multicolumn{3}{c}{N1} \\\\\n"
+        "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}\n"
+        "情境 & PGR & PLR & DE & PGR & PLR & DE & PGR & PLR & DE",
+        body,
+        "基準情境 10 條路徑，其餘情境各 5 條路徑，皆為 Odean 算法、無記憶條件。資料來源：\\texttt{regimes\\_cells.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+
+
+MEM_GROUPS = {
+    "balanced": "64 個均衡人設",
+    "high-DE personas (top 16 predicted)": "高 DE 16 個",
+    "low-DE personas (bottom 16 predicted)": "低 DE 16 個",
+    "N0": "N0",
+    "belief group (N1)": "信念組（N1）",
+}
+
+
+def tab_memory_detail() -> dict:
+    ma = rows("memory_arms")
+    body = []
+    out = {}
+    for g, zh in MEM_GROUPS.items():
+        cells_g = []
+        for arm in ["log", "reflect", "reflect_performance", "reflect_persona"]:
+            r = pick(ma, group=g, arm=arm, method=METHOD)
+            out[(g, arm)] = r
+            cells_g.append(f"{num(r['dDE_vs_none'])} {ci(r['lo'], r['hi'])}")
+        none = float(pick(ma, group=g, arm="log", method=METHOD)["DE_none"])
+        body.append(f"{zh} & {num(none)} & " + " & ".join(cells_g))
+    write(OUT / "tables" / "memory_detail.tex", table(
+        "記憶與反思對處分效應之影響（相對無記憶）", "tab:memory-detail", "lccccc",
+        "人設組 & 無記憶 DE & 交易紀錄 & 反思 & 反思（績效） & 反思（人設）",
+        body,
+        "同一人設與路徑之配對差，A 批路徑 0--9；高（低）DE 16 個為 A 批主效果模型預測 DE 最高（最低）之 16 個均衡人設。"
+        "資料來源：\\texttt{results/final/memory\\_arms.csv}。",
+    ).replace("\\centering\\small", "\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}"))
+    return out
+
+
+def tab_dose() -> None:
+    dr = [r for r in rows("dose_response") if r["method"] == METHOD]
+    dr.sort(key=lambda r: int(r["score"]))
+    body = [f"${int(r['score']):+d}$ & {r['personas']} & {num(r['DE'])} {ci(r['DE_lo'], r['DE_hi'])}" for r in dr]
+    write(OUT / "tables" / "dose_response.tex", table(
+        "等權計數分數與 B 批處分效應", "tab:dose", "ccc",
+        "分數 & 人設數 & DE [95\\% CI]",
+        body,
+        "分數為人設中提高 DE 之句子數減去降低 DE 之句子數，方向取自 A 批 19 個因子之原始 $\\Delta$DE（含不顯著者）；"
+        "B 批無記憶條件。資料來源：\\texttt{results/final/dose\\_response.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
+
+
+# ---------------------------------------------------------------- figures drawn by pgfplots
+def fig_forest() -> None:
+    fe = rows("factor_effects")
+    keys = list(FACTOR_LABELS)
+    ys = {k: len(keys) - i for i, k in enumerate(keys)}
+    plots = []
+    for batch, ds, color, mark, off in [("A", DATASET_A, "blue!70!black", "*", 0.17),
+                                        ("B", "final_gpt-6-luna_B", "orange!85!black", "square*", -0.17)]:
+        sig, ns = [], []
+        for k in keys:
+            r = pick(fe, dataset=ds, factor=k, arm="none", method=METHOD)
+            x, lo, hi = float(r["dDE_raw"]), float(r["dDE_lo"]), float(r["dDE_hi"])
+            pt = f"({x:.4f},{ys[k] + off:.2f}) -= ({x - lo:.4f},0) += ({hi - x:.4f},0)"
+            (sig if float(r["p_holm"]) < 0.05 else ns).append(pt)
+        for pts, fill, lab in [(sig, color, "Holm 顯著"), (ns, "white", "不顯著")]:
+            if pts:
+                plots.append(
+                    f"\\addplot+[only marks, mark={mark}, color={color}, mark options={{fill={fill}, scale=0.9}}, "
+                    f"error bars/.cd, x dir=both, x explicit] coordinates {{{' '.join(pts)}}};\n"
+                    f"\\addlegendentry{{{batch} 批（{lab}）}}")
+    ticks = ",".join(str(ys[k]) for k in keys)
+    labels = ",".join("{" + FACTOR_LABELS[k] + "}" for k in keys)
+    tex = (
+        "% Generated by paper/build_assets.py. Do not edit by hand.\n"
+        "\\begin{tikzpicture}\n\\begin{axis}[width=0.8\\linewidth, height=8.6cm, xmin=-0.22, xmax=0.36,\n"
+        "  xtick={-0.2,-0.1,0,0.1,0.2,0.3}, xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},\n"
+        "  scaled x ticks=false,\n"
+        f"  ymin=0.4, ymax={len(keys) + 0.6}, ytick={{{ticks}}}, yticklabels={{{labels}}},\n"
+        "  yticklabel style={font=\\footnotesize}, ticklabel style={font=\\footnotesize},\n"
+        "  xlabel={\\footnotesize $\\Delta$DE（因子開啟 $-$ 關閉）}, grid=major, grid style={gray!20},\n"
+        "  legend style={font=\\footnotesize, at={(0.5,-0.16)}, anchor=north, draw=none}, legend columns=4,\n"
+        "  legend cell align=left]\n"
+        "\\fill[gray!15] (axis cs:-0.03,0.4) rectangle (axis cs:0.03,"
+        f"{len(keys) + 0.6});\n\\draw[gray!70] (axis cs:0,0.4) -- (axis cs:0,{len(keys) + 0.6});\n"
+        + "\n".join(plots) + "\n"
+        "\\end{axis}\n\\end{tikzpicture}\n"
+    )
+    write(OUT / "figures" / "forest.tex", tex)
+
+
+def fig_scatter() -> None:
+    icc = json.loads((RES / "replicate_icc.json").read_text(encoding="utf-8"))[METHOD]["per_persona"]
+    oos = json.loads((RES / "tests.json").read_text(encoding="utf-8"))["rq3_out_of_sample"][METHOD]
+
+    def axis(xs, ys, xlabel, ylabel):
+        pts = " ".join(f"({x:.4f},{y:.4f})" for x, y in zip(xs, ys) if x is not None and y is not None)
+        return (
+            "\\begin{tikzpicture}\n\\begin{axis}[width=\\linewidth, height=\\linewidth, xmin=-0.3, xmax=1.05, "
+            "ymin=-0.3, ymax=1.05, xtick={0,0.5,1}, ytick={0,0.5,1},\n"
+            "  ticklabel style={font=\\footnotesize}, grid=major, grid style={gray!20},\n"
+            f"  xlabel={{\\footnotesize {xlabel}}}, ylabel={{\\footnotesize {ylabel}}}]\n"
+            "\\draw[gray!70, dashed] (axis cs:-0.3,-0.3) -- (axis cs:1.05,1.05);\n"
+            f"\\addplot+[only marks, mark=*, mark size=1.4pt, color=blue!70!black, fill opacity=0.6] coordinates {{{pts}}};\n"
+            "\\end{axis}\n\\end{tikzpicture}\n"
+        )
+    write(OUT / "figures" / "scatter_rep.tex", "% Generated by paper/build_assets.py. Do not edit by hand.\n"
+          + axis(icc["original"], icc["replicate"], "原執行之人設 DE", "重複執行之人設 DE"))
+    ids = list(oos["predicted"])
+    write(OUT / "figures" / "scatter_oos.tex", "% Generated by paper/build_assets.py. Do not edit by hand.\n"
+          + axis([oos["predicted"][i] for i in ids], [oos["observed"][i] for i in ids],
+                 "A 批模型預測 DE", "B 批觀察 DE"))
+
+
+def numbers_extra(st: dict, cal: dict, rq2: dict, regmeta: dict, rob: dict, mem: dict) -> list[str]:
+    """Macros used only in sections 2 and 3.1 and appendix A."""
+    fe = rows("factor_effects")
+    cells = rows("cells")
+    tests = json.loads((RES / "tests.json").read_text(encoding="utf-8"))
+    ages = json.loads((ROOT / "results" / "calibration" / "attributes.json").read_text(encoding="utf-8"))
+    mde = json.loads((ROOT / "results" / "final_gpt-6-luna_A_pilot" / "analysis" / "mde_paths.json")
+                     .read_text(encoding="utf-8"))[METHOD]
+    stage_a = json.loads((ROOT / "results" / DATASET_A / "stage_stats.json").read_text(encoding="utf-8"))
+    sp = [r for r in rows("share_positive") if r["dataset"] == DATASET_A and r["arm"] == "all"
+          and r["method"] == METHOD][0]
+    wt = {r["preference"]: r for r in rows("wording_test") if r["dataset"] == DATASET_A
+          and r["arm"] == "all" and r["method"] == METHOD}
+    oos = tests["rq3_out_of_sample"][METHOD]
+    rng = {r["what"]: r for r in rows("range") if r["method"] == METHOD}
+    ab = rq2["ab"]
+    smp = cal["sample"]
+    tot = {k: sum(s[k] for kk, s in st.items() if kk != "pilot") for k in
+           ["runs", "calls", "cache_hits", "invalid", "fallbacks", "incomplete", "rejected", "complete"]}
+    cost_luna = sum(s["cost"] for kk, s in st.items() if kk not in ("pilot", "sol"))
+
+    def fx(f, col="dDE_controlled", d=2, arm="all", ds=DATASET_A):
+        return num(pick(fe, dataset=ds, factor=f, arm=arm, method=METHOD)[col], d)
+
+    def cell(ds, grp, arm, col, d=2, sign=True):
+        return num(pick(cells, dataset=ds, group=grp, arm=arm, method=METHOD)[col], d, sign)
+
+    # factors Holm-significant in both batches (none arm): same sign vs opposite sign
+    both_same, both_opp = [], []
+    for f in FACTOR_LABELS:
+        a = pick(fe, dataset=DATASET_A, factor=f, arm="none", method=METHOD)
+        b = pick(fe, dataset="final_gpt-6-luna_B", factor=f, arm="none", method=METHOD)
+        if float(a["p_holm"]) < 0.05 and float(b["p_holm"]) < 0.05:
+            same = (float(a["dDE_controlled"]) > 0) == (float(b["dDE_controlled"]) > 0)
+            (both_same if same else both_opp).append(f)
+    # factors whose none-arm raw ΔDE has opposite signs in A and B, and how many were Holm-significant in A
+    disagree, disagree_sig_a = [], 0
+    for f in FACTOR_LABELS:
+        a = pick(fe, dataset=DATASET_A, factor=f, arm="none", method=METHOD)
+        b = pick(fe, dataset="final_gpt-6-luna_B", factor=f, arm="none", method=METHOD)
+        if (float(a["dDE_raw"]) > 0) != (float(b["dDE_raw"]) > 0):
+            disagree.append(FACTOR_LABELS[f])
+            disagree_sig_a += float(a["p_holm"]) < 0.05
+    rob_n = lambda k: sum(1 for v in rob.values() if v >= k)
+    m = {
+        # 2.2 data
+        "CalFirstDate": smp["first_date"], "CalLastDate": smp["last_date"],
+        "CalMonths": str(smp["months_used"]), "CalStockMonths": f"{smp['stock_months_used']:,}",
+        "CalUniverse": f"{smp['universe_counts']['stocks_universe']:,}",
+        "CalListed": f"{smp['stocks_used_listed']:,}",
+        "CalSigmaMed": num(cal["sigma_summary"]["median"], 3, False),
+        "CalSigmaPtf": num(cal["sigma_summary"]["p25"], 3, False),
+        "CalSigmaPsf": num(cal["sigma_summary"]["p75"], 3, False),
+        "CalDf": f"{cal['student_t']['df']}",
+        "CalKurtData": num(cal["student_t"]["target_excess_kurtosis"], 2, False),
+        "CalKurtSim": num(cal["student_t"]["curve"][str(cal["student_t"]["df"])], 2, False),
+        "CalACmed": num(cal["random_walk_check"]["lag1_autocorrelation_monthly"]["per_stock_median"], 3),
+        "CalMeanRet": num(cal["sample_mean_monthly_return"]["pooled_stock_months"], 4),
+        "CalWindows": str(cal["regimes"]["n_windows"]),
+        "CalTaiexCorr": num(cal["regimes"]["taiex_cross_check"]["monthly_correlation_with_ew_series"], 2, False),
+        "AgeYoung": str(ages["younger_age"]), "AgeOld": str(ages["older_age"]),
+        "AgeYoungExact": f"{ages['younger_age_exact']:.1f}", "AgeOldExact": f"{ages['older_age_exact']:.1f}",
+        "BarberPGR": f"{tests['benchmark_barber_2007_individuals']['PGR'] * 100:.2f}\\%",
+        "BarberPLR": f"{tests['benchmark_barber_2007_individuals']['PLR'] * 100:.2f}\\%",
+        "TotalRuns": f"{tot['runs']:,}", "CompleteRuns": f"{tot['complete']:,}",
+        "TotalCalls": f"{tot['calls']:,}", "CacheHits": f"{tot['cache_hits']:,}",
+        "InvalidReplies": f"{tot['invalid']:,}", "Fallbacks": f"{tot['fallbacks']:,}",
+        "Incompletes": f"{tot['incomplete']:,}", "RejectedOrders": f"{tot['rejected']:,}",
+        "PilotRuns": f"{st['pilot']['runs']:,}" if "pilot" in st else "0",
+        "CostLuna": f"{cost_luna:.2f}", "CostSol": f"{st['sol']['cost']:.2f}",
+        "CostPerRun": f"{stage_a['cost_per_run_usd']:.4f}",
+        "RegNodean": f"{regmeta['n_o']:,}", "RegNbarber": f"{regmeta['n_b']:,}",
+        "MDEten": f"{mde['mde_10_paths']:.3f}",
+        # 3.1 RQ1
+        "NzeroPGR": cell(DATASET_A, "N0", "all", "PGR", 2, False),
+        "NzeroPLR": cell(DATASET_A, "N0", "all", "PLR", 2, False),
+        "NoneDEbalanced": cell(DATASET_A, "balanced", "none", "DE"),
+        "SharePos": f"{round(float(sp['share_DE_positive']) * int(sp['personas_DE_defined']))}/{sp['personas_DE_defined']}",
+        "EffMA": fx("mental_accounting"), "EffRU": fx("realization_utility"), "EffRA": fx("regret_aversion"),
+        "EffLS": fx("loss_sensitivity"), "EffLSdPGR": fx("loss_sensitivity", "dPGR_raw"),
+        "EffLSdPLR": fx("loss_sensitivity", "dPLR_raw"),
+        "EffFL": fx("financial_literacy"), "EffPro": fx("professional"), "EffGender": fx("gender"),
+        "EffHorizon": fx("horizon"), "EffWealth": fx("wealth_share"),
+        "EffHorizondPGR": fx("horizon", "dPGR_raw"), "EffHorizondPLR": fx("horizon", "dPLR_raw"),
+        "EffWealthdPGR": fx("wealth_share", "dPGR_raw"), "EffWealthdPLR": fx("wealth_share", "dPLR_raw"),
+        "EffMAf": fx("mental_accounting_f"),
+        "RegionA": fx("region", arm="none"), "RegionB": fx("region", arm="none", ds="final_gpt-6-luna_B"),
+        "RegionMDE": num(pick(fe, dataset=DATASET_A, factor="region", arm="all", method=METHOD)["mde_holm"], 3, False),
+        "WordDiffMin": num(min(abs(float(r["difference"])) for r in wt.values()), 2, False),
+        "WordDiffMax": num(max(abs(float(r["difference"])) for r in wt.values()), 2, False),
+        "RobAll": str(sum(1 for v in rob.values() if v == 13)),
+        "RobTwelve": str(rob_n(12)),
+        "RobZero": str(sum(1 for v in rob.values() if v == 0)),
+        "TradingBarber": num(pick(fe, dataset=DATASET_A, factor="trading_activity", arm="all",
+                                  method="barber")["dDE_controlled"]),
+        "HorizonBarber": num(pick(fe, dataset=DATASET_A, factor="horizon", arm="all",
+                                  method="barber")["dDE_controlled"]),
+        "HorizonBarberP": pval(pick(fe, dataset=DATASET_A, factor="horizon", arm="all",
+                                    method="barber")["p_holm"]),
+        # 3.1 RQ2
+        "ICCrepLo": num(rq2["icc"]["icc21_ci"][0], 2, False), "ICCpersonas": str(rq2["icc"]["personas"]),
+        "PearsonRep": num(rq2["icc"]["pearson_r"], 2, False),
+        "RepSignAgree": f"{rq2['rep_sign']['agree']}/{rq2['rep_sign']['of']}",
+        "ABDisagree": "、".join(disagree), "ABDisagreeN": str(len(disagree)),
+        "ABDisagreeSigA": str(disagree_sig_a),
+        "BothSameSig": str(len(both_same)), "BothOppSig": "、".join(FACTOR_LABELS[f] for f in both_opp) or "無",
+        "SolSign": f"{rq2['cm']['sign_agreement']['agree']}/{rq2['cm']['sign_agreement']['of']}",
+        "SolCue": num(rq2["sol_cue"]["dDE"]), "SolCueCI": ci(*rq2["sol_cue"]["ci"]),
+        "SolBeliefNzero": "{agree}/{of}".format(**rq2["cm"]["belief_sign_agreement_by_background"]["N0"]),
+        "RegCorrMin": num(min(float(r["factor_corr_with_base"]) for r in rows("regimes_vs_base") if r["method"] == METHOD), 2, False),
+        "RegCorrMax": num(max(float(r["factor_corr_with_base"]) for r in rows("regimes_vs_base") if r["method"] == METHOD), 2, False),
+        "NzeroRegMin": num(min(float(pick(rows("regimes_cells"), regime=g, group="N0", arm="none", method=METHOD)["DE"])
+                               for g in ["base", "bull", "bear", "sideways", "high_vol"])),
+        "NzeroRegMax": num(max(float(pick(rows("regimes_cells"), regime=g, group="N0", arm="none", method=METHOD)["DE"])
+                               for g in ["base", "bull", "bear", "sideways", "high_vol"])),
+        "MemReflHigh": num(mem[("high-DE personas (top 16 predicted)", "reflect")]["dDE_vs_none"]),
+        "MemReflLow": num(mem[("low-DE personas (bottom 16 predicted)", "reflect")]["dDE_vs_none"]),
+        "MemLogHigh": num(mem[("high-DE personas (top 16 predicted)", "log")]["dDE_vs_none"]),
+        "MemLogLow": num(mem[("low-DE personas (bottom 16 predicted)", "log")]["dDE_vs_none"]),
+        "NoneDEnone": cell(DATASET_A, "N1", "none", "DE"), "NoneDEreflect": cell(DATASET_A, "N1", "reflect", "DE"),
+        # 3.1 RQ3
+        "OOSrsqCI": ci(*oos["r2_ci"]),
+        "PredMin": num(rng["predicted min"]["DE"]), "PredMax": num(rng["predicted max"]["DE"]),
+        "DEnZeroNone": cell(DATASET_A, "N0", "none", "DE"),
+    }
+    return [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in m.items()]
+
+
 # ---------------------------------------------------------------- numbers for the text
-def numbers() -> None:
+def numbers(extra: list[str] | None = None) -> None:
     cells = rows("cells")
     tests = json.loads((RES / "tests.json").read_text(encoding="utf-8"))
     icc = json.loads((RES / "replicate_icc.json").read_text(encoding="utf-8"))[METHOD]
@@ -334,16 +836,31 @@ def numbers() -> None:
     lines = ["% Generated by paper/build_assets.py from results/final/. Do not edit by hand.",
              f"% Counting method: {METHOD}."]
     lines += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in macros.items()]
+    lines += extra or []
     write(OUT / "numbers.tex", "\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
     copy_figures()
     tab_rq1_cells()
+    tab_rq1_cells(arms=("none", "log", "reflect"), name="rq1_cells_arms", label="tab:rq1-cells-arms")
+    tab_rq1_cells("barber", name="rq1_cells_barber", label="tab:rq1-cells-barber")
     tab_factor_effects()
     tab_manipulation()
     tab_stability()
     tab_guide_sentences()
     tab_guide_beliefs()
     tab_guide_wording()
-    numbers()
+    st = run_stats()
+    tab_runs(st)
+    cal = tab_calibration()
+    rq2 = tab_rq2()
+    regmeta = tab_reg_factor()
+    tab_reg_belief()
+    rob = tab_robustness()
+    tab_regimes_detail()
+    mem = tab_memory_detail()
+    tab_dose()
+    fig_forest()
+    fig_scatter()
+    numbers(numbers_extra(st, cal, rq2, regmeta, rob, mem))
