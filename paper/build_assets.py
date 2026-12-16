@@ -134,7 +134,7 @@ def tab_rq1_cells() -> None:
                 f"{num(r['Ratio'], 2, False)}"
             )
     write(OUT / "tables" / "rq1_cells.tex", table(
-        "各人設組之 PGR、PLR 與處分效果（Batch A）", "tab:rq1-cells", "llcccc",
+        "各人設組之 PGR、PLR 與處分效應（Batch A）", "tab:rq1-cells", "llcccc",
         "人設組 & 記憶 & PGR & PLR & DE [95\\% CI] & PGR/PLR",
         body,
         "DE = PGR $-$ PLR，Odean (1998) 計算法（僅計賣出月份）；信賴區間為以市場路徑為群集之 bootstrap。"
@@ -152,7 +152,7 @@ def tab_factor_effects() -> None:
             f"{num(r['dDE_controlled'], 3)} & {pval(r['p_holm'])} & {CLASS_LABELS[r['classification']]}"
         )
     write(OUT / "tables" / "factor_effects.tex", table(
-        "人設因子對處分效果之影響（Batch A，記憶條件合併）", "tab:factor-effects", "lcccl",
+        "人設因子對處分效應之影響（Batch A，記憶條件合併）", "tab:factor-effects", "lcccl",
         "因子 & 原始 $\\Delta$DE [95\\% CI] & 控制後 $\\Delta$DE & Holm $p$ & 判定",
         body,
         "控制後效果為主效果迴歸之係數；$p$ 值為 wild cluster bootstrap 並經 Holm 校正。"
