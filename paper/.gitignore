@@ -1,0 +1,13 @@
+# LaTeX build files. The exported PDF is ../report.pdf (committed).
+build/
+*.aux
+*.log
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.xdv
