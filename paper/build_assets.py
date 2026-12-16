@@ -208,8 +208,22 @@ def numbers() -> None:
     ab = tests["rq2_a_vs_b"][METHOD]
     oos = tests["rq3_out_of_sample"][METHOD]
     cm = tests["rq2_cross_model"][METHOD]
+    rng = {r["what"]: float(r["DE"]) for r in rows("range") if r["method"] == METHOD}
+    regimes = [float(pick(rows("regimes_cells"), regime=g, group="balanced", arm="none", method=METHOD)["DE"])
+               for g in ["base", "bull", "bear", "sideways", "high_vol"]]
+    mem = {r["arm"]: r for r in rows("memory_arms") if r["group"] == "balanced" and r["method"] == METHOD}
+    placebo = pick(rows("factor_effects"), dataset=DATASET_A, factor="region", arm="all", method=METHOD)
 
     macros = {
+        "RangeMin": num(rng["observed min"]),
+        "RangeMax": num(rng["observed max"]),
+        "RegimeMin": num(min(regimes)),
+        "RegimeMax": num(max(regimes)),
+        "LogEffect": num(mem["log"]["dDE_vs_none"]),
+        "LogEffectCI": ci(mem["log"]["lo"], mem["log"]["hi"]),
+        "ReflectEffect": num(mem["reflect"]["dDE_vs_none"]),
+        "ReflectEffectCI": ci(mem["reflect"]["lo"], mem["reflect"]["hi"]),
+        "PlaceboEffect": num(placebo["dDE_controlled"], 3),
         "DEnoPersona": num(n0["DE"]),
         "DEnoPersonaCI": ci(n0["DE_lo"], n0["DE_hi"]),
         "DEbalanced": num(bal["DE"]),
