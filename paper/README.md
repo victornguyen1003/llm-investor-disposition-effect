@@ -41,6 +41,7 @@ paper/
 | `sections/04_conclusion.tex` | 4. 結論與具體建議、研究限制 | Justin |
 | `refs.bib` | 5. 參考文獻（APA） | Justin（各人補自己引用的） |
 | `sections/appendix.tex` | 附錄：迴歸表、13 種穩健性 | Jim |
+| `sections/appendix.tex`（B 提示詞設計指南） | 附錄 B：Prompt Design Guide | Justin |
 | `submission/` | AI 使用聲明書 | Justin 彙整 |
 
 12/16 資料凍結、開寫 → 12/17 Jim 發三個 RQ 主要數字 → 12/18 各節初稿合併 → 12/19–20 交叉審閱 →
@@ -62,7 +63,7 @@ paper/
 `\ManipEffect` `\ManipEffectCI`（N1 − N0，20 條路徑）、`\ICCrep` `\ICCrepCI`、
 `\ABpearson` `\ABccc` `\ABsignAgree`、`\OOSslope` `\OOSslopeCI` `\OOSrsq` `\OOSpersonas`、`\SolSpearman`。
 
-表格（`\input{generated/tables/<名稱>}`）：`rq1_cells`、`factor_effects`、`manipulation_check`、`stability`。
+表格（`\input{generated/tables/<名稱>}`）：`rq1_cells`、`factor_effects`、`manipulation_check`、`stability`；附錄 B 用 `guide_sentences`、`guide_wording`、`guide_beliefs`。
 圖片（`\includegraphics{<名稱>}`）：`generated/figures/` 內 12 張（英文標籤，由 `analyze-final` 產生）。
 
 ## 編譯

@@ -2,6 +2,59 @@
 \section{完整迴歸結果與穩健性檢定}
 \todo{Jim：迴歸表、13 種穩健性}
 
-\section{提示詞設計指南（Prompt Design Guide）}
-% 英文草稿：docs/prompt-design-guide-draft.md。負責人依團隊決定（Notion 12/13 會議記錄列為 Justin）。
-\todo{Prompt Design Guide}
+% ---------------------------------------------------------------- Justin
+% Prompt Design Guide：依 docs/prompt-design-guide-draft.md 與 results/final/ 改寫；表格與數字由 build_assets.py 產生。
+\section{提示詞設計指南}
+本指南整理本研究中能提高或降低 AI 投資人處分效應的提示詞設定，供金融機構設定模擬投資人時參考。
+以下數字皆以 Odean (1998) 方式計算，$\Delta$DE 為加入某句子後處分效應的變化，正值表示更傾向賣出獲利股、持有虧損股。
+
+\subsection{偏好與個人特徵句子}
+表~\ref{tab:guide-sentences} 列出 19 個人設句子的效果。提高處分效應最明顯的是心理帳戶、實現效用與後悔趨避等偏好描述，
+以及投資期限較長、帳戶占財富比重較小的情境描述；損失敏感度、專業身分、金融素養與女性設定則降低處分效應。
+設定模擬客群時，宜優先使用顯著且在另一批人設與四種市場情境下方向一致的句子。
+居住地區為安慰劑句子，其效果亦達顯著（\PlaceboEffect{}），因此效果不大於此量級的句子不宜作為調整依據。
+
+\input{generated/tables/guide_sentences}
+
+\subsection{偏好句的寫法}
+同一偏好若只描述感受、不提及獲利、虧損或買進，效果多半明顯變小（表~\ref{tab:guide-wording}）。
+這表示模型主要依句子中的交易描述行事；若希望模擬客群的行為來自較抽象的心理特質，須接受較弱且較不穩定的效果。
+
+\input{generated/tables/guide_wording}
+
+\subsection{投資信念}
+對價格如何變動的信念會大幅改變處分效應（表~\ref{tab:guide-beliefs}）。在只有角色句的 N0 上，相信動能使處分效應大幅下降，
+相信效率市場或反轉則使其上升；在已描述處分習慣的 N1 上，各信念的影響較小。
+由於信念句的效果可能大於偏好句，設定模擬客群時應明確寫出或刻意省略信念，不宜讓模型自行假設。
+
+\input{generated/tables/guide_beliefs}
+
+\subsection{直接描述交易習慣}
+在 N0 上加入一句直接描述處分行為的習慣句，處分效應提高 \ManipEffect{}（\ManipEffectCI{}）。
+需要強烈且穩定的處分效應時，這是最直接的做法，但其結果只代表模型依指示行事。
+
+\subsection{記憶與反思}
+相對於無記憶，提供過去交易紀錄使 64 個均衡人設的處分效應提高 \LogEffect{}；
+要求代理人寫下反思心得則使其降低，自由反思為 \ReflectEffect{}，以績效為目標的反思為 \ReflectPerfEffect{}，
+要求依人設反思為 \ReflectPersonaEffect{}。即使要求反思須符合人設，反思仍會削弱人設設定的偏誤，
+因此加入記憶或反思時，應重新檢驗處分效應。
+
+\subsection{穩定性}
+同一設定重新執行時，各人設處分效應的 ICC 為 \ICCrep{}；另一批人設的因子效果與原批相關係數為 \ABpearson{}，方向一致 \ABsignAgree{}；
+四種市場情境下均衡人設的處分效應介於 \RegimeMin{} 與 \RegimeMax{}；第二個模型與主模型的人設排序相關為 \SolSpearman{}。
+更換模型、記憶設定或市場情境時，仍應依下節流程重新驗證。
+
+\subsection{依客群資料校準}
+以一批人設估計的模型預測另一批新人設時，斜率為 \OOSslope{}，即預測方向正確但幅度略大；觀察到的處分效應介於 \RangeMin{} 至 \RangeMax{}。
+金融機構可依下列步驟，以自有交易資料校準模擬客群：
+\begin{enumerate}
+  \item 以客群的實際交易紀錄，用相同方式計算 PGR、PLR 與 DE。
+  \item 依表~\ref{tab:guide-sentences} 選擇預測 DE 與客群相近的句子組合，優先使用穩定且大於安慰劑效果的句子。
+  \item 在未用於選擇設定的新價格路徑上執行，確認 PGR、PLR 與 DE 落在客群的範圍內。
+  \item 更換模型、記憶設定或市場情境後，重新執行第 3 步。
+\end{enumerate}
+
+\subsection{使用限制}
+本指南只估計各句子的主效果，句子之間的交互作用未估計；部分句子組合在現實中不常同時出現，例如很少交易的專業經理人。
+模型依設定的偏好行事，代表其遵循指示，而非具有與人類相同的心理機制。價格參數來自單一期間的台灣股市資料，
+主要結果來自單一模型家族，用於其他期間或模型前須重新驗證。
