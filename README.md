@@ -8,6 +8,10 @@ Finance). It implements `assets/proposals/victor_proposal_2.pdf`.
 - **Study 2 (macro):** the same agents trade one stock with each other in a call-auction market
   (Smith–Suchanek–Williams design). Do bubbles, volume and volatility change with persona mix, memory, a ±10% price limit, or a 0.3% transaction tax?
 
+## Streamlit app
+
+View the app at [prototype-1.streamlit.app](https://prototype-1.streamlit.app/).
+
 ## Setup
 
 ```bash
