@@ -11,6 +11,10 @@ persona C1, and one of three memory arms (`none`, `log`, `reflect`). The analysi
 attribute's effect on the disposition effect (DE = PGR − PLR) and compares with Barber et al.
 (2007).
 
+## Streamlit app
+
+View the app at [prototype-2.streamlit.app](https://prototype-2.streamlit.app/).
+
 ## Setup
 
 ```bash
