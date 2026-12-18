@@ -38,7 +38,7 @@ FACTOR_LABELS = {
     "income_stability": "收入穩定性",
     "dependents": "扶養家屬",
     "horizon": "投資期限",
-    "wealth_share": "投資占財富比重",
+    "wealth_share": "帳戶占財富比重",
     "region": "居住地區（安慰劑）",
 }
 CLASS_LABELS = {
@@ -57,8 +57,8 @@ ARM_LABELS = {
     "none": "無記憶",
     "log": "交易紀錄",
     "reflect": "反思",
-    "reflect_performance": "反思（績效）",
-    "reflect_persona": "反思（人設）",
+    "reflect_performance": "績效反思",
+    "reflect_persona": "人設反思",
     "all": "合併",
 }
 REGIME_LABELS = {"base": "基準", "bull": "多頭", "bear": "空頭", "sideways": "盤整", "high_vol": "高波動"}
@@ -139,9 +139,9 @@ def tab_rq1_cells(method: str = METHOD, arms=("all",), name: str = "rq1_cells", 
         label, "llcccc",
         "人設組 & 記憶 & PGR & PLR & DE [95\\% CI] & PGR/PLR",
         body,
-        ("DE = PGR $-$ PLR，Odean (1998) 計算法（僅計賣出月份）" if odean else
-         "DE = PGR $-$ PLR，Barber 計算法（計入所有持有部位之月份）")
-        + "；合併為三種記憶條件合併；信賴區間為以市場路徑為群集之 bootstrap。"
+        ("DE = PGR $-$ PLR，Odean 算法（僅計賣出月份）" if odean else
+         "DE = PGR $-$ PLR，Barber 算法（計入所有持有部位之月份）")
+        + "；合併為三種記憶條件合併；信賴區間為 path-cluster bootstrap。"
         "資料來源：\\texttt{results/final/cells.csv}。",
     ))
 
@@ -161,8 +161,8 @@ def tab_factor_effects() -> None:
         "人設因子對處分效應之影響（A 批，記憶條件合併，Odean 算法）", "tab:factor-effects", "lccccccl",
         "因子 & 原始 $\\Delta$DE [95\\% CI] & $\\Delta$PGR & $\\Delta$PLR & 控制後 $\\Delta$DE & Holm $p$ & Holm MDE & 判定",
         body,
-        "原始效果為因子開啟與關閉之人設合併 DE 差，信賴區間為路徑群集 bootstrap；控制後效果為式~\\eqref{eq:lpm} 之 $d_k$；"
-        "$p$ 值為 wild cluster bootstrap 並經 Holm 校正；Holm MDE 為經 Holm 校正後檢定力 80\\% 之最小可偵測效果，"
+        "原始效果為因子開啟與關閉之人設合併 DE 差，信賴區間為 path-cluster bootstrap；控制後效果為式~\\eqref{eq:lpm} 之 $d_k$；"
+        "$p$ 值為 wild cluster bootstrap 並經 Holm 校正；Holm MDE 為經 Holm 校正後檢定力 80\\% 之 MDE，"
         "判定為「未定」的因子應解讀為檢定力不足，而非沒有效果。「等同於零」表示信賴區間落在 $\\pm 0.03$ 之內。"
         "資料來源：\\texttt{results/final/factor\\_effects.csv}。",
     ).replace("\\centering\\small", "\\centering\\scriptsize\\setlength{\\tabcolsep}{2.5pt}"))
@@ -273,9 +273,9 @@ def tab_guide_beliefs() -> None:
                     f"{num(n1['dDE'])} {ci(n1['dDE_lo'], n1['dDE_hi'])} & "
                     f"{r1['specs_same_sign_and_holm_sig']}/{r1['specs_estimable']}")
     write(OUT / "tables" / "guide_beliefs.tex", table(
-        "投資信念句子對處分效應的影響", "tab:guide-beliefs",
+        "信念句對處分效應的影響", "tab:guide-beliefs",
         ">{\\raggedright\\arraybackslash}p{0.34\\linewidth}cccc",
-        "信念句子 & 相對 N0 & 穩健 & 相對 N1 & 穩健",
+        "信念句 & 相對 N0 & 穩健 & 相對 N1 & 穩健",
         body,
         "N0 僅有角色句，N1 另加一句描述處分行為之習慣句；同一路徑成對比較，20 條路徑，記憶條件合併。"
         "穩健為 A 批信念迴歸（表~\\ref{tab:reg-belief}）在 11 種設定中與主設定同號且 Holm 顯著之個數；"
@@ -294,10 +294,10 @@ def tab_guide_wording() -> None:
         body.append(f"{zh} & {num(r['dDE_original'])} & {num(r['dDE_feelings'])} & "
                     f"{num(r['difference'])} {ci(r['difference_lo'], r['difference_hi'])}")
     write(OUT / "tables" / "guide_wording.tex", table(
-        "偏好句的兩種寫法：描述交易行為與只描述感受", "tab:guide-wording", "lccc",
-        "偏好 & 原句 $\\Delta$DE & 感受句 $\\Delta$DE & 差異 [95\\% CI]",
+        "偏好句的兩種寫法：原句與僅感受句", "tab:guide-wording", "lccc",
+        "偏好 & 原句 $\\Delta$DE & 僅感受句 $\\Delta$DE & 差異 [95\\% CI]",
         body,
-        "原句提及獲利、虧損或買進；感受句描述相同感受但不含交易字眼。資料來源：\\texttt{wording\\_test.csv}。",
+        "原句提及獲利、虧損或買進；僅感受句描述相同感受但不含交易字眼。資料來源：\\texttt{wording\\_test.csv}。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 
 
@@ -374,8 +374,8 @@ def _span(paths: set) -> str:
 
 
 def tab_runs(st: dict) -> dict:
-    short = {"none": "無", "log": "紀錄", "reflect": "反思", "reflect_performance": "反思（績效）",
-             "reflect_persona": "反思（人設）"}
+    short = {"none": "無記憶", "log": "交易紀錄", "reflect": "反思", "reflect_performance": "績效反思",
+             "reflect_persona": "人設反思"}
     body = []
     tot = 0
     for k in STAGE_ORDER:
@@ -385,7 +385,7 @@ def tab_runs(st: dict) -> dict:
         per = "＋".join(str(n) for n in (len(s["bal"]), len(s["fixed"]), len(s["other"])))
         arms = "、".join(short[a] for a in short if a in s["arms"])
         if {"reflect_performance", "reflect_persona"} <= s["arms"]:
-            arms = "反思（績效、人設）"
+            arms = "績效反思、人設反思"
         if k == "regimes":
             paths = f"每種 {len(s['paths_bal']) // 4} 條"
         elif s["paths_fix"] and s["paths_bal"] and s["paths_fix"] != s["paths_bal"]:
@@ -401,7 +401,7 @@ def tab_runs(st: dict) -> dict:
         "人設數依序為均衡、固定與次要人設。固定人設為 N0、N1 及其信念組（NL1--NL5、NC1--NC5）；"
         "次要人設為以 A00 為底之 C0、C1 及其信念組，僅列於附錄。第二模型之 10 個均衡人設為 A 批主效果模型預測 DE "
         "最高與最低各 5 個。試行階段之呼叫於 A 批重播，不另計入。資料來源：\\texttt{results/final\\_*/runs.csv}。",
-    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}"))
+    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}"))
     return {"tot": tot}
 
 
@@ -460,8 +460,8 @@ def tab_rq2() -> dict:
         "RQ2 穩定性檢驗摘要（無記憶條件）", "tab:rq2", "lccc",
         "檢驗 & 均衡人設 DE [95\\% CI] & 與基準之一致性 & 方向一致",
         body,
-        "方向一致為 19 個因子 $\\Delta$DE 與 A 批同號之個數（第二模型列為人設 DE 同號之個數）。"
-        "ICC 下界為路徑 bootstrap 95\\% 區間下界，門檻 0.75 為事前設定。市場情境各僅 5 條路徑。"
+        "相關為 Pearson 相關係數，等級相關為 Spearman 等級相關。方向一致為 19 個因子 $\\Delta$DE 與 A 批同號之個數（第二模型列為人設 DE 同號之個數）。"
+        "ICC 下界為 path-cluster bootstrap 95\\% 區間下界，門檻 0.75 為預先登記。市場情境各僅 5 條路徑。"
         "第二模型僅含 10 個極端均衡人設與 12 個固定人設（Odean 算法下 1 個人設 DE 無定義），故不列合併 DE。"
         "資料來源：\\texttt{cells.csv}、\\texttt{replicate\\_icc.json}、\\texttt{regimes\\_vs\\_base.csv}、"
         "\\texttt{tests.json}。",
@@ -486,7 +486,7 @@ def tab_reg_factor() -> dict:
         "因子 & $d_k$ & SE & wild $p$ & Holm $p$ & $d_k$ & SE & Holm $p$",
         body,
         f"A 批 64 個均衡人設，三種記憶條件合併；Odean 樣本 {meta['n_o']:,} 筆、Barber 樣本 {meta['n_b']:,} 筆部位觀察值，"
-        f"{meta['cl']} 個路徑群集。SE 以路徑為群集；wild $p$ 為 Webb 權重之限制式 wild cluster bootstrap（9,999 次）；"
+        f"{meta['cl']} 個路徑群集。SE 以路徑為群集；wild $p$ 為 Webb 權重之 restricted wild cluster bootstrap（9,999 次）；"
         "Holm 校正於 19 個 $d_k$ 之內進行。資料來源：\\texttt{results/final/regression\\_factor.csv}。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
     return meta
@@ -585,7 +585,7 @@ def tab_memory_detail() -> dict:
         body.append(f"{zh} & {num(none)} & " + " & ".join(cells_g))
     write(OUT / "tables" / "memory_detail.tex", table(
         "記憶與反思對處分效應之影響（相對無記憶）", "tab:memory-detail", "lccccc",
-        "人設組 & 無記憶 DE & 交易紀錄 & 反思 & 反思（績效） & 反思（人設）",
+        "人設組 & 無記憶 DE & 交易紀錄 & 反思 & 績效反思 & 人設反思",
         body,
         "同一人設與路徑之配對差，A 批路徑 0--9；高（低）DE 16 個為 A 批主效果模型預測 DE 最高（最低）之 16 個均衡人設。"
         "資料來源：\\texttt{results/final/memory\\_arms.csv}。",
@@ -662,7 +662,7 @@ def fig_scatter() -> None:
             "\\end{axis}\n\\end{tikzpicture}\n"
         )
     write(OUT / "figures" / "scatter_rep.tex", "% Generated by paper/build_assets.py. Do not edit by hand.\n"
-          + axis(icc["original"], icc["replicate"], "原執行之人設 DE", "重複執行之人設 DE"))
+          + axis(icc["original"], icc["replicate"], "A 批主實驗之人設 DE", "重複執行之人設 DE"))
     ids = list(oos["predicted"])
     write(OUT / "figures" / "scatter_oos.tex", "% Generated by paper/build_assets.py. Do not edit by hand.\n"
           + axis([oos["predicted"][i] for i in ids], [oos["observed"][i] for i in ids],
@@ -814,9 +814,9 @@ def tab_foldover() -> None:
         "A、B 兩批合併之因子效果（無記憶條件，Odean 算法）", "tab:foldover", "lcccccl",
         "因子 & A 批 & B 批 & A+B 合併 [95\\% CI] & Holm $p$ & $(A-B)/2$ & 判定",
         body,
-        "各欄為因子開啟與關閉之人設合併 DE 差（原始效果，不含控制變數）。B 批為 A 批衍生欄位全部反號之另一半部分因子設計"
+        "各欄為因子開啟與關閉之人設合併 DE 差（原始效果，不含控制變數）。B 批為 A 批衍生欄位全部反號之另一組 fractional factorial design"
         "（fold-over），兩批合併後，與主效果混淆、且在兩批間反號的三因子交互作用相互抵銷；$(A-B)/2$ 估計該部分交互作用。"
-        "信賴區間為 2,000 次路徑 bootstrap，Holm 校正於 19 個因子之內。"
+        "信賴區間為 2,000 次 path-cluster bootstrap，Holm 校正於 19 個因子之內。"
         "資料來源：\\texttt{results/final/foldover.csv}（\\texttt{review\\_extras.py}）。",
     ).replace("\\centering\\small", "\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}"))
 
@@ -861,7 +861,7 @@ def tab_rq3_targets() -> None:
         "目標 DE & 選出之 5 個 B 批人設 & 平均預測 DE & 觀察 DE [95\\% CI]",
         body,
         "依 A 批主效果模型之預測，自 B 批選出預測值最接近目標之 5 個人設組成模擬客群，觀察 DE 以客群合併計數計算，"
-        "信賴區間為路徑 bootstrap。B 批人設未用於估計模型，故為樣本外示範。"
+        "信賴區間為 path-cluster bootstrap。B 批人設未用於估計模型，故為樣本外示範。"
         "資料來源：\\texttt{results/final/rq3\\_targets.csv}（\\texttt{review\\_extras.py}）。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 

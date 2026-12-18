@@ -4,29 +4,29 @@
 本附錄列出正文結果的完整估計值。除特別說明外，樣本為 A 批、三種記憶條件合併、Odean 算法。
 
 \subsection{統計方法補充}
-\paragraph{群集 bootstrap。}各組 DE 與 $\Delta$DE 的信賴區間以價格路徑為單位重抽：每次以放回方式抽出與原樣本相同數目的路徑，
+\paragraph{Path-cluster bootstrap。}各組 DE 與 $\Delta$DE 的信賴區間以價格路徑為單位重抽：每次以放回方式抽出與原樣本相同數目的路徑，
 依抽中次數加總各路徑的 RG、RL、PG、PL 後重算 PGR、PLR 與 DE，共 2,000 次，取 2.5 與 97.5 百分位數。
 由於同一階段所有人設使用相同路徑，兩組人設在同一次重抽中使用相同的路徑權重，差異維持配對。
 
-\paragraph{迴歸推論。}式~\eqref{eq:lpm} 以最小平方法估計，標準誤採以路徑為群集的 CR1 估計式，$t$ 檢定自由度為群集數減一。
-因基準情境只有 10 個群集，$p$ 值改採限制式 wild cluster bootstrap：在 $d_k=0$ 的限制下估計殘差，
+\paragraph{迴歸推論。}式~\eqref{eq:lpm} 以 OLS 估計，標準誤採以路徑為群集的 CR1 估計式，$t$ 檢定自由度為群集數減一。
+因基準情境只有 10 個群集，$p$ 值改採 restricted wild cluster bootstrap：在 $d_k=0$ 的限制下估計殘差，
 以 Webb 六點權重 $\{\pm\sqrt{1.5},\pm1,\pm\sqrt{0.5}\}$ 對各群集殘差乘上同一權重產生 9,999 組樣本，
 以 bootstrap $t$ 統計量的絕對值不小於原始值之比例為 $p$ 值。Holm 校正分別於 19 個 $d_k$ 與每個信念模型的 5 個 $h_j$ 之內進行。
 信念模型將式~\eqref{eq:lpm} 的因子換成五個信念指標，參照組為該背景人設（N0 或 N1）。
 
-\paragraph{一致性指標。}重複執行以 ICC(2,1)（雙因子隨機效果、絕對一致、單一測量）衡量。令 $n$ 個人設、$k=2$ 次執行，
+\paragraph{一致性指標。}重複執行以 ICC(2,1)（two-way random effects, absolute agreement, single measure）衡量。令 $n$ 個人設、$k=2$ 次執行，
 \begin{equation*}
 \mathrm{ICC}(2,1)=\frac{MS_R-MS_E}{MS_R+(k-1)MS_E+k(MS_C-MS_E)/n},
 \end{equation*}
-其中 $MS_R$、$MS_C$、$MS_E$ 分別為人設、執行與殘差均方。ICC 的點估計 \ICCrep{} 略高於其路徑 bootstrap 區間上界：
-重抽路徑時部分路徑重複出現，使每個人設實際使用的獨立抽樣減少、DE 的抽樣雜訊增加，bootstrap 分配因而系統性偏低。因此本研究另以 \textcite{mcgraw1996} 的 F 分配法計算信賴區間，得 \ICCfCI{}，涵蓋點估計且下界遠高於門檻 0.75。樣本外 $R^2$ 的路徑 bootstrap 區間有相同問題，改以 B 批人設重抽 2,000 次，得 \OOSrsqPersonaCI{}（\texttt{review\_extras.json}）。A 批與 B 批的因子效果另以
-Lin 一致性相關係數 $\rho_c=2s_{xy}/(s_x^2+s_y^2+(\bar x-\bar y)^2)$ 衡量，同時反映相關與水準差異。
+其中 $MS_R$、$MS_C$、$MS_E$ 分別為人設、執行與殘差均方。ICC 的點估計 \ICCrep{} 略高於其 path-cluster bootstrap 區間上界：
+重抽路徑時部分路徑重複出現，使每個人設實際使用的獨立抽樣減少、DE 的抽樣雜訊增加，bootstrap 分配因而系統性偏低。因此本研究另以 \textcite{mcgraw1996} 的 F 分配法計算信賴區間，得 \ICCfCI{}，涵蓋點估計且下界遠高於門檻 0.75。樣本外 $R^2$ 的 path-cluster bootstrap 區間有相同問題，改以 B 批人設為單位的 persona bootstrap（2,000 次）計算，得 \OOSrsqPersonaCI{}（\texttt{review\_extras.json}）。A 批與 B 批的因子效果另以
+Lin's concordance correlation coefficient（CCC）$\rho_c=2s_{xy}/(s_x^2+s_y^2+(\bar x-\bar y)^2)$ 衡量，同時反映相關與水準差異。
 
 \paragraph{等同於零與缺漏值。}未達顯著且信賴區間落在 $\pm0.03$ 內的效果判定為等同於零，其餘未達顯著者判定為未定。
 PGR 或 PLR 分母為零的人設路徑組合，其 DE 視為缺漏；均衡人設中此比例在各階段皆低於 1\%（\texttt{missing\_de.csv}）。
 
 \subsection{因子效果與迴歸估計}
-表~\ref{tab:factor-effects} 比較原始差異與控制後估計，並拆解為 PGR 與 PLR 的變化。兩者多數相近；差異較大者（如投資期限與實現效用的僅感受句）來自加權方式不同（前者為合併計數之比率，後者為部位觀察值迴歸）
+表~\ref{tab:factor-effects} 比較原始效果與控制後效果，並拆解為 PGR 與 PLR 的變化。兩者多數相近；差異較大者（如投資期限與實現效用的僅感受句）來自加權方式不同（前者為合併計數之比率，後者為部位觀察值迴歸）
 以及部位報酬、持有期間等控制變數。表~\ref{tab:reg-factor} 與表~\ref{tab:reg-belief} 為迴歸估計值。
 
 \input{generated/tables/factor_effects}
@@ -34,7 +34,7 @@ PGR 或 PLR 分母為零的人設路徑組合，其 DE 視為缺漏；均衡人�
 \input{generated/tables/reg_belief}
 
 \subsection{A、B 兩批合併估計}
-A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將衍生欄位全部反號，兩批合併後在兩批間反號的部分相互抵銷，剩下 10 至 19 個。表~\ref{tab:foldover} 比較兩批分別與合併後的原始效果。A、B 方向不一致的 4 個因子合併後都接近零，安慰劑為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內；但安慰劑的 $(A-B)/2$ 為 \PlaceboHalf{} 且顯著，表示居住地區句會與其他句子交互作用。合併後共 \PooledSigN{} 個因子達到 Holm 顯著。B 批只執行無記憶條件，故本表不含記憶條件。
+A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將衍生欄位全部反號，兩批合併後在兩批間反號的部分相互抵銷，剩下 10 至 19 個。表~\ref{tab:foldover} 比較兩批分別與合併後的原始效果。A、B 方向不一致的 4 個因子合併後都接近零，安慰劑為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內；但安慰劑的 $(A-B)/2$ 為 \PlaceboHalf{} 且顯著，表示安慰劑句會與其他句子交互作用。合併後共 \PooledSigN{} 個因子達到 Holm 顯著。B 批只執行無記憶條件，故本表不含記憶條件。
 
 \input{generated/tables/foldover}
 
@@ -44,7 +44,7 @@ A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將�
 \input{generated/tables/c0c1}
 
 \subsection{13 種穩健性設定}
-穩健性設定在主實驗前即已固定，每種設定只改變主設定 S1 的一項（表~\ref{tab:specs}）。表~\ref{tab:robustness} 列出每個效果在幾種設定下與 S1 同號且 Holm 顯著。
+穩健性設定已在主實驗前預先登記，每種設定只改變主設定 S1 的一項（表~\ref{tab:specs}）。表~\ref{tab:robustness} 列出每個效果在幾種設定下與 S1 同號且 Holm 顯著。
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -53,7 +53,7 @@ A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將�
 \toprule
 設定 & 相對 S1 的改變 \\
 \midrule
-S1 & 主設定：線性機率模型，三種記憶條件合併，以路徑為群集 \\
+S1 & 主設定：LPM，三種記憶條件合併，以路徑為群集 \\
 S2 & 以人設為群集 \\
 S3 & 以路徑與人設雙向群集 \\
 S4 & 以人設 $\times$ 路徑為群集 \\
@@ -62,7 +62,7 @@ S6 & 移除部位報酬控制變數 \\
 S7 & 移除第 15 期（避免實驗結束效應） \\
 S8 & 同時移除部位報酬與第 15 期 \\
 S9 & 加入期別固定效果 \\
-S10 & 以 logit 取代線性機率模型，報告利得 $\times$ 因子之平均邊際效果 \\
+S10 & 以 logit 取代 LPM，報告利得 $\times$ 因子之平均邊際效果 \\
 S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 \bottomrule
 \end{tabular}
@@ -85,7 +85,7 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 \input{generated/tables/memory_detail}
 
 \subsection{等權計數與處分效應}
-表~\ref{tab:dose} 以 A 批 19 個因子原始效果的正負號，計算 B 批每個人設的提高句數減降低句數。
+表~\ref{tab:dose} 以 A 批 19 個因子原始效果的正負號，計算 B 批每個人設的等權計數分數，即提高句數減降低句數。
 每個分數的人設數最多 12 個，且 DE 不隨分數單調變化，顯示控制處分效應須依效果大小選擇句子，而非只計句數。
 
 \input{generated/tables/dose_response}
@@ -93,26 +93,26 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 \clearpage
 
 \section{提示詞設計指南}
-本指南整理本研究中能提高或降低 AI 投資人處分效應的提示詞設定，供金融機構設定模擬投資人時參考。
-以下數字皆以 Odean (1998) 方式計算，$\Delta$DE 為加入某句子後處分效應的變化，正值表示更傾向賣出獲利股、持有虧損股。
+本指南整理本研究中能提高或降低 AI 投資人處分效應的提示詞設定，供金融機構設定合成客戶時參考。
+以下數字皆以 Odean 算法計算，$\Delta$DE 為加入某句子後處分效應的變化，正值表示更傾向賣出獲利股、持有虧損股。
 
 \subsection{偏好與個人特徵句子}
 表~\ref{tab:guide-sentences} 列出 19 個人設句子的效果。提高處分效應最明顯的是心理帳戶、實現效用與後悔趨避等偏好描述，
-以及投資期限較長、帳戶占財富比重較小的情境描述；損失敏感度、專業身分、金融素養與女性設定則降低處分效應。
+以及投資期限較長、帳戶占財富比重較小的情境描述；損失敏感度、專業投資人、金融素養與女性設定則降低處分效應。
 設定模擬客群時，宜優先使用顯著且在另一批人設與四種市場情境下方向一致的句子。
-居住地區為安慰劑句子，在 A 批中達到顯著（\PlaceboEffect{}），但兩批合併後等同於零（\PlaceboPooled{}）；因此宜以表中「A+B 合併」欄判斷句子效果，只在單一批次顯著、合併後不顯著的句子不宜作為調整依據。性別句在合併後仍顯著，使用時應注意模型可能依性別刻板印象行事。
+居住地區為安慰劑句，在 A 批中達到顯著（\PlaceboEffect{}），但兩批合併後等同於零（\PlaceboPooled{}）；因此宜以表中「A+B 合併」欄判斷句子效果，只在單一批次顯著、合併後不顯著的句子不宜作為調整依據。性別句在合併後仍顯著，使用時應注意模型可能依性別刻板印象行事。
 
 \input{generated/tables/guide_sentences}
 
 \subsection{偏好句的寫法}
-同一偏好若只描述感受、不提及獲利、虧損或買進，效果多半明顯變小（表~\ref{tab:guide-wording}）。
+同一偏好改用僅感受句，即只描述感受、不提及獲利、虧損或買進時，效果多半明顯變小（表~\ref{tab:guide-wording}）。
 這表示模型主要依句子中的交易描述行事；若希望模擬客群的行為來自較抽象的心理特質，須接受較弱且較不穩定的效果。
 
 \input{generated/tables/guide_wording}
 
 \subsection{投資信念}
 對價格如何變動的信念會大幅改變處分效應（表~\ref{tab:guide-beliefs}）。在只有角色句的 N0 上，相信動能使處分效應大幅下降，
-相信反轉則使其上升，這兩者在 11 種迴歸設定中都穩健；價值偏離在 8/11 種設定中成立；效率市場與隨機漫步在配對比較中看似提高處分效應，但迴歸估計的量級或方向不同，屬不穩健的結果。在已描述處分習慣的 N1 上，各信念的影響較小。
+相信反轉則使其上升，這兩者在 11 種迴歸設定中都穩健；價值偏離在 8/11 種設定中成立；效率市場與隨機漫步在配對比較中看似提高處分效應，但迴歸估計的量級或方向不同，屬不穩健的結果。在加上習慣句的 N1 上，各信念的影響較小。
 由於信念句的效果可能大於偏好句，設定模擬客群時應明確寫出或刻意省略信念，不宜讓模型自行假設。
 
 \input{generated/tables/guide_beliefs}
@@ -123,14 +123,14 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
 
 \subsection{記憶與反思}
 相對於無記憶，提供過去交易紀錄使 64 個均衡人設的處分效應提高 \LogEffect{}；
-要求代理人寫下反思心得則使其降低，自由反思為 \ReflectEffect{}，以績效為目標的反思為 \ReflectPerfEffect{}，
-要求依人設反思為 \ReflectPersonaEffect{}。即使要求反思須符合人設，反思仍會削弱人設設定的偏誤，
+要求代理人寫下反思心得則使其降低，自由反思為 \ReflectEffect{}，績效反思為 \ReflectPerfEffect{}，
+人設反思為 \ReflectPersonaEffect{}。即使是人設反思，仍會削弱人設設定的偏誤，
 因此加入記憶或反思時，應重新檢驗處分效應。
 
 \subsection{穩定性}
-同一設定重新執行時，各人設處分效應的 ICC 為 \ICCrep{}（\ICCfCI{}）；另一批人設的因子效果與原批相關係數為 \ABpearson{}，方向一致 \ABsignAgree{}；
-四種市場情境下均衡人設的處分效應介於 \RegimeMin{} 與 \RegimeMax{}；第二個模型與主模型的人設排序相關為 \SolSpearman{}。
-更換模型、記憶設定或市場情境時，仍應依下節流程重新驗證。
+同一設定重複執行時，各人設處分效應的 ICC 為 \ICCrep{}（\ICCfCI{}）；B 批人設的因子效果與 A 批的 Pearson 相關係數為 \ABpearson{}，方向一致 \ABsignAgree{}；
+四種市場情境下均衡人設的處分效應介於 \RegimeMin{} 與 \RegimeMax{}；第二模型與主模型的人設 DE Spearman 等級相關為 \SolSpearman{}。
+更換模型、記憶條件或市場情境時，仍應依下節流程重新驗證。
 
 \subsection{依客群資料校準}
 以一批人設估計的模型預測另一批新人設時，斜率為 \OOSslope{}，即預測方向正確但幅度略大；觀察到的處分效應介於 \RangeMin{} 至 \RangeMax{}。
@@ -139,12 +139,12 @@ S11--S13 & 分別只用無記憶、交易紀錄、反思條件 \\
   \item 以客群的實際交易紀錄，用相同方式計算 PGR、PLR 與 DE。
   \item 依表~\ref{tab:guide-sentences} 選擇預測 DE 與客群相近的句子組合，優先使用兩批合併後仍顯著的句子；由於單一人設的預測誤差均方根約 \OOSrmse{}，宜以多個預測值相近的人設組成客群（表~\ref{tab:rq3-targets}）。
   \item 在未用於選擇設定的新價格路徑上執行，確認 PGR、PLR 與 DE 落在客群的範圍內。
-  \item 更換模型、記憶設定或市場情境後，重新執行第 3 步。
+  \item 更換模型、記憶條件或市場情境後，重新執行第 3 步。
 \end{enumerate}
 
 \input{generated/tables/rq3_targets}
 
 \subsection{使用限制}
-本指南只估計各句子的主效果，句子之間的交互作用未逐一估計，但兩批的差異與 C0、C1 的結果顯示交互作用確實存在；部分句子組合在現實中不常同時出現，例如很少交易的專業經理人。
+本指南只估計各句子的主效果，句子之間的交互作用未逐一估計，但兩批的差異與 C0、C1 的結果顯示交互作用確實存在；部分句子組合在現實中不常同時出現，例如很少交易的專業投資人。
 模型依設定的偏好行事，代表其遵循指示，而非具有與人類相同的心理機制。價格參數來自單一期間的台灣股市資料，
 主要結果來自單一模型家族，用於其他期間或模型前須重新驗證。
