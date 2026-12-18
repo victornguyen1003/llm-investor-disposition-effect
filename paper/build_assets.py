@@ -461,7 +461,7 @@ def tab_rq2() -> dict:
         "檢驗 & 均衡人設 DE [95\\% CI] & 與基準之一致性 & 方向一致",
         body,
         "相關為 Pearson 相關係數，等級相關為 Spearman 等級相關。方向一致為 19 個因子 $\\Delta$DE 與 A 批同號之個數（第二模型列為人設 DE 同號之個數）。"
-        "ICC 下界為 path-cluster bootstrap 95\\% 區間下界，門檻 0.75 為預先登記。市場情境各僅 5 條路徑。"
+        "ICC 下界為 path-cluster bootstrap 95\\% 區間下界，門檻 0.75 為事前設定。市場情境各僅 5 條路徑。"
         "第二模型僅含 10 個極端均衡人設與 12 個固定人設（Odean 算法下 1 個人設 DE 無定義），故不列合併 DE。"
         "資料來源：\\texttt{cells.csv}、\\texttt{replicate\\_icc.json}、\\texttt{regimes\\_vs\\_base.csv}、"
         "\\texttt{tests.json}。",
@@ -847,7 +847,7 @@ def tab_c0c1() -> None:
         "人設組 & PGR & PLR & DE [95\\% CI]",
         body,
         "上半為各組水準；下半為加入習慣句之配對差 $\\Delta$DE [95\\% CI]。C0 即均衡人設 A00（19 個因子皆為關閉句），C1 為 C0 加上與 N1 相同的習慣句；信念組為五種信念句分別加於 C0 或 C1。"
-        "原預先登記之操弄檢定為 C1 $-$ C0，10 條路徑下未通過，追加至 20 條路徑後合併記憶條件勉強通過、無記憶條件仍不顯著。"
+        "事前設定之操弄檢定為 C1 $-$ C0，10 條路徑下未通過，追加至 20 條路徑後合併記憶條件勉強通過、無記憶條件仍不顯著。"
         "資料來源：\\texttt{cells.csv}、\\texttt{manipulation\\_check.csv}、\\texttt{fixed\\_20\\_paths\\_manipulation\\_check.csv}。",
     ).replace("\\centering\\small", "\\centering\\footnotesize"))
 
@@ -879,6 +879,7 @@ def numbers_review() -> list[str]:
     tg = {round(float(r["target"]), 2): r for r in rows("rq3_targets")}
 
     n0n = pick(f20, group="N0", arm="none", method=METHOD)
+    n0a = pick(f20, group="N0", arm="all", method=METHOD)
     def reg_n0(g):
         return pick(rc, regime=g, group="N0", arm="none", method=METHOD)
     c1n = pick(mc20, persona="C1", arm="none", method=METHOD)
@@ -895,6 +896,7 @@ def numbers_review() -> list[str]:
     nu = float(cal["student_t"]["df"])
     pool_sig = [f for f in FACTOR_LABELS if float(fo[f]["pooled_p_holm"]) < 0.05]
     m = {
+        "NzeroAllTwenty": num(n0a["DE"]), "NzeroAllTwentyCI": ci(n0a["DE_lo"], n0a["DE_hi"]),
         "NzeroNoneTwenty": num(n0n["DE"]), "NzeroNoneTwentyCI": ci(n0n["DE_lo"], n0n["DE_hi"]),
         "NzeroBear": num(reg_n0("bear")["DE"]), "NzeroBearCI": ci(reg_n0("bear")["DE_lo"], reg_n0("bear")["DE_hi"]),
         "NzeroSide": num(reg_n0("sideways")["DE"]),
@@ -918,6 +920,8 @@ def numbers_review() -> list[str]:
         "RawLS": num(pick(fe, dataset=DATASET_A, factor="loss_sensitivity", arm="all", method=METHOD)["dDE_raw"]),
         "RawHorizon": num(pick(fe, dataset=DATASET_A, factor="horizon", arm="all", method=METHOD)["dDE_raw"]),
         "RawWealth": num(pick(fe, dataset=DATASET_A, factor="wealth_share", arm="all", method=METHOD)["dDE_raw"]),
+        "RawMAf": num(pick(fe, dataset=DATASET_A, factor="mental_accounting_f", arm="all", method=METHOD)["dDE_raw"]),
+        "RawGender": num(pick(fe, dataset=DATASET_A, factor="gender", arm="all", method=METHOD)["dDE_raw"]),
         "RawFL": num(pick(fe, dataset=DATASET_A, factor="financial_literacy", arm="all", method=METHOD)["dDE_raw"]),
         "RawPro": num(pick(fe, dataset=DATASET_A, factor="professional", arm="all", method=METHOD)["dDE_raw"]),
         "RawExp": num(pick(fe, dataset=DATASET_A, factor="experience", arm="all", method=METHOD)["dDE_raw"]),

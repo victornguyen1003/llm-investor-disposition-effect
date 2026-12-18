@@ -98,9 +98,9 @@
 $d_k$ 衡量因子 $k$ 使利得與損失部位賣出機率差距改變多少，即控制後的 $\Delta$DE。由於 $\mathbf{z}_{jt}$ 受代理人先前交易影響，屬處置後變數，$d_k$ 只作為輔助（移除控制的 S6、S8 見穩健性檢定）；Odean 算法只計有賣出的月份，亦依行為選取樣本，Barber 算法提供對照。
 由於基準情境只有 10 條路徑，本研究以路徑為群集計算標準誤，$p$ 值採 Webb 權重的 wild cluster bootstrap（9,999 次），
 並在 19 個因子內進行 Holm 校正；DE 與 $\Delta$DE 的信賴區間以 path-cluster bootstrap（以路徑為單位重抽 2,000 次）計算。
-試行階段的檢定力分析顯示，10 條路徑下單一因子未經多重比較校正的 minimum detectable effect（MDE）約為 \MDEten{}（檢定力 80\%），故主實驗維持 10 條路徑；經 Holm 校正後則介於 \MDEholmMin{} 與 \MDEholmMax{}（附錄表~\ref{tab:factor-effects}），故未達顯著者應解讀為檢定力不足，而非沒有效果。
+試行階段以試行資料的殘差模擬檢定力，10 條路徑下單一因子未經多重比較校正的 minimum detectable effect（MDE）約為 \MDEten{}（檢定力 80\%），故主實驗維持 10 條路徑；主實驗依各因子實際的標準誤計算，經 Holm 校正後的 MDE 因因子而異，介於 \MDEholmMin{} 與 \MDEholmMax{}（附錄表~\ref{tab:factor-effects}），故未達顯著者應解讀為檢定力不足，而非沒有效果。
 信賴區間落在 $\pm0.03$ 內的效果視為等同於零。迴歸設定、13 種穩健性設定、ICC 門檻 0.75 與追加路徑的規則，
-都在主實驗結果產生前預先登記於實驗計畫。
+都在主實驗結果產生前寫入實驗計畫（見資料包 \texttt{docs/final-run-plan.md}），以下稱事前設定。
 
 \subsection{資料說明}
 \subsubsection{TEJ 價格校準}

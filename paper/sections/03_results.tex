@@ -6,7 +6,7 @@
 以下除特別說明外，皆為 Odean 算法、A 批、三種記憶條件合併的結果；Barber 算法的結果列於附錄 A，主要結論不變，例外於文中說明。
 
 \subsubsection{RQ1 重現性}
-表~\ref{tab:rq1-cells} 為各人設組的 PGR、PLR 與 DE（各記憶條件分列見附錄表~\ref{tab:rq1-cells-arms}）。只有角色句的 N0 在記憶條件合併後 DE 為 \DEnoPersona{}（\DEnoPersonaCI{}），與 \textcite{yee2026} 一致；但無記憶條件下，N0 在 20 條路徑上的 DE 為 \NzeroNoneTwenty{}（\NzeroNoneTwentyCI{}），空頭與盤整情境為 \NzeroBear{} 與 \NzeroSide{}，即未設定人設的模型傾向停損，合併後接近零是因為交易紀錄條件將其拉高。
+表~\ref{tab:rq1-cells} 為各人設組的 PGR、PLR 與 DE（各記憶條件分列見附錄表~\ref{tab:rq1-cells-arms}）。只有角色句的 N0 在記憶條件合併後 DE 接近零（表~\ref{tab:rq1-cells} 之 10 條路徑為 \DEnoPersona{}，20 條路徑為 \NzeroAllTwenty{}，\NzeroAllTwentyCI{}），與 \textcite{yee2026} 以理性投資人設定得到的結果相近；但在 20 條路徑的無記憶條件下，N0 的 DE 為 \NzeroNoneTwenty{}（\NzeroNoneTwentyCI{}），空頭與盤整情境為 \NzeroBear{} 與 \NzeroSide{}，即未設定人設的模型傾向停損，合併後接近零是因為交易紀錄條件將其拉高。
 加上一句習慣句的 N1 則呈現強烈的處分效應，在 20 條路徑上相對 N0 提高 \ManipEffect{}（\ManipEffectCI{}），
 顯示本研究的衡量方法在模型被明確指示時能偵測到處分效應。64 個均衡人設合併後 DE 為 \DEbalanced{}（\DEbalancedCI{}），
 \SharePos{} 個人設的 DE 為正；PGR/PLR 為 \RatioBalanced{}，與 \textcite{barber2007} 台灣個人投資人的 \RatioBarber{} 同方向；此合併值取決於每個句子各開一半的設計，只作方向比較。
@@ -19,7 +19,7 @@
 損失敏感度使處分效應降低 \RawLS{}（控制後 \EffLS{}）：這類人設賣出利得部位的比例減少 \EffLSdPGR{}，賣出損失部位的比例增加 \EffLSdPLR{}，
 與損失趨避本身未必產生處分效應的理論結果 \parencite{barberis2009} 並不衝突。人口與財務特徵中，投資期限長（\RawHorizon{}）
 與帳戶占財富比重小（\RawWealth{}）的原始效果主要來自較少賣出損失部位（$\Delta$PLR 分別為 \EffHorizondPLR{} 與 \EffWealthdPLR{}），
-而非較多賣出利得部位；女性設定使處分效應降低 \EffGender{}。各因子之 $\Delta$PGR、$\Delta$PLR 與控制後效果見附錄表~\ref{tab:factor-effects} 與表~\ref{tab:reg-factor}。
+而非較多賣出利得部位；女性設定使處分效應降低 \RawGender{}（控制後 \EffGender{}）。各因子之 $\Delta$PGR、$\Delta$PLR 與控制後效果見附錄表~\ref{tab:factor-effects} 與表~\ref{tab:reg-factor}。
 
 \begin{figure}[htbp]
 \centering
@@ -31,8 +31,8 @@
 
 無記憶條件下，安慰劑因子的控制後效果在 A 批為 \RegionA{}、在 B 批為 \RegionB{}，兩批都顯著但方向相反；其餘在兩批都顯著的 \BothSameSig{} 個因子方向一致。兩批反號正是三因子交互作用混淆的特徵：合併兩批 128 個人設後，安慰劑的效果為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內，兩批方向不一致的另三個因子合併後也都接近零（附錄表~\ref{tab:foldover}）。即無關句子本身沒有效果，但會與其他句子交互作用 \parencite{sclar2024}，因此本研究以兩批合併的估計判斷句子效果。
 偏好的寫法也有決定性影響：四種偏好的僅感受句與原句之效果差異絕對值介於 \WordDiffMin{} 與 \WordDiffMax{}，信賴區間皆不含零，
-僅感受句在 A 批中只有心理帳戶仍顯著（\EffMAf{}）（附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。決策理由的關鍵字亦同：開啟實現效用原句時，提到鎖住獲利的理由比例由 \KwRUoff{} 升至 \KwRUon{}，僅感受句則幾乎不變（\KwRUfoff{} 對 \KwRUfon{}）。
-投資信念的效果可能大於偏好句：在 N0 上相信動能大幅降低處分效應、相信反轉大幅提高，兩者在各種估計下都穩健，效率市場與隨機漫步則依估計方法改變量級甚至方向（附錄表~\ref{tab:guide-beliefs}）。習慣句的效果也依背景而定：加在 N0 上（無記憶）提高 \ManipNone{}，加在原計畫基準 A00（C0）上只提高 \CueCzeroNone{}（\CueCzeroNoneCI{}），原預先登記的這項檢定在 10 條路徑下未通過（附錄表~\ref{tab:c0c1}）。
+僅感受句在 A 批中只有心理帳戶仍顯著（原始效果 \RawMAf{}，控制後 \EffMAf{}；附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。決策理由的關鍵字亦同：開啟實現效用原句時，提到鎖住獲利的理由比例由 \KwRUoff{} 升至 \KwRUon{}，僅感受句則幾乎不變（\KwRUfoff{} 對 \KwRUfon{}）。
+投資信念的效果可能大於偏好句：在 N0 上相信動能大幅降低處分效應、相信反轉大幅提高，兩者在各種估計下都穩健，效率市場與隨機漫步則依估計方法改變量級甚至方向（附錄表~\ref{tab:guide-beliefs}）。習慣句的效果也依背景而定：加在 N0 上（無記憶）提高 \ManipNone{}，加在原計畫基準 A00（C0）上，無記憶條件只提高 \CueCzeroNone{}（\CueCzeroNoneCI{}）；事前設定的這項檢定（記憶條件合併）在 10 條路徑下為 \CueCzeroTen{}（\CueCzeroTenCI{}），未通過，追加至 20 條路徑後為 \CueCzeroAll{}（\CueCzeroAllCI{}），僅勉強通過（附錄表~\ref{tab:c0c1}）。
 在 13 種穩健性設定中，損失敏感度、心理帳戶與實現效用在全部設定下同號且顯著，共 \RobTwelve{} 個因子在至少 12 種設定下成立，
 另有 \RobZero{} 個因子在任何設定下都不顯著（附錄表~\ref{tab:robustness}）。
 兩種算法的主要差異在交易頻率與投資期限：Barber 算法下交易頻率的效果為 \TradingBarber{}，明顯大於 Odean 算法，
@@ -40,7 +40,7 @@
 
 \subsubsection{RQ2 穩定性}
 表~\ref{tab:rq2} 彙整各項穩定性檢驗。以相同提示詞重複執行時，\ICCpersonas{} 個人設的 DE 之 ICC(2,1) 為 \ICCrep{}，
-path-cluster bootstrap 區間下界 \ICCrepLo{} 仍高於預先登記的 0.75 門檻，19 個因子中 \RepSignAgree{} 方向不變，
+path-cluster bootstrap 區間下界 \ICCrepLo{} 仍高於事前設定的 0.75 門檻，19 個因子中 \RepSignAgree{} 方向不變，
 表示模型抽樣的隨機性遠小於人設之間的差異（圖~\ref{fig:scatter}a）；以 F 分配計算的 95\% 信賴區間 \parencite{mcgraw1996} 為 \ICCfCI{}。
 換成 64 個新組合的 B 批後，合併 DE 幾乎不變，19 個因子效果與 A 批的 Pearson 相關係數為 \ABpearson{}、Lin's CCC 為 \ABccc{}，
 方向不一致的 \ABDisagreeN{} 個因子為\ABDisagree{}，其中只有安慰劑在 A 批顯著。四種市場情境下，均衡人設的 DE 介於 \RegimeMin{} 與 \RegimeMax{}，
@@ -77,7 +77,7 @@ path-cluster bootstrap 區間下界 \ICCrepLo{} 仍高於預先登記的 0.75 �
 
 \subsection{實務應用}
 本研究的定位是可校準、可壓力測試的 AI 投資人模擬方法，而非預測客戶行為的工具，可應用於兩個場景。
-第一是投資型 AI 的上線前偏誤檢測。永豐銀行的新興科技治理機制已由跨部門逐案審查、執行超過 50 項檢測 \parencite{udn2026sinopac}，
+第一是投資型 AI 的上線前偏誤檢測。永豐銀行的新興科技治理機制已由跨部門逐案審查、執行超過 50 項檢測要件 \parencite{udn2026sinopac}，
 本研究的基準偏誤、重複執行、市場情境與模型更換檢驗可作為其中一項，且不需客戶資料。
 第二是合成客戶沙盒：銀行以證券端交易紀錄計算各客群的 PGR 與 PLR，依 RQ3 選擇提示詞設定並在新路徑上驗證，
 再於模擬客群上篩選推播或介面設計，只對篩選後的版本進行真實測試，以降低真實實驗的成本與過度打擾客戶的風險。
