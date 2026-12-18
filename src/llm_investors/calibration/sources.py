@@ -98,7 +98,9 @@ def _num(s: str) -> float | None:
 
 
 def load_tdcc_age(path: str | Path) -> dict:
-    """{title, brackets: [{label, lo, hi, male, female, total}], institutions}. Bracket ages are
+    """TWSE "Investors with Trading Accounts by Age" table (the name says TDCC for history).
+
+    {title, brackets: [{label, lo, hi, male, female, total}], institutions}. Bracket ages are
     inclusive: "20--30 Years" -> lo 20, hi 30; "61Years & Over" -> hi None."""
     p = resolve(path)
     rows = list(csv.reader(p.read_text(encoding="utf-8-sig").splitlines()))

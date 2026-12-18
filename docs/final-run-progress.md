@@ -131,7 +131,7 @@ methods notes:
    going lower makes the unit-variance scaling unstable (infinite kurtosis at df ≤ 4). The
    simulated tails are therefore slightly lighter than the data's: the conservative direction.
 3. `ROI_D%` is treated as the dividend-adjusted total return as the plan states (not verifiable
-   here against the TEJ field definition); the TDCC URL is left blank (documentation only).
+   here against the TEJ field definition); the age-table URL was added on 2026-12-18 (documentation only; see open question 1).
 
 ## G1 budget (set by Victor, 2026-12-12)
 
@@ -220,8 +220,9 @@ high_vol, then the bare stages (`scripts/run_chain.sh`).
 
 ## Open questions
 
-1. **TDCC source URL** is not set (`calibration.tdcc_source_url` is null in config, so
-   `attributes.json` has no URL). Please supply the page URL.
+1. **Age-table source** (resolved 2026-12-18): the table is TWSE's "Investors with Trading
+   Accounts by Age" (投資人開戶數年齡分布統計表), not TDCC as the plan says. Victor confirmed it;
+   `calibration.tdcc_source_url` is now https://www.twse.com.tw/en/statistics/statisticsList?type=02&subType=264 (key name kept).
 2. **Cached-input price** for Luna is kept at a conservative $0.05 per million tokens; the real
    Flex rate is $0.005, so recorded Luna spend is slightly above the true cost. Sol's price
    (standard tier) was confirmed by Victor on 2026-12-13.

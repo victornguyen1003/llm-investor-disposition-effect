@@ -2,7 +2,7 @@
 
     calibrate
 
-Reads the licensed TEJ export (git-ignored) and the TDCC age table once. The price generator
+Reads the licensed TEJ export (git-ignored) and the TWSE age table once. The price generator
 and the persona builder read only the JSON files written here, which are committed.
 """
 from __future__ import annotations

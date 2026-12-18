@@ -1,4 +1,5 @@
-"""Age levels from the TDCC table "Investors with Trading Accounts by Age" (plan §5.6).
+"""Age levels from the TWSE table "Investors with Trading Accounts by Age" (plan §5.6; the plan
+calls it TDCC, and the tdcc_* names in code and config are kept from then).
 
 younger_age = interpolated median age over the 20-30 and 31-40 brackets (0-19 excluded: those
 accounts are held for minors); older_age = interpolated median over 41-50, 51-60 and 61+.
@@ -34,7 +35,7 @@ def calibrate_attributes(cal_cfg: dict) -> dict:
     young = [b for b in br if str(b["lo"]) in YOUNGER]
     old = [b for b in br if str(b["lo"]) in OLDER]
     if len(young) != 2 or len(old) != 3:
-        raise ValueError(f"unexpected TDCC brackets: {[b['label'] for b in br]}")
+        raise ValueError(f"unexpected age-table brackets: {[b['label'] for b in br]}")
     y, o = bracket_median(young), bracket_median(old)
     return {
         "younger_age": int(round(y)), "older_age": int(round(o)),

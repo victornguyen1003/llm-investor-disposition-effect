@@ -151,7 +151,7 @@ def ages(path: str = "results/calibration/attributes.json") -> dict:
     p = ROOT / path
     if not p.exists():
         raise FileNotFoundError(f"{p} not found: run `calibrate` first (the age levels come "
-                                "from the TDCC table, never typed in)")
+                                "from the TWSE age table, never typed in)")
     a = json.loads(p.read_text())
     return {"younger_age": int(a["younger_age"]), "older_age": int(a["older_age"])}
 

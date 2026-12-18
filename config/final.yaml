@@ -232,7 +232,9 @@ stage_order: [pilot, A, A_paths10_19, rep1, B, goals, bull, bear, sideways, high
 calibration:
   tej_path: data/raw/allcompany_20y.csv
   tdcc_age_path: data/investor_statistics.csv
-  tdcc_source_url: null       # TODO (open question): URL of the TDCC "Investors with Trading Accounts by Age" page
+  # The age table is TWSE's "Investors with Trading Accounts by Age" (投資人開戶數年齡分布統計表),
+  # not a TDCC table; the tdcc_* key names are kept so code and configs stay compatible.
+  tdcc_source_url: "https://www.twse.com.tw/en/statistics/statisticsList?type=02&subType=264"
   tdcc_edition: "2026/11"
   seed: 20261212              # simulation draws inside the calibration (df fit, checks)
 
