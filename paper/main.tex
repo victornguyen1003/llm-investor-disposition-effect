@@ -24,6 +24,10 @@
 \clearpage
 \appendix
 \counterwithin{table}{section}\counterwithin{figure}{section}
+% Appendix floats: let tables share pages with text instead of each taking a float page.
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
 \input{sections/appendix}
 
 \end{document}
