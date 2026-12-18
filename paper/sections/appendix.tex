@@ -34,7 +34,7 @@ PGR 或 PLR 分母為零的人設路徑組合，其 DE 視為缺漏；均衡人�
 \input{generated/tables/reg_belief}
 
 \subsection{A、B 兩批合併估計}
-A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將衍生欄位全部反號，兩批合併後在兩批間反號的部分相互抵銷，剩下 10 至 19 個。表~\ref{tab:foldover} 比較兩批分別與合併後的原始效果。A、B 方向不一致的 4 個因子合併後都接近零，安慰劑為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內；但安慰劑的 $(A-B)/2$ 為 \PlaceboHalf{} 且顯著，表示安慰劑句會與其他句子交互作用。合併後共 \PooledSigN{} 個因子達到 Holm 顯著。B 批只執行無記憶條件，故本表不含記憶條件。
+A 批的每個主效果與 28 至 30 個三因子交互作用混淆；B 批將衍生欄位全部反號，兩批合併後在兩批間反號的部分相互抵銷，剩下 10 至 19 個。表~\ref{tab:foldover} 比較兩批分別與合併後的原始效果。A、B 方向不一致的 4 個因子合併後都接近零，安慰劑為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內；但安慰劑的 $(A-B)/2$ 為 \PlaceboHalf{} 且顯著，表示與安慰劑欄位混淆的三因子交互作用不為零；這些交互作用不含安慰劑本身，而是其他句子之間的交互作用。合併後共 \PooledSigN{} 個因子達到 Holm 顯著。B 批只執行無記憶條件，故本表不含記憶條件。
 
 \input{generated/tables/foldover}
 
