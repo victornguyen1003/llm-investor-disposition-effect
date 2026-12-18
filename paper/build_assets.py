@@ -916,6 +916,8 @@ def numbers_review() -> list[str]:
         "RawRU": num(pick(fe, dataset=DATASET_A, factor="realization_utility", arm="all", method=METHOD)["dDE_raw"]),
         "RawRA": num(pick(fe, dataset=DATASET_A, factor="regret_aversion", arm="all", method=METHOD)["dDE_raw"]),
         "RawLS": num(pick(fe, dataset=DATASET_A, factor="loss_sensitivity", arm="all", method=METHOD)["dDE_raw"]),
+        "RawHorizon": num(pick(fe, dataset=DATASET_A, factor="horizon", arm="all", method=METHOD)["dDE_raw"]),
+        "RawWealth": num(pick(fe, dataset=DATASET_A, factor="wealth_share", arm="all", method=METHOD)["dDE_raw"]),
         "RawFL": num(pick(fe, dataset=DATASET_A, factor="financial_literacy", arm="all", method=METHOD)["dDE_raw"]),
         "RawPro": num(pick(fe, dataset=DATASET_A, factor="professional", arm="all", method=METHOD)["dDE_raw"]),
         "RawExp": num(pick(fe, dataset=DATASET_A, factor="experience", arm="all", method=METHOD)["dDE_raw"]),

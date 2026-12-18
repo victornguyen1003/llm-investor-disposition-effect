@@ -16,9 +16,9 @@
 圖~\ref{fig:forest} 為無記憶條件下 19 個因子的原始效果。三種記憶條件合併時，心理帳戶（原始效果 \RawMA{}，控制後 \EffMA{}）、實現效用（\RawRU{}，\EffRU{}）
 與後悔趨避（\RawRA{}，\EffRA{}）的原句提高處分效應，方向與文獻的解釋一致；金融素養（\RawFL{}，\EffFL{}）與專業投資人（\RawPro{}，\EffPro{}）降低處分效應，
 與成熟投資人處分效應較弱的實證結果 \parencite{dhar2006,feng2005} 方向相同。投資經驗在 A 批的原始效果為 \RawExp{}（\RawExpCI{}），但控制後與 A、B 兩批合併（\PooledExp{}）皆接近零，故不視為穩定效果。
-損失敏感度使處分效應降低 \EffLS{}：這類人設賣出利得部位的比例減少 \EffLSdPGR{}，賣出損失部位的比例增加 \EffLSdPLR{}，
-與損失趨避本身未必產生處分效應的理論結果 \parencite{barberis2009} 並不衝突。人口與財務特徵中，投資期限長（\EffHorizon{}）
-與帳戶占財富比重小（\EffWealth{}）的效果主要來自較少賣出損失部位（$\Delta$PLR 分別為 \EffHorizondPLR{} 與 \EffWealthdPLR{}），
+損失敏感度使處分效應降低 \RawLS{}（控制後 \EffLS{}）：這類人設賣出利得部位的比例減少 \EffLSdPGR{}，賣出損失部位的比例增加 \EffLSdPLR{}，
+與損失趨避本身未必產生處分效應的理論結果 \parencite{barberis2009} 並不衝突。人口與財務特徵中，投資期限長（\RawHorizon{}）
+與帳戶占財富比重小（\RawWealth{}）的原始效果主要來自較少賣出損失部位（$\Delta$PLR 分別為 \EffHorizondPLR{} 與 \EffWealthdPLR{}），
 而非較多賣出利得部位；女性設定使處分效應降低 \EffGender{}。各因子之 $\Delta$PGR、$\Delta$PLR 與控制後效果見附錄表~\ref{tab:factor-effects} 與表~\ref{tab:reg-factor}。
 
 \begin{figure}[htbp]
@@ -31,7 +31,7 @@
 
 無記憶條件下，安慰劑因子的控制後效果在 A 批為 \RegionA{}、在 B 批為 \RegionB{}，兩批都顯著但方向相反；其餘在兩批都顯著的 \BothSameSig{} 個因子方向一致。兩批反號正是三因子交互作用混淆的特徵：合併兩批 128 個人設後，安慰劑的效果為 \PlaceboPooled{}（\PlaceboPooledCI{}），落在等同於零區間內，兩批方向不一致的另三個因子合併後也都接近零（附錄表~\ref{tab:foldover}）。即無關句子本身沒有效果，但會與其他句子交互作用 \parencite{sclar2024}，因此本研究以兩批合併的估計判斷句子效果。
 偏好的寫法也有決定性影響：四種偏好的僅感受句與原句之效果差異絕對值介於 \WordDiffMin{} 與 \WordDiffMax{}，信賴區間皆不含零，
-僅感受句中只有心理帳戶仍顯著（\EffMAf{}）（附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。決策理由的關鍵字亦同：開啟實現效用原句時，提到鎖住獲利的理由比例由 \KwRUoff{} 升至 \KwRUon{}，僅感受句則幾乎不變（\KwRUfoff{} 對 \KwRUfon{}）。
+僅感受句在 A 批中只有心理帳戶仍顯著（\EffMAf{}）（附錄表~\ref{tab:guide-wording}）。換言之，模型主要依照句子中對買賣與損益的描述行事。決策理由的關鍵字亦同：開啟實現效用原句時，提到鎖住獲利的理由比例由 \KwRUoff{} 升至 \KwRUon{}，僅感受句則幾乎不變（\KwRUfoff{} 對 \KwRUfon{}）。
 投資信念的效果可能大於偏好句：在 N0 上相信動能大幅降低處分效應、相信反轉大幅提高，兩者在各種估計下都穩健，效率市場與隨機漫步則依估計方法改變量級甚至方向（附錄表~\ref{tab:guide-beliefs}）。習慣句的效果也依背景而定：加在 N0 上（無記憶）提高 \ManipNone{}，加在原計畫基準 A00（C0）上只提高 \CueCzeroNone{}（\CueCzeroNoneCI{}），原預先登記的這項檢定在 10 條路徑下未通過（附錄表~\ref{tab:c0c1}）。
 在 13 種穩健性設定中，損失敏感度、心理帳戶與實現效用在全部設定下同號且顯著，共 \RobTwelve{} 個因子在至少 12 種設定下成立，
 另有 \RobZero{} 個因子在任何設定下都不顯著（附錄表~\ref{tab:robustness}）。
