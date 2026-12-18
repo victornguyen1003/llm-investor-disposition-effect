@@ -55,9 +55,7 @@ the raw file and without an API key.
    replies are not deterministic, so new calls give new draws; the cache holds the draws behind
    the report.
 
-Market paths are seeded (`market.market_seed` in `config/final.yaml`; path *k* uses seed
-
-+ *k*), so prices, personas and prompts are identical on every run.
+Market paths are seeded (`market.market_seed` in `config/final.yaml`; path *k* uses seed + *k*), so prices, personas and prompts are identical on every run.
 
 ## Install
 
@@ -83,7 +81,7 @@ echo 'OPENAI_API_KEY=sk-...' > .env && chmod 600 .env
 | `data/raw/allcompany_20y.csv`                   | TEJ daily export, 2005-01 to 2026-11 (licensed, about 0.9 GB) | no     |
 | `data/investor_statistics.csv`                  | TWSE "Investors with Trading Accounts by Age", 2026/11        | yes    |
 | `data/benchmarks/barber_2007_table3_panelB.csv` | Barber et al. (2007) Table 3 Panel B                          | yes    |
-| `data/design/personas_final.csv`                | the 135 personas, written by code                             | yes    |
+| `data/design/personas_final.csv`                | the 152 personas (64 + 64 balanced, 24 fixed), written by code | yes    |
 
 `calibrate` reads the raw files once and writes `results/calibration/` (committed); the price
 generator and the persona builder read only those JSON files.
