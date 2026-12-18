@@ -378,6 +378,7 @@ def tab_runs(st: dict) -> dict:
              "reflect_persona": "人設反思"}
     body = []
     tot = 0
+    fix_note = ""
     for k in STAGE_ORDER:
         s = st[k]
         tot += s["runs"]
@@ -389,19 +390,20 @@ def tab_runs(st: dict) -> dict:
         if k == "regimes":
             paths = f"每種 {len(s['paths_bal']) // 4} 條"
         elif s["paths_fix"] and s["paths_bal"] and s["paths_fix"] != s["paths_bal"]:
-            paths = f"{_span(s['paths_bal'])}（固定 {_span(s['paths_fix'])}）"
+            paths = f"{_span(s['paths_bal'])}$^{{\\dagger}}$"
+            fix_note = f"$^{{\\dagger}}$固定與次要人設為 {_span(s['paths_fix'])}。"
         else:
             paths = _span(s["paths_bal"] | s["paths_fix"])
         body.append(f"{name} & {use} & {per} & {arms} & {paths} & {s['runs']:,}")
     body.append(f"合計 & & & & & {tot:,}")
     write(OUT / "tables" / "runs.tex", table(
-        "實驗階段與模擬次數", "tab:runs", "llllll",
+        "實驗階段與模擬次數", "tab:runs", "lllllr",
         "階段 & 用途 & 人設數 & 記憶條件 & 價格路徑 & 模擬次數",
         body,
         "人設數依序為均衡、固定與次要人設。固定人設為 N0、N1 及其信念組（NL1--NL5、NC1--NC5）；"
         "次要人設為以 A00 為底之 C0、C1 及其信念組，僅列於附錄。第二模型之 10 個均衡人設為 A 批主效果模型預測 DE "
-        "最高與最低各 5 個。試行階段之呼叫於 A 批重播，不另計入。資料來源：\\texttt{results/final\\_*/runs.csv}。",
-    ).replace("\\centering\\small", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}"))
+        "最高與最低各 5 個。" + fix_note + "試行階段之呼叫於 A 批重播，不另計入。資料來源：\\texttt{results/final\\_*/runs.csv}。",
+    ).replace("\\centering\\small", "\\centering\\footnotesize"))
     return {"tot": tot}
 
 

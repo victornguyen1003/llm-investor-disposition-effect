@@ -57,6 +57,12 @@ the raw file and without an API key.
 
 Market paths are seeded (`market.market_seed` in `config/final.yaml`; path *k* uses seed + *k*), so prices, personas and prompts are identical on every run.
 
+The report's tables and numbers (`paper/generated/`) are reproduced exactly. The wild cluster
+bootstrap p-values in `results/` are seeded but can differ in the third decimal across machines
+(floating-point differences decide a few bootstrap draws); no reported number, significance or
+classification changes. On macOS, extract the zip with Finder or `ditto -x -k main.zip .`: the
+command-line `unzip` garbles the Chinese file names under `paper/submission/`.
+
 ## Install
 
 ```bash
