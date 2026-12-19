@@ -1,6 +1,6 @@
 # Final run: results
 
-Generated 2026-12-14T06:03:48+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
+Generated 2026-12-19T02:01:44+00:00 by `handoff-docs` from the stage records (`logs/<dataset>/stage.json`, or `published/logs/`) and the dataset files.
 
 ## Datasets
 
@@ -133,10 +133,11 @@ Columns starting `attr_` are the persona's 19 factor levels (0/1; plan §5.5). C
 
 ## Rebuild everything at $0
 
-The reply cache (`cache/final/`) is committed. With it, every stage replays without API calls:
+The reply cache (`cache/final/`) is committed. With it, every stage replays without API calls. Replay first needs `results/calibration/`, which `calibrate` builds from the licensed TEJ and TWSE files (not in git; see the repository README):
 
 ```bash
 pip install -e .
+calibrate                             # licensed inputs
 run-final --stage A --replay          # each stage in config/final.yaml, same way
 analyze-final                         # results/final/ and each dataset's analysis/
 handoff-docs                          # this README and the prompt design guide
