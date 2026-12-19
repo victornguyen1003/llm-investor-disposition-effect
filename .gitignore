@@ -26,3 +26,7 @@ results/*_dryrun/
 /data/raw/**
 !/data/raw/**/
 !/data/raw/**/README.md
+
+# Licensed TWSE table and everything derived from TEJ/TWSE data: never commit.
+/data/investor_statistics.csv
+/results/calibration/
