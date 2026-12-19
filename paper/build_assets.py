@@ -426,7 +426,7 @@ def tab_calibration() -> dict:
         f"$\\sigma_i$ 為個股月對數報酬標準差，模擬時每檔股票自該情境之分配抽取；誤差項為自由度 "
         f"{cal['student_t']['df']} 之標準化 Student-$t$。情境依 {cal['regimes']['n_windows']} 個滾動 15 個月視窗之"
         "累積報酬與波動度分類；視窗彼此重疊，段數為不重疊之歷史期間數。利得部位比例為 1,000 條買進持有模擬路徑中"
-        "處於利得之部位月份比例。資料來源：\\texttt{results/calibration/prices.json}。",
+        "處於利得之部位月份比例。資料來源：TEJ 日資料經 \\texttt{calibrate} 校準；原始與校準資料受授權限制，不隨附。",
     ))
     return cal
 
