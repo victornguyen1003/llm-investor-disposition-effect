@@ -46,3 +46,7 @@ Thumbs.db
 
 # Papers, private notes and exports stay local (copyrighted PDFs, licensed data, working drafts).
 /assets/
+
+# Licensed TWSE table and everything derived from TEJ/TWSE data: never commit.
+/data/investor_statistics.csv
+/results/calibration/
