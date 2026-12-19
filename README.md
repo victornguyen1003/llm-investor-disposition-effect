@@ -21,17 +21,17 @@ downloaded without an account:
 | All code (simulation, agents, measurement, analysis, app)           | `src/llm_investors/`                                  |
 | Experiment design: model, prompts, stages, seeds, budget            | `config/final.yaml`, `docs/final-run-plan.md`       |
 | Every LLM reply received (one JSON per request)                     | `cache/final/`                                        |
-| Market calibration derived from the raw data                        | `results/calibration/`                                |
 | Persona table and other non-licensed inputs                         | `data/`                                               |
 | Run-level datasets of every stage (decisions, positions, reasoning) | `results/final_<dataset>/`                            |
 | All tables and figures in the report                                | `results/final/` (index: `results/final/README.md`) |
 | Tests (no API calls)                                                | `tests/`                                              |
 | AI use log (basis of the AI use statement)                          | `AI_USE_LOG.md`                                       |
 
-**What it does not contain.** The TEJ daily price file (`data/raw/allcompany_20y.csv`) is
-licensed and cannot be redistributed. Only the calibration derived from it is included
-(`results/calibration/`), and every later step reads only that. Everything below runs without
-the raw file and without an API key.
+**What it does not contain.** Licensed data is not published, neither raw nor processed: the
+TEJ daily stock file, the TWSE investor age table, and the calibration derived from them
+(`results/calibration/`). [Data inputs](#data-inputs) lists their sources and the fields used.
+With your own copies in place, `calibrate` rebuilds `results/calibration/`; the replay, the
+tests, the report assets and the app read only that folder.
 
 **How to reproduce** (after [Install](#install)). Each level is free:
 
@@ -39,9 +39,9 @@ the raw file and without an API key.
    ```bash
    analyze-final
    review-extras            # fold-over (A+B) estimates, ICC F-based CI, RQ3 targeting example
-   cd paper && make assets  # report tables and number macros
+   cd paper && make assets  # report tables and number macros (needs results/calibration/)
    ```
-2. **Datasets and logs** from the cached LLM replies, then the tables and figures. `--replay`
+2. **Datasets and logs** from the cached LLM replies (needs `results/calibration/`), then the tables and figures. `--replay`
    reads only `cache/final/`, never creates an API client, and stops (exit code 4) instead of
    paying if a reply is missing:
    ```bash
@@ -68,6 +68,7 @@ command-line `unzip` garbles the Chinese file names under `paper/submission/`.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
+calibrate                    # needs the licensed files, see Data inputs
 pytest                       # no API calls
 ```
 
@@ -85,12 +86,36 @@ echo 'OPENAI_API_KEY=sk-...' > .env && chmod 600 .env
 | File                                              | What                                                          | In git |
 | ------------------------------------------------- | ------------------------------------------------------------- | ------ |
 | `data/raw/allcompany_20y.csv`                   | TEJ daily export, 2005-01 to 2026-11 (licensed, about 0.9 GB) | no     |
-| `data/investor_statistics.csv`                  | TWSE "Investors with Trading Accounts by Age", 2026/11        | yes    |
+| `data/investor_statistics.csv`                  | TWSE "Investors with Trading Accounts by Age", 2026/11 (licensed) | no     |
 | `data/benchmarks/barber_2007_table3_panelB.csv` | Barber et al. (2007) Table 3 Panel B                          | yes    |
 | `data/design/personas_final.csv`                | the 152 personas (64 + 64 balanced, 24 fixed), written by code | yes    |
 
-`calibrate` reads the raw files once and writes `results/calibration/` (committed); the price
-generator and the persona builder read only those JSON files.
+`calibrate` reads the two licensed files once and writes `results/calibration/` (not in git);
+the price generator and the persona builder read only that folder.
+
+**TEJ daily stock data** (`data/raw/allcompany_20y.csv`, path `calibration.tej_path`).
+Source: Taiwan Economic Journal (TEJ) database, daily stock prices. Universe: every common stock
+on TWSE and TPEx (OTC), listed and delisted, 2005-01 to 2026-11, plus the TAIEX index row
+(`CO_ID` = `Y9999-TSE Taiex`). Export as CSV, UTF-8, English headers:
+
+| Field               | Content                                       | Used for                                 |
+| ------------------- | --------------------------------------------- | ---------------------------------------- |
+| `CO_ID`             | company code and short name                   | stock identifier; TAIEX row              |
+| `Date`              | trading date, `YYYYMMDD`                      | monthly aggregation                      |
+| `Unadj Close Price` | unadjusted close                              | month-end closes (gain/loss check)       |
+| `ROI_D%`            | daily simple return in percent                | monthly returns, volatility, regimes     |
+| `Market`            | current market (TSE, OTC, PUB, UNPUB, ...)    | descriptive only (no filter)             |
+| `TSE Industry`      | TSE industry classification                   | drops `N.A.` (ETFs, funds) and `W91 TDR` |
+
+`Name`, `YYYY/MM` and `TSE ID` may be present in the export; they are not read.
+
+**TWSE investor age table** (`data/investor_statistics.csv`, path `calibration.tdcc_age_path`).
+Source: Taiwan Stock Exchange monthly statistics "Investors with Trading Accounts by Age"
+(投資人開戶數年齡分布統計表), edition 2026/11,
+<https://www.twse.com.tw/en/statistics/statisticsList?type=02&subType=264>, saved as the CSV
+the page offers. Fields: accumulated number of investors with trading accounts, by sex (Male,
+Female, Total) and age bracket (0-19, 20-30, 31-40, 41-50, 51-60, 61 and over, Others
+(Institutions), Total). `calibrate` uses the Total row to derive the two persona ages.
 
 ## Commands, in order
 
@@ -171,8 +196,8 @@ this research; reuse of them is also subject to OpenAI's usage policies.
 | Data | Source and terms |
 | ---- | ---------------- |
 | TEJ daily stock data (`data/raw/`, not in git) | Taiwan Economic Journal (TEJ) database, used under National Taiwan University's academic subscription. TEJ subscriptions limit use to members of the subscribing institution for teaching and research and do not allow redistribution, so it is not included. Obtain it from TEJ under your own licence. |
-| TEJ-derived calibration (`results/calibration/`) | Aggregate statistics computed from the TEJ data: the anonymous, sorted list of per-stock monthly volatilities, an equal-weighted monthly market return series, rolling-window regime statistics, and summary moments. No stock identifiers, prices or daily records are included. They are published only so the results can be reproduced, and they remain subject to TEJ's terms; do not use them as a substitute for the TEJ database. |
-| Investor age table (`data/investor_statistics.csv`) | Taiwan Stock Exchange (TWSE) monthly statistics "Investors with Trading Accounts by Age" (投資人開戶數年齡分布統計表), 2026/11, <https://www.twse.com.tw/en/statistics/statisticsList?type=02&subType=264>. Reproduced unchanged with attribution for reproducibility; reuse is subject to the [TWSE terms of use](https://www.twse.com.tw/zh/terms/use.html). |
+| TEJ-derived calibration (`results/calibration/`, not in git) | Statistics computed from the TEJ data and the TWSE table by `calibrate`: per-stock monthly volatilities, an equal-weighted monthly market return series, rolling-window regime statistics, summary moments and the persona ages. Not published because it is derived from licensed data; rebuild it with `calibrate`. |
+| Investor age table (`data/investor_statistics.csv`, not in git) | Taiwan Stock Exchange (TWSE) monthly statistics "Investors with Trading Accounts by Age" (投資人開戶數年齡分布統計表), 2026/11, <https://www.twse.com.tw/en/statistics/statisticsList?type=02&subType=264>. Not redistributed; download it from TWSE, subject to the [TWSE terms of use](https://www.twse.com.tw/zh/terms/use.html). |
 | Benchmark (`data/benchmarks/`) | PGR and PLR of Taiwanese investors from Barber, Lee, Liu & Odean (2007), *European Financial Management* 13(3), Table 3 Panel B, p. 433. Cite the original paper. |
 
 **Disclaimer.** This repository is academic research prepared for a student competition. The
