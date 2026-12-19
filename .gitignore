@@ -21,8 +21,8 @@ results/*_dummy/
 results/*_dryrun/
 
 
-# Licensed raw data (TEJ). Never commit it; only the derived results/calibration/ JSON is
-# committed, and the price generator / persona builder read only that.
+# Licensed raw data (TEJ). Never commit it, nor anything derived from it (see the rules for
+# data/investor_statistics.csv and results/calibration/ below).
 /data/raw/**
 !/data/raw/**/
 !/data/raw/**/README.md

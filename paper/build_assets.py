@@ -1010,6 +1010,13 @@ def numbers(extra: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
+    _cal = ROOT / "results" / "calibration"
+    if not ((_cal / "prices.json").exists() and (_cal / "attributes.json").exists()):
+        # Derived from licensed TEJ/TWSE data, so not in git. paper/generated/ is committed,
+        # so the PDF still builds; only regenerating these assets needs the calibration.
+        raise SystemExit("results/calibration/ not found: run `calibrate` with the licensed TEJ "
+                         "and TWSE files first (see README). The committed paper/generated/ "
+                         "files are unchanged, so `make` still builds the report.")
     copy_figures()
     tab_rq1_cells()
     tab_rq1_cells(arms=("none", "log", "reflect"), name="rq1_cells_arms", label="tab:rq1-cells-arms")

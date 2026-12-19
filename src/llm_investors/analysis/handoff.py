@@ -166,7 +166,9 @@ def readme(cfg) -> str:
     L += [f"- `{f}`: {d}" for f, d in RESULT_FILES.items()]
     L += ["", "## Rebuild everything at $0", "",
           "The reply cache (`cache/final/`) is committed. With it, every stage replays without "
-          "API calls:", "", "```bash", "pip install -e .",
+          "API calls. Replay first needs `results/calibration/`, which `calibrate` builds from "
+          "the licensed TEJ and TWSE files (not in git; see the repository README):", "",
+          "```bash", "pip install -e .", "calibrate                             # licensed inputs",
           "run-final --stage A --replay          # each stage in config/final.yaml, same way",
           "analyze-final                         # results/final/ and each dataset's analysis/",
           "handoff-docs                          # this README and the prompt design guide",
@@ -424,6 +426,12 @@ def _methods():
 
 
 def run():
+    if not (ROOT / "results" / "calibration" / "attributes.json").exists():
+        # The guide quotes persona sentences with the calibrated ages, which come from licensed
+        # data that is not in git; keep the committed copies instead of failing.
+        print("handoff docs skipped: results/calibration/ not found (run `calibrate` with the "
+              "licensed TEJ and TWSE files first, see README)")
+        return
     cfg = load_config()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "README.md").write_text(readme(cfg))

@@ -68,9 +68,12 @@ command-line `unzip` garbles the Chinese file names under `paper/submission/`.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
-calibrate                    # needs the licensed files, see Data inputs
-pytest                       # no API calls
+calibrate                    # only with the licensed files, see Data inputs
+pytest                       # no API calls; tests that need results/calibration/ skip without it
 ```
+
+`analyze-final` and `review-extras` run without `results/calibration/` (`analyze-final` then
+skips refreshing the two handoff documents and keeps the committed copies).
 
 ## The API key
 

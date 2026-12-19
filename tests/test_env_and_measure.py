@@ -7,6 +7,12 @@ from llm_investors.agents.memory import Memory, record_line
 from llm_investors.analysis import stats as S
 from llm_investors.envs import market as M
 from llm_investors.measure import odean
+from llm_investors.paths import ROOT
+
+# results/calibration/ is derived from licensed data and not in git; `calibrate` builds it.
+needs_calibration = pytest.mark.skipif(
+    not (ROOT / "results" / "calibration" / "prices.json").exists(),
+    reason="results/calibration/ not found (run `calibrate` with the licensed data)")
 
 
 def px(**kw):
@@ -126,6 +132,7 @@ def test_undefined_de_is_missing_not_zero():
     assert np.isnan(r["DE"][0])
 
 
+@needs_calibration
 def test_price_paths_deterministic_and_regimes():
     cal = M.load_calibration()
     p1, m1 = M.price_path(0, "base", 20261211, cal=cal)

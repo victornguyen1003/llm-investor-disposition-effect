@@ -4,9 +4,17 @@ import pytest
 
 from llm_investors.analysis import stats as S
 from llm_investors.sim import run_final as RF
+from llm_investors.paths import ROOT
 from llm_investors.sim.common import load_config
 
+# results/calibration/ is derived from licensed data and not in git; `calibrate` builds it.
+_CAL = ROOT / "results" / "calibration"
+needs_calibration = pytest.mark.skipif(
+    not ((_CAL / "prices.json").exists() and (_CAL / "attributes.json").exists()),
+    reason="results/calibration/ not found (run `calibrate` with the licensed data)")
 
+
+@needs_calibration
 def test_dummy_stage_runs_and_logs(tmp_path):
     cfg = load_config()
     cfg["stages"]["pilot"]["paths"] = [0, 0]
@@ -24,6 +32,7 @@ def test_grid_is_path_major():
     assert [k for _, _, k in g] == [0] * 4 + [1] * 4
 
 
+@needs_calibration
 def test_projection_counts_calls():
     cfg = load_config()
     cfg["stages"]["pilot"]["personas"] = ["C0"]

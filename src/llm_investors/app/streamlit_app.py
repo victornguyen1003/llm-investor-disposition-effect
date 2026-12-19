@@ -200,7 +200,7 @@ def page_design():
 def _regime_table():
     p = ROOT / "results" / "calibration" / "prices.json"
     if not p.exists():
-        not_run("calibrate")
+        not_run("calibrate (needs the licensed TEJ and TWSE files, see README)")
         return
     cal = json.loads(p.read_text())
     paths = {"base": "0-9", "bull": "100-104", "bear": "200-204", "sideways": "300-304",
@@ -255,7 +255,7 @@ def _regime_of(k: int) -> str:
 def page_prompts():
     st.title("Prompt explorer")
     if ages_or_none() is None:
-        not_run("calibrate (age levels and price paths)")
+        not_run("calibrate (age levels and price paths; needs the licensed TEJ and TWSE files, see README)")
         return
     ids = list(PZ.all_personas().keys())
     c1, c2, c3, c4 = st.columns(4)
@@ -295,7 +295,7 @@ def page_calibration():
     base = ROOT / "results" / "calibration"
     p = base / "prices.json"
     if not p.exists():
-        not_run("calibrate")
+        not_run("calibrate (needs the licensed TEJ and TWSE files, see README)")
         return
     cal = json.loads(p.read_text())
     smp, t = cal["sample"], cal["student_t"]
