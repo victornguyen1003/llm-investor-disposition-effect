@@ -23,3 +23,7 @@ results/*_dryrun/
 
 # Papers, proposals and notes stay local (copyrighted PDFs, working drafts).
 /assets/
+
+# Licensed TWSE table and everything derived from TEJ/TWSE data: never commit.
+/data/investor_statistics.csv
+/results/calibration/
